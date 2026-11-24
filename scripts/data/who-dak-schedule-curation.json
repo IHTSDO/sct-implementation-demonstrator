@@ -88,9 +88,14 @@
       "isDefault": true,
       "preference": 1,
       "doses": {
-        "Pertussis-containing vaccine booster dose": {
+        "Tetanus and diphtheria-containing vaccine booster dose 1": {
+          "antigens": ["diphtheria", "tetanus", "pertussis"],
           "intervals": [{ "from": { "targetDose": 3 }, "min": { "months": 6 }, "earliestRec": { "months": 6 } }],
-          "curationNote": "WHO: at least 6 months after the last primary dose (DTP dose 3). The source formula points at the latest DTP-containing dose, which would chain it after the Td boosters listed before it."
+          "curationNote": "Merged with WHO's pertussis-containing booster: both fall in the second year of life (12-23 months, at least 6 months after DTP dose 3), so one DTP-containing booster covers the two rows."
+        },
+        "Pertussis-containing vaccine booster dose": {
+          "exclude": true,
+          "curationNote": "Given together with Td booster dose 1 as a DTP-containing booster; see that dose."
         }
       }
     },

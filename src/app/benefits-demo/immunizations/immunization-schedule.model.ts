@@ -16,6 +16,64 @@
  * are produced by the forecasting engine as FHIR ImmunizationRecommendation resources.
  */
 
+// ---------------------------------------------------------------------------
+// SNOMED CT vaccine catalog (src/assets/immunization-schedules/vaccine-catalog.json,
+// built by scripts/build-vaccine-catalog.js). Shared by every schedule source.
+//
+// Three coding levels:
+//   product  -> Immunization.vaccineCode and orders (SNOMED CT <<787859002 |Vaccine product|)
+//   antigen  -> what schedules count (SNOMED CT "antigen-containing vaccine product" grouper,
+//               CDSi antigen name, WHO SMART IMMZ.Z vaccine type, ICD-11)
+//   disease  -> FHIR targetDisease (SNOMED CT disorder)
+// ---------------------------------------------------------------------------
+
+export interface VaccineCatalog {
+  meta: {
+    title: string;
+    snomedVersion: string;
+    terminologyServer: string;
+    whoImmunizationsIgVersion: string;
+    builtAt: string;
+    builder: string;
+    notes: string[];
+  };
+  antigens: CatalogAntigen[];
+  /** Vaccine products linked to at least one antigen, with the antigens they protect against. */
+  products: CatalogProduct[];
+  /** Default products the order cart proposes, per vaccine group and schedule source. */
+  orderables: CatalogOrderable[];
+  /** Vaccine products not linked to any schedule antigen (e.g. anthrax, plague). */
+  unassignedProducts: { code: string; display: string }[];
+  /** SNOMED CT codes WHO lists for a vaccine type that fall outside our antigen's product set. */
+  whoSnomedCrossCheck: { whoVaccineType: string; antigen: AntigenId; snomed: string; display: string }[];
+}
+
+export interface CatalogAntigen {
+  id: AntigenId;
+  name: string;
+  vaccineGrouper: Coding;
+  /** ECL selecting every vaccine product that protects against this antigen. */
+  vaccineEcl: string;
+  eclNote?: string;
+  productCount: number;
+  targetDisease: Coding;
+  cdsiAntigen?: string;
+  whoVaccineType?: Coding;
+  icd11: Coding[];
+}
+
+export interface CatalogProduct {
+  code: string;
+  display: string;
+  antigens: AntigenId[];
+}
+
+export interface CatalogOrderable extends CatalogProduct {
+  vaccineGroup: string;
+  sources: string[];
+  note?: string;
+}
+
 /** Shared antigen identifiers used by every source, e.g. 'measles', 'pertussis', 'hepb'. */
 export type AntigenId = string;
 

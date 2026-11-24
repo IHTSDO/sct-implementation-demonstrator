@@ -8,6 +8,7 @@
     "sync:who-anc": "node scripts/sync-who-anc-questionnaires.js",
     "import:cdsi-schedules": "node scripts/import-cdsi-schedules.js",
     "import:who-dak-schedules": "node scripts/import-who-dak-schedules.js",
+    "build:vaccine-catalog": "node scripts/build-vaccine-catalog.js",
     "clean": "rm -rf docs .angular/cache",
     "build": "ng build",
     "build:test": "ng build --base-href /",

@@ -7,7 +7,7 @@
   "sourceUrl": "https://smart.who.int/dak-immz/",
   "license": "CC BY-NC-SA 3.0 IGO",
   "attribution": "Source: World Health Organization. Digital adaptation kit for immunizations: operational requirements for implementing WHO recommendations in digital systems. Decision-support logic workbook, scheduling-logic tables (IMMZ.D18.S). Licence: CC BY-NC-SA 3.0 IGO. Adapted for demonstration purposes; WHO does not endorse this adaptation.",
-  "importedAt": "2026-11-24T14:38:04.596Z",
+  "importedAt": "2026-11-24T15:53:35.835Z",
   "importer": "scripts/import-who-dak-schedules.js",
   "notes": [
    "Only scheduling-logic tables (IMMZ.D18.S) are imported; decision and contraindication tables are not.",
@@ -1125,7 +1125,8 @@
      "label": "Tetanus and diphtheria-containing vaccine booster dose 1",
      "antigens": [
       "diphtheria",
-      "tetanus"
+      "tetanus",
+      "pertussis"
      ],
      "age": {
       "min": {
@@ -1138,13 +1139,26 @@
        "months": 24
       }
      },
-     "intervals": [],
+     "intervals": [
+      {
+       "from": {
+        "targetDose": 3
+       },
+       "min": {
+        "months": 6
+       },
+       "earliestRec": {
+        "months": 6
+       }
+      }
+     ],
      "preferableVaccines": [],
      "allowableVaccines": [],
      "skipRules": [],
      "recurring": false,
      "forecast": true,
-     "guidance": "Three booster doses of diphtheria-containing vaccine should be provided during childhood and adolescence. The diphtheria booster doses should be given in combination with tetanus using the same schedule (i.e at 12-23 months of age, 4-7 years of age and 9-15 years of age, using age-appropriate vaccine formulations). Ideally, there should be at least 4 years between booster doses. Member States may update this schedule based on their country context."
+     "guidance": "Three booster doses of diphtheria-containing vaccine should be provided during childhood and adolescence. The diphtheria booster doses should be given in combination with tetanus using the same schedule (i.e at 12-23 months of age, 4-7 years of age and 9-15 years of age, using age-appropriate vaccine formulations). Ideally, there should be at least 4 years between booster doses. Member States may update this schedule based on their country context.",
+     "curationNote": "Merged with WHO's pertussis-containing booster: both fall in the second year of life (12-23 months, at least 6 months after DTP dose 3), so one DTP-containing booster covers the two rows."
     },
     {
      "doseNumber": 5,
@@ -1195,47 +1209,6 @@
      "skipRules": [],
      "recurring": false,
      "forecast": true
-    },
-    {
-     "doseNumber": 7,
-     "label": "Pertussis-containing vaccine booster dose",
-     "antigens": [
-      "pertussis"
-     ],
-     "age": {
-      "min": {
-       "years": 1
-      },
-      "earliestRec": {
-       "years": 1
-      },
-      "latestRec": {
-       "years": 7
-      },
-      "max": {
-       "years": 7
-      }
-     },
-     "intervals": [
-      {
-       "from": {
-        "targetDose": 3
-       },
-       "min": {
-        "months": 6
-       },
-       "earliestRec": {
-        "months": 6
-       }
-      }
-     ],
-     "preferableVaccines": [],
-     "allowableVaccines": [],
-     "skipRules": [],
-     "recurring": false,
-     "forecast": true,
-     "guidance": "A booster dose is recommended for children aged 1-6 years, preferably during the second year of life (≥6 months after last primary dose).",
-     "curationNote": "WHO: at least 6 months after the last primary dose (DTP dose 3). The source formula points at the latest DTP-containing dose, which would chain it after the Td boosters listed before it."
     }
    ],
    "sourceRef": "IMMZ.D18.S.DTP.On-time start schedule"

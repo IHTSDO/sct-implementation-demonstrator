@@ -1,0 +1,3730 @@
+{
+ "meta": {
+  "title": "SNOMED CT vaccine catalog for immunization schedules",
+  "snomedVersion": "http://snomed.info/sct|http://snomed.info/sct/900000000000207008/version/20260701",
+  "terminologyServer": "https://implementation-demo.snomedtools.org/fhir",
+  "whoImmunizationsIgVersion": "0.2.0",
+  "builtAt": "2026-11-24T14:56:56.950Z",
+  "builder": "scripts/build-vaccine-catalog.js",
+  "notes": [
+   "Product-to-antigen membership comes from the SNOMED CT concept model (antigen-containing vaccine product groupers), plus the ECL refinements in scripts/data/immunization-antigens.json.",
+   "ICD-11 codes and WHO vaccine types come from the WHO SMART Immunizations IG (IMMZ.Z ValueSets).",
+   "30 vaccine products are not linked to any schedule antigen (listed in unassignedProducts)."
+  ]
+ },
+ "antigens": [
+  {
+   "id": "tuberculosis",
+   "name": "Tuberculosis (BCG)",
+   "vaccineGrouper": {
+    "system": "http://snomed.info/sct",
+    "code": "836402002",
+    "display": "Bacillus Calmette-Guerin antigen-containing vaccine product"
+   },
+   "vaccineEcl": "<<836402002",
+   "productCount": 3,
+   "targetDisease": {
+    "system": "http://snomed.info/sct",
+    "code": "56717001",
+    "display": "Tuberculosis"
+   },
+   "whoVaccineType": {
+    "system": "http://smart.who.int/immunizations/CodeSystem/IMMZ.Z",
+    "code": "DE1",
+    "display": "BCG vaccines"
+   },
+   "icd11": [
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM4639",
+     "display": "Tuberculosis vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM8142",
+     "display": "Tuberculosis, live attenuated vaccines"
+    }
+   ]
+  },
+  {
+   "id": "hepb",
+   "name": "Hepatitis B",
+   "vaccineGrouper": {
+    "system": "http://snomed.info/sct",
+    "code": "836374004",
+    "display": "Hepatitis B virus antigen-containing vaccine product"
+   },
+   "vaccineEcl": "<<836374004",
+   "productCount": 22,
+   "targetDisease": {
+    "system": "http://snomed.info/sct",
+    "code": "66071002",
+    "display": "Type B viral hepatitis"
+   },
+   "cdsiAntigen": "HepB",
+   "whoVaccineType": {
+    "system": "http://smart.who.int/immunizations/CodeSystem/IMMZ.Z",
+    "code": "DE6",
+    "display": "Hepatitis B-containing vaccines"
+   },
+   "icd11": [
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM9V38",
+     "display": "Hepatitis B, purified antigen"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM3G68",
+     "display": "Diphtheria, hepatitis B, tetanus vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM32L7",
+     "display": "Hemophilus influenzae B and hepatitis B vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM7JP3",
+     "display": "Diphtheria, hemophilus influenzae B, pertussis, tetanus, hepatitis B vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM0LT9",
+     "display": "Diphtheria, pertussis, poliomyelitis, tetanus, hepatitis B vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM5XP9",
+     "display": "Diphtheria, hemophilus influenzae B, pertussis, tetanus-hepatitis B, meningococcus A + C vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM84S1",
+     "display": "Diphtheria, hepatitis B, tetanus, acellular pertussis, inactivated polio virus, haemophilus Influenzae type B vaccines"
+    }
+   ]
+  },
+  {
+   "id": "polio",
+   "name": "Polio",
+   "vaccineGrouper": {
+    "system": "http://snomed.info/sct",
+    "code": "1031000221108",
+    "display": "Human poliovirus antigen-containing vaccine product"
+   },
+   "vaccineEcl": "<<1031000221108",
+   "productCount": 25,
+   "targetDisease": {
+    "system": "http://snomed.info/sct",
+    "code": "398102009",
+    "display": "Acute poliomyelitis"
+   },
+   "cdsiAntigen": "Polio",
+   "whoVaccineType": {
+    "system": "http://smart.who.int/immunizations/CodeSystem/IMMZ.Z",
+    "code": "DE14",
+    "display": "Poliovirus-containing vaccines"
+   },
+   "icd11": [
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM0N50",
+     "display": "Poliomyelitis vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM1LX9",
+     "display": "Diphtheria, hemophilus influenzae B, pertussis, poliomyelitis, tetanus vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM09Q7",
+     "display": "Diphtheria, pertussis, poliomyelitis, tetanus vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM0LT9",
+     "display": "Diphtheria, pertussis, poliomyelitis, tetanus, hepatitis B vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM8AW1",
+     "display": "Diphtheria, poliomyelitis, tetanus vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM01H1",
+     "display": "Hemophilus influenzae B and poliomyelitis vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM21E6",
+     "display": "Diphtheria tetanus, acellular pertussis, inactivated polio virus, haemophilus Influenzae type B vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM84S1",
+     "display": "Diphtheria, hepatitis B, tetanus, acellular pertussis, inactivated polio virus, haemophilus Influenzae type B vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM9JP8",
+     "display": "Diphtheria, tetanus, acellular pertussis, inactivated polio virus vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM5V19",
+     "display": "Poliomyelitis, trivalent, inactivated, whole virus"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM79H3",
+     "display": "Poliomyelitis oral, bivalent, live attenuated"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM0VX8",
+     "display": "Poliomyelitis oral, monovalent live attenuated"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM0KZ1",
+     "display": "Poliomyelitis oral, trivalent, live attenuated"
+    }
+   ]
+  },
+  {
+   "id": "diphtheria",
+   "name": "Diphtheria",
+   "vaccineGrouper": {
+    "system": "http://snomed.info/sct",
+    "code": "836381006",
+    "display": "Corynebacterium diphtheriae antigen-containing vaccine product"
+   },
+   "vaccineEcl": "<<836381006",
+   "productCount": 41,
+   "targetDisease": {
+    "system": "http://snomed.info/sct",
+    "code": "397430003",
+    "display": "Diphtheria caused by Corynebacterium diphtheriae"
+   },
+   "cdsiAntigen": "Diphtheria",
+   "whoVaccineType": {
+    "system": "http://smart.who.int/immunizations/CodeSystem/IMMZ.Z",
+    "code": "DE3",
+    "display": "Diphtheria-containing vaccines"
+   },
+   "icd11": [
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM8AW3",
+     "display": "Diphtheria vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM9744",
+     "display": "Diphtheria, rubella, tetanus vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM31Q8",
+     "display": "Tetanus, diphtheria, acellular pertussis"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM8AW1",
+     "display": "Diphtheria, poliomyelitis, tetanus vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM09Q7",
+     "display": "Diphtheria, pertussis, poliomyelitis, tetanus vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM41N3",
+     "display": "Diphtheria, hepatitis B, pertussis, tetanus vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM1LX9",
+     "display": "Diphtheria, hemophilus influenzae B, pertussis, poliomyelitis, tetanus vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM3G68",
+     "display": "Diphtheria, hepatitis B, tetanus vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM0LT9",
+     "display": "Diphtheria, pertussis, poliomyelitis, tetanus, hepatitis B vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM7JP3",
+     "display": "Diphtheria, hemophilus influenzae B, pertussis, tetanus, hepatitis B vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM5XP9",
+     "display": "Diphtheria, hemophilus influenzae B, pertussis, tetanus-hepatitis B, meningococcus A + C vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM1G86",
+     "display": "Tetanus toxoid, combinations with diphtheria toxoid vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM32Q5",
+     "display": "Tetanus and diphtheria vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM2CV8",
+     "display": "Vaccines pertussis with diphtheria"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM21E6",
+     "display": "Diphtheria tetanus, acellular pertussis, inactivated polio virus, haemophilus Influenzae type B vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM84S1",
+     "display": "Diphtheria, hepatitis B, tetanus, acellular pertussis, inactivated polio virus, haemophilus Influenzae type B vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM9JP8",
+     "display": "Diphtheria, tetanus, acellular pertussis, inactivated polio virus vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM46V1",
+     "display": "Diphtheria vaccines combination including pertussis"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM4039",
+     "display": "Vaccines diphtheria with tetanus"
+    }
+   ]
+  },
+  {
+   "id": "tetanus",
+   "name": "Tetanus",
+   "vaccineGrouper": {
+    "system": "http://snomed.info/sct",
+    "code": "863911006",
+    "display": "Clostridium tetani antigen-containing vaccine product"
+   },
+   "vaccineEcl": "<<863911006",
+   "productCount": 42,
+   "targetDisease": {
+    "system": "http://snomed.info/sct",
+    "code": "76902006",
+    "display": "Tetanus"
+   },
+   "cdsiAntigen": "Tetanus",
+   "whoVaccineType": {
+    "system": "http://smart.who.int/immunizations/CodeSystem/IMMZ.Z",
+    "code": "DE19",
+    "display": "Tetanus-containing vaccines"
+   },
+   "icd11": [
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM5L44",
+     "display": "Tetanus vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM31Q8",
+     "display": "Tetanus, diphtheria, acellular pertussis"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM1LX9",
+     "display": "Diphtheria, hemophilus influenzae B, pertussis, poliomyelitis, tetanus vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM7JP3",
+     "display": "Diphtheria, hemophilus influenzae B, pertussis, tetanus, hepatitis B vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM5XP9",
+     "display": "Diphtheria, hemophilus influenzae B, pertussis, tetanus-hepatitis B, meningococcus A + C vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM41N3",
+     "display": "Diphtheria, hepatitis B, pertussis, tetanus vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM3G68",
+     "display": "Diphtheria, hepatitis B, tetanus vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM09Q7",
+     "display": "Diphtheria, pertussis, poliomyelitis, tetanus vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM0LT9",
+     "display": "Diphtheria, pertussis, poliomyelitis, tetanus, hepatitis B vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM8AW1",
+     "display": "Diphtheria, poliomyelitis, tetanus vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM84S1",
+     "display": "Diphtheria, hepatitis B, tetanus, acellular pertussis, inactivated polio virus, haemophilus Influenzae type B vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM9744",
+     "display": "Diphtheria, rubella, tetanus vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM29H5",
+     "display": "Tetanus toxoid vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM1G86",
+     "display": "Tetanus toxoid, combinations with diphtheria toxoid vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM9AK2",
+     "display": "Tetanus toxoid, combinations with tetanus immunoglobulin vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM21E6",
+     "display": "Diphtheria tetanus, acellular pertussis, inactivated polio virus, haemophilus Influenzae type B vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM32Q5",
+     "display": "Tetanus and diphtheria vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM9JP8",
+     "display": "Diphtheria, tetanus, acellular pertussis, inactivated polio virus vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM4039",
+     "display": "Vaccines diphtheria with tetanus"
+    }
+   ]
+  },
+  {
+   "id": "pertussis",
+   "name": "Pertussis",
+   "vaccineGrouper": {
+    "system": "http://snomed.info/sct",
+    "code": "601000221108",
+    "display": "Bordetella pertussis antigen-containing vaccine product"
+   },
+   "vaccineEcl": "<<601000221108",
+   "productCount": 33,
+   "targetDisease": {
+    "system": "http://snomed.info/sct",
+    "code": "27836007",
+    "display": "Pertussis"
+   },
+   "cdsiAntigen": "Pertussis",
+   "whoVaccineType": {
+    "system": "http://smart.who.int/immunizations/CodeSystem/IMMZ.Z",
+    "code": "DE12",
+    "display": "Pertussis-containing vaccines"
+   },
+   "icd11": [
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM43M9",
+     "display": "Pertussis vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM45L8",
+     "display": "Pertussis, inactivated, whole cell vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM62J1",
+     "display": "Pertussis, purified antigen vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM2TK2",
+     "display": "Pertussis, inactivated, whole cell, combinations with toxoids vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM4082",
+     "display": "Pertussis, purified antigen, combinations with toxoids vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM2CV8",
+     "display": "Vaccines pertussis with diphtheria"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM1LX9",
+     "display": "Diphtheria, hemophilus influenzae B, pertussis, poliomyelitis, tetanus vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM7JP3",
+     "display": "Diphtheria, hemophilus influenzae B, pertussis, tetanus, hepatitis B vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM41N3",
+     "display": "Diphtheria, hepatitis B, pertussis, tetanus vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM09Q7",
+     "display": "Diphtheria, pertussis, poliomyelitis, tetanus vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM0LT9",
+     "display": "Diphtheria, pertussis, poliomyelitis, tetanus, hepatitis B vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM5XP9",
+     "display": "Diphtheria, hemophilus influenzae B, pertussis, tetanus-hepatitis B, meningococcus A + C vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM31Q8",
+     "display": "Tetanus, diphtheria, acellular pertussis vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM46V1",
+     "display": "Diphtheria vaccines combination including pertussis"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM21E6",
+     "display": "Diphtheria tetanus, acellular pertussis, inactivated polio virus, haemophilus Influenzae type B vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM84S1",
+     "display": "Diphtheria, hepatitis B, tetanus, acellular pertussis, inactivated polio virus, haemophilus Influenzae type B vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM9JP8",
+     "display": "Diphtheria, tetanus, acellular pertussis, inactivated polio virus vaccines"
+    }
+   ]
+  },
+  {
+   "id": "hib",
+   "name": "Haemophilus influenzae type b",
+   "vaccineGrouper": {
+    "system": "http://snomed.info/sct",
+    "code": "836380007",
+    "display": "Haemophilus influenzae type b antigen-containing vaccine product"
+   },
+   "vaccineEcl": "<<836380007",
+   "productCount": 20,
+   "targetDisease": {
+    "system": "http://snomed.info/sct",
+    "code": "709410003",
+    "display": "Haemophilus influenzae type b infection"
+   },
+   "cdsiAntigen": "Hib",
+   "whoVaccineType": {
+    "system": "http://smart.who.int/immunizations/CodeSystem/IMMZ.Z",
+    "code": "DE4",
+    "display": "Hib-containing vaccines"
+   },
+   "icd11": [
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM11V3",
+     "display": "Haemophilus influenzae B vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM1LX9",
+     "display": "Diphtheria, hemophilus influenzae B, pertussis, poliomyelitis, tetanus vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM01H1",
+     "display": "Hemophilus influenzae B and poliomyelitis vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM32L7",
+     "display": "Hemophilus influenzae B and hepatitis B vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM7JP3",
+     "display": "Diphtheria, hemophilus influenzae B, pertussis, tetanus, hepatitis B vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM5XP9",
+     "display": "Diphtheria, hemophilus influenzae B, pertussis, tetanus-hepatitis B, meningococcus A + C vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM21E6",
+     "display": "Diphtheria tetanus, acellular pertussis, inactivated polio virus, haemophilus Influenzae type B vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM84S1",
+     "display": "Diphtheria, hepatitis B, tetanus, acellular pertussis, inactivated polio virus, haemophilus Influenzae type B vaccines"
+    }
+   ]
+  },
+  {
+   "id": "pneumococcal",
+   "name": "Pneumococcal",
+   "vaccineGrouper": {
+    "system": "http://snomed.info/sct",
+    "code": "836398006",
+    "display": "Streptococcus pneumoniae antigen-containing vaccine product"
+   },
+   "vaccineEcl": "<<836398006",
+   "productCount": 10,
+   "targetDisease": {
+    "system": "http://snomed.info/sct",
+    "code": "16814004",
+    "display": "Pneumococcal infectious disease"
+   },
+   "cdsiAntigen": "Pneumococcal",
+   "whoVaccineType": {
+    "system": "http://smart.who.int/immunizations/CodeSystem/IMMZ.Z",
+    "code": "DE13",
+    "display": "Pneumococcal vaccines"
+   },
+   "icd11": [
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM9EM7",
+     "display": "Pneumococcal vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM9G97",
+     "display": "Pneumococcal conjugate (13-valent) vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM2249",
+     "display": "Pneumococcal polysaccharide 23-valent vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM91D7",
+     "display": "Pneumococcus, purified polysaccharides antigen vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM96S7",
+     "display": "Pneumococcus, purified polysaccharides antigen conjugated vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM4R39",
+     "display": "Pneumococcus purified polysaccharides antigen and Haemophilus influenzae, conjugated vaccines"
+    }
+   ]
+  },
+  {
+   "id": "rotavirus",
+   "name": "Rotavirus",
+   "vaccineGrouper": {
+    "system": "http://snomed.info/sct",
+    "code": "836387005",
+    "display": "Rotavirus antigen-containing vaccine product"
+   },
+   "vaccineEcl": "<<836387005",
+   "productCount": 4,
+   "targetDisease": {
+    "system": "http://snomed.info/sct",
+    "code": "18624000",
+    "display": "Disease caused by Rotavirus"
+   },
+   "cdsiAntigen": "Rotavirus",
+   "whoVaccineType": {
+    "system": "http://smart.who.int/immunizations/CodeSystem/IMMZ.Z",
+    "code": "DE16",
+    "display": "Rotavirus vaccines"
+   },
+   "icd11": [
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM1CE0",
+     "display": "Rotavirus diarrhoea vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM4GV0",
+     "display": "Rota virus, live attenuated"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM4VG1",
+     "display": "Rota virus, pentavalent, live, reassorted"
+    }
+   ]
+  },
+  {
+   "id": "measles",
+   "name": "Measles",
+   "vaccineGrouper": {
+    "system": "http://snomed.info/sct",
+    "code": "836382004",
+    "display": "Measles morbillivirus antigen-containing vaccine product"
+   },
+   "vaccineEcl": "<<836382004",
+   "productCount": 11,
+   "targetDisease": {
+    "system": "http://snomed.info/sct",
+    "code": "14189004",
+    "display": "Measles"
+   },
+   "cdsiAntigen": "Measles",
+   "whoVaccineType": {
+    "system": "http://smart.who.int/immunizations/CodeSystem/IMMZ.Z",
+    "code": "DE9",
+    "display": "Measles-containing vaccines"
+   },
+   "icd11": [
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM28X5",
+     "display": "Measles vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM8L15",
+     "display": "Measles, live attenuated"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM8TF3",
+     "display": "Measles, combinations with mumps and rubella, live attenuated"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM21H2",
+     "display": "Measles, combinations with rubella, live attenuated"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM4AJ8",
+     "display": "Measles, combinations with mumps, rubella and varicella, live attenuated"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM9439",
+     "display": "Measles, combinations with mumps, live attenuated"
+    }
+   ]
+  },
+  {
+   "id": "mumps",
+   "name": "Mumps",
+   "vaccineGrouper": {
+    "system": "http://snomed.info/sct",
+    "code": "836498007",
+    "display": "Mumps orthorubulavirus antigen-containing vaccine product"
+   },
+   "vaccineEcl": "<<836498007",
+   "productCount": 8,
+   "targetDisease": {
+    "system": "http://snomed.info/sct",
+    "code": "36989005",
+    "display": "Mumps"
+   },
+   "cdsiAntigen": "Mumps",
+   "whoVaccineType": {
+    "system": "http://smart.who.int/immunizations/CodeSystem/IMMZ.Z",
+    "code": "DE11",
+    "display": "Mumps-containing vaccines"
+   },
+   "icd11": [
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM1131",
+     "display": "Mumps vaccine"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM2340",
+     "display": "Mumps, live attenuated"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM8TF3",
+     "display": "Measles, combinations with mumps and rubella, live attenuated"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM4AJ8",
+     "display": "Measles, combinations with mumps, rubella and varicella, live attenuated"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM9439",
+     "display": "Measles, combinations with mumps, live attenuated"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM3B09",
+     "display": "Rubella, combinations with mumps, live attenuated"
+    }
+   ]
+  },
+  {
+   "id": "rubella",
+   "name": "Rubella",
+   "vaccineGrouper": {
+    "system": "http://snomed.info/sct",
+    "code": "836388000",
+    "display": "Rubella virus antigen-containing vaccine product"
+   },
+   "vaccineEcl": "<<836388000",
+   "productCount": 9,
+   "targetDisease": {
+    "system": "http://snomed.info/sct",
+    "code": "36653000",
+    "display": "Rubella"
+   },
+   "cdsiAntigen": "Rubella",
+   "whoVaccineType": {
+    "system": "http://smart.who.int/immunizations/CodeSystem/IMMZ.Z",
+    "code": "DE17",
+    "display": "Rubella-containing vaccines"
+   },
+   "icd11": [
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM7PP1",
+     "display": "Rubella vaccine"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM9PS9",
+     "display": "Rubella, live attenuated"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM3B09",
+     "display": "Rubella, combinations with mumps, live attenuated"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM9744",
+     "display": "Diphtheria, rubella, tetanus vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM8TF3",
+     "display": "Measles, combinations with mumps and rubella, live attenuated"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM21H2",
+     "display": "Measles, combinations with rubella, live attenuated"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM4AJ8",
+     "display": "Measles, combinations with mumps, rubella and varicella, live attenuated"
+    }
+   ]
+  },
+  {
+   "id": "varicella",
+   "name": "Varicella",
+   "vaccineGrouper": {
+    "system": "http://snomed.info/sct",
+    "code": "836495005",
+    "display": "Human alphaherpesvirus 3 antigen-containing vaccine product"
+   },
+   "vaccineEcl": "<<836495005 MINUS <<1156183006",
+   "eclNote": "Varicella and zoster vaccines share the Human alphaherpesvirus 3 grouper; the recombinant glycoprotein E (zoster-only) vaccine is excluded.",
+   "productCount": 7,
+   "targetDisease": {
+    "system": "http://snomed.info/sct",
+    "code": "38907003",
+    "display": "Varicella"
+   },
+   "cdsiAntigen": "Varicella",
+   "whoVaccineType": {
+    "system": "http://smart.who.int/immunizations/CodeSystem/IMMZ.Z",
+    "code": "DE22",
+    "display": "Varicella-containing vaccines"
+   },
+   "icd11": [
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM8DG3",
+     "display": "Varicella zoster vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM0NS8",
+     "display": "Varicella, live attenuated"
+    }
+   ]
+  },
+  {
+   "id": "hepa",
+   "name": "Hepatitis A",
+   "vaccineGrouper": {
+    "system": "http://snomed.info/sct",
+    "code": "836375003",
+    "display": "Hepatitis A virus antigen-containing vaccine product"
+   },
+   "vaccineEcl": "<<836375003",
+   "productCount": 11,
+   "targetDisease": {
+    "system": "http://snomed.info/sct",
+    "code": "40468003",
+    "display": "Viral hepatitis, type A"
+   },
+   "cdsiAntigen": "HepA",
+   "whoVaccineType": {
+    "system": "http://smart.who.int/immunizations/CodeSystem/IMMZ.Z",
+    "code": "DE5",
+    "display": "Hepatitis A-containing vaccines"
+   },
+   "icd11": [
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM6LL6",
+     "display": "Hepatitis vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM2A12",
+     "display": "Hepatitis A, inactivated, whole virus"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM3JA6",
+     "display": "Typhoid, hepatitis A vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM03Y7",
+     "display": "Combinations hepatitis vaccines"
+    }
+   ]
+  },
+  {
+   "id": "hpv",
+   "name": "Human papillomavirus",
+   "vaccineGrouper": {
+    "system": "http://snomed.info/sct",
+    "code": "836379009",
+    "display": "Human papillomavirus antigen-containing vaccine product"
+   },
+   "vaccineEcl": "<<836379009",
+   "productCount": 5,
+   "targetDisease": {
+    "system": "http://snomed.info/sct",
+    "code": "240532009",
+    "display": "Human papilloma virus infection"
+   },
+   "cdsiAntigen": "HPV",
+   "whoVaccineType": {
+    "system": "http://smart.who.int/immunizations/CodeSystem/IMMZ.Z",
+    "code": "DE7",
+    "display": "HPV vaccines"
+   },
+   "icd11": [
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM9QP0",
+     "display": "Papillomavirus vaccine"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM1821",
+     "display": "Papillomavirus (human types 6,11,16,18)"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM9BT4",
+     "display": "Papillomavirus (human types 16,18)"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM5CE9",
+     "display": "Papillomavirus (human types 6,11,16,18,31,33,45,52,58)"
+    }
+   ]
+  },
+  {
+   "id": "meningococcal",
+   "name": "Meningococcal (ACWY)",
+   "vaccineGrouper": {
+    "system": "http://snomed.info/sct",
+    "code": "836401009",
+    "display": "Neisseria meningitidis antigen-containing vaccine product"
+   },
+   "vaccineEcl": "<<836401009 : 127489000 = (<<121077002 MINUS <<121080001)",
+   "eclNote": "SNOMED CT has no serogroup groupers; products with any non-B Neisseria meningitidis antigen as active ingredient.",
+   "productCount": 16,
+   "targetDisease": {
+    "system": "http://snomed.info/sct",
+    "code": "23511006",
+    "display": "Meningococcal infectious disease"
+   },
+   "cdsiAntigen": "Meningococcal",
+   "whoVaccineType": {
+    "system": "http://smart.who.int/immunizations/CodeSystem/IMMZ.Z",
+    "code": "DE10",
+    "display": "Meningococcal vaccines"
+   },
+   "icd11": [
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM2WV4",
+     "display": "Meningococcal vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM92B2",
+     "display": "Meningococcal monovalent purified polysaccharides antigen vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM5LC2",
+     "display": "Meningococcal polyvalent purified polysaccharides antigen vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM18Y8",
+     "display": "Meningococcus C, purified polysaccharides antigen conjugated vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM2280",
+     "display": "Meningococcus A, purified polysaccharides antigen conjugated vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM9GJ1",
+     "display": "Meningococcus B, outer membrane vesicle vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM1X81",
+     "display": "Meningococcus B, multicomponent vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM37L5",
+     "display": "Meningococcus A, purified polysaccharides antigen vaccines"
+    }
+   ]
+  },
+  {
+   "id": "meningococcal-b",
+   "name": "Meningococcal B",
+   "vaccineGrouper": {
+    "system": "http://snomed.info/sct",
+    "code": "836401009",
+    "display": "Neisseria meningitidis antigen-containing vaccine product"
+   },
+   "vaccineEcl": "<<836401009 : 127489000 = <<121080001",
+   "eclNote": "Products with Neisseria meningitidis serogroup B antigen as active ingredient.",
+   "productCount": 3,
+   "targetDisease": {
+    "system": "http://snomed.info/sct",
+    "code": "23511006",
+    "display": "Meningococcal infectious disease"
+   },
+   "cdsiAntigen": "Meningococcal B",
+   "icd11": []
+  },
+  {
+   "id": "influenza",
+   "name": "Influenza",
+   "vaccineGrouper": {
+    "system": "http://snomed.info/sct",
+    "code": "836377006",
+    "display": "Influenza virus antigen-containing vaccine product"
+   },
+   "vaccineEcl": "<<836377006 OR <<1397308007 OR <<1399583005",
+   "eclNote": "mRNA vaccines are not under the antigen-containing grouper; influenza mRNA products are added explicitly.",
+   "productCount": 15,
+   "targetDisease": {
+    "system": "http://snomed.info/sct",
+    "code": "6142004",
+    "display": "Influenza"
+   },
+   "cdsiAntigen": "Influenza",
+   "whoVaccineType": {
+    "system": "http://smart.who.int/immunizations/CodeSystem/IMMZ.Z",
+    "code": "DE18",
+    "display": "Seasonal influenza vaccines"
+   },
+   "icd11": [
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM1LR5",
+     "display": "Influenza vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM8857",
+     "display": "Influenza vaccine, inactivated, whole virus"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM5V64",
+     "display": "Influenza vaccines, live attenuated"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM8MP2",
+     "display": "Influenza vaccines, inactivated, split virus or surface antigen"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM9E16",
+     "display": "Influenza vaccines, virus like particle"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM33X8",
+     "display": "Influenza, purified antigen"
+    }
+   ]
+  },
+  {
+   "id": "covid-19",
+   "name": "COVID-19",
+   "vaccineGrouper": {
+    "system": "http://snomed.info/sct",
+    "code": "1119305005",
+    "display": "SARS-CoV-2 antigen vaccine"
+   },
+   "vaccineEcl": "<<1119305005 OR <<1119349007 OR <<1187593009 OR <<1287964002 OR <<1287595003 OR <<1287596002 OR <<28531000087107 OR <<1399583005",
+   "eclNote": "mRNA, DNA and vector COVID-19 vaccines are not under the SARS-CoV-2 antigen grouper; they are added explicitly.",
+   "productCount": 12,
+   "targetDisease": {
+    "system": "http://snomed.info/sct",
+    "code": "840539006",
+    "display": "COVID-19"
+   },
+   "cdsiAntigen": "COVID-19",
+   "whoVaccineType": {
+    "system": "http://smart.who.int/immunizations/CodeSystem/IMMZ.Z",
+    "code": "DE26",
+    "display": "COVID-19 vaccines"
+   },
+   "icd11": [
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM68M6",
+     "display": "COVID-19 vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM0GQ8",
+     "display": "COVID-19 vaccine, RNA based"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM1NL1",
+     "display": "COVID-19 vaccine, inactivated virus"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM1J92",
+     "display": "COVID-19 vaccine, virus like particle"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM9QW8",
+     "display": "COVID-19 vaccine, non-replicating viral vector"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM6AT1",
+     "display": "COVID-19 vaccine, DNA based"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM5JC5",
+     "display": "COVID-19 vaccine, virus protein subunit"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM3CT4",
+     "display": "Recombinant SARS-CoV-2 vaccine"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM0CX4",
+     "display": "COVID-19 vaccine, replicating viral vector"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM5DF6",
+     "display": "COVID-19 vaccine, live attenuated virus"
+    }
+   ]
+  },
+  {
+   "id": "rsv",
+   "name": "Respiratory syncytial virus",
+   "vaccineGrouper": {
+    "system": "http://snomed.info/sct",
+    "code": "51311000087100",
+    "display": "Respiratory syncytial virus only vaccine product"
+   },
+   "vaccineEcl": "<<51311000087100 OR <<1397320004",
+   "eclNote": "No antigen-containing grouper exists for RSV; the antigen-only and mRNA products are listed. CDSi's infant RSV dose is nirsevimab, a monoclonal antibody that is not a vaccine product in SNOMED CT.",
+   "productCount": 2,
+   "targetDisease": {
+    "system": "http://snomed.info/sct",
+    "code": "55735004",
+    "display": "Respiratory syncytial virus infection"
+   },
+   "cdsiAntigen": "RSV",
+   "icd11": []
+  },
+  {
+   "id": "zoster",
+   "name": "Herpes zoster",
+   "vaccineGrouper": {
+    "system": "http://snomed.info/sct",
+    "code": "836495005",
+    "display": "Human alphaherpesvirus 3 antigen-containing vaccine product"
+   },
+   "vaccineEcl": "<<1156183006",
+   "eclNote": "Only the recombinant glycoprotein E vaccine is zoster-specific; live zoster vaccines are not distinguishable from varicella vaccines at this level.",
+   "productCount": 1,
+   "targetDisease": {
+    "system": "http://snomed.info/sct",
+    "code": "4740000",
+    "display": "Herpes zoster"
+   },
+   "cdsiAntigen": "Zoster",
+   "icd11": []
+  },
+  {
+   "id": "yellow-fever",
+   "name": "Yellow fever",
+   "vaccineGrouper": {
+    "system": "http://snomed.info/sct",
+    "code": "836385002",
+    "display": "Yellow fever virus antigen-containing vaccine product"
+   },
+   "vaccineEcl": "<<836385002",
+   "productCount": 3,
+   "targetDisease": {
+    "system": "http://snomed.info/sct",
+    "code": "16541001",
+    "display": "Yellow fever"
+   },
+   "cdsiAntigen": "Yellow Fever",
+   "whoVaccineType": {
+    "system": "http://smart.who.int/immunizations/CodeSystem/IMMZ.Z",
+    "code": "DE23",
+    "display": "Yellow fever vaccines"
+   },
+   "icd11": [
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM0N24",
+     "display": "Yellow fever vaccine"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM3418",
+     "display": "Yellow fever, live attenuated"
+    }
+   ]
+  },
+  {
+   "id": "japanese-encephalitis",
+   "name": "Japanese encephalitis",
+   "vaccineGrouper": {
+    "system": "http://snomed.info/sct",
+    "code": "836378001",
+    "display": "Japanese encephalitis virus antigen-containing vaccine product"
+   },
+   "vaccineEcl": "<<836378001",
+   "productCount": 4,
+   "targetDisease": {
+    "system": "http://snomed.info/sct",
+    "code": "52947006",
+    "display": "Japanese encephalitis virus disease"
+   },
+   "cdsiAntigen": "Japanese Encephalitis",
+   "whoVaccineType": {
+    "system": "http://smart.who.int/immunizations/CodeSystem/IMMZ.Z",
+    "code": "DE8",
+    "display": "JE vaccines"
+   },
+   "icd11": [
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM0LB5",
+     "display": "Encephalitis, Japanese, inactivated, whole virus"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM47S0",
+     "display": "Encephalitis, Japanese, live attenuated"
+    }
+   ]
+  },
+  {
+   "id": "tbe",
+   "name": "Tick-borne encephalitis",
+   "vaccineGrouper": {
+    "system": "http://snomed.info/sct",
+    "code": "836403007",
+    "display": "Tick-borne encephalitis virus antigen-containing vaccine product"
+   },
+   "vaccineEcl": "<<836403007",
+   "productCount": 3,
+   "targetDisease": {
+    "system": "http://snomed.info/sct",
+    "code": "712986001",
+    "display": "Encephalitis caused by tick-borne encephalitis virus"
+   },
+   "cdsiAntigen": "TBE",
+   "whoVaccineType": {
+    "system": "http://smart.who.int/immunizations/CodeSystem/IMMZ.Z",
+    "code": "DE20",
+    "display": "TBE vaccines"
+   },
+   "icd11": [
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM0RC1",
+     "display": "Encephalitis vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM8MP6",
+     "display": "Encephalitis, tick borne, inactivated, whole virus"
+    }
+   ]
+  },
+  {
+   "id": "typhoid",
+   "name": "Typhoid",
+   "vaccineGrouper": {
+    "system": "http://snomed.info/sct",
+    "code": "836390004",
+    "display": "Salmonella enterica subspecies enterica serovar Typhi antigen-containing vaccine product"
+   },
+   "vaccineEcl": "<<836390004",
+   "productCount": 7,
+   "targetDisease": {
+    "system": "http://snomed.info/sct",
+    "code": "4834000",
+    "display": "Typhoid fever"
+   },
+   "cdsiAntigen": "Typhoid",
+   "whoVaccineType": {
+    "system": "http://smart.who.int/immunizations/CodeSystem/IMMZ.Z",
+    "code": "DE21",
+    "display": "Typhoid vaccines"
+   },
+   "icd11": [
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM8BU8",
+     "display": "Typhoid vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM3JA6",
+     "display": "Typhoid, hepatitis A vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM33K4",
+     "display": "Typhoid, oral, live attenuated vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM89G3",
+     "display": "Typhoid, inactivated, whole cell vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM3SF6",
+     "display": "Typhoid, purified polysaccharide antigen vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM9UB1",
+     "display": "Typhoid-paratyphoid vaccines"
+    }
+   ]
+  },
+  {
+   "id": "cholera",
+   "name": "Cholera",
+   "vaccineGrouper": {
+    "system": "http://snomed.info/sct",
+    "code": "836383009",
+    "display": "Vibrio cholerae antigen-containing vaccine product"
+   },
+   "vaccineEcl": "<<836383009",
+   "productCount": 6,
+   "targetDisease": {
+    "system": "http://snomed.info/sct",
+    "code": "63650001",
+    "display": "Cholera"
+   },
+   "cdsiAntigen": "Cholera",
+   "whoVaccineType": {
+    "system": "http://smart.who.int/immunizations/CodeSystem/IMMZ.Z",
+    "code": "DE2",
+    "display": "Cholera vaccines"
+   },
+   "icd11": [
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM29K4",
+     "display": "Cholera vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM3Z26",
+     "display": "Cholera, inactivated, whole cell vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM72A0",
+     "display": "Cholera, live attenuated vaccines"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM1FT6",
+     "display": "Cholera, combinations with typhoid vaccine, inactivated, whole cell vaccines"
+    }
+   ]
+  },
+  {
+   "id": "rabies",
+   "name": "Rabies",
+   "vaccineGrouper": {
+    "system": "http://snomed.info/sct",
+    "code": "836393002",
+    "display": "Rabies lyssavirus antigen-containing vaccine product"
+   },
+   "vaccineEcl": "<<836393002",
+   "productCount": 5,
+   "targetDisease": {
+    "system": "http://snomed.info/sct",
+    "code": "14168008",
+    "display": "Rabies"
+   },
+   "cdsiAntigen": "Rabies",
+   "whoVaccineType": {
+    "system": "http://smart.who.int/immunizations/CodeSystem/IMMZ.Z",
+    "code": "DE15",
+    "display": "Rabies vaccines"
+   },
+   "icd11": [
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM6T09",
+     "display": "Rabies vaccine"
+    },
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM7BE8",
+     "display": "Rabies, inactivated, whole virus"
+    }
+   ]
+  },
+  {
+   "id": "dengue",
+   "name": "Dengue",
+   "vaccineGrouper": {
+    "system": "http://snomed.info/sct",
+    "code": "840563003",
+    "display": "Dengue virus antigen-containing vaccine product"
+   },
+   "vaccineEcl": "<<840563003",
+   "productCount": 2,
+   "targetDisease": {
+    "system": "http://snomed.info/sct",
+    "code": "38362002",
+    "display": "Dengue"
+   },
+   "cdsiAntigen": "Dengue",
+   "whoVaccineType": {
+    "system": "http://smart.who.int/immunizations/CodeSystem/IMMZ.Z",
+    "code": "DE25",
+    "display": "Dengue vaccines"
+   },
+   "icd11": [
+    {
+     "system": "http://id.who.int/icd/release/11/mms",
+     "code": "XM38G7",
+     "display": "Dengue vaccine"
+    }
+   ]
+  },
+  {
+   "id": "malaria",
+   "name": "Malaria",
+   "vaccineGrouper": {
+    "system": "http://snomed.info/sct",
+    "code": "45861000087106",
+    "display": "Plasmodium falciparum antigen-containing vaccine product"
+   },
+   "vaccineEcl": "<<45861000087106",
+   "productCount": 1,
+   "targetDisease": {
+    "system": "http://snomed.info/sct",
+    "code": "61462000",
+    "display": "Malaria"
+   },
+   "whoVaccineType": {
+    "system": "http://smart.who.int/immunizations/CodeSystem/IMMZ.Z",
+    "code": "DE27",
+    "display": "Malaria vaccines"
+   },
+   "icd11": []
+  },
+  {
+   "id": "chikungunya",
+   "name": "Chikungunya",
+   "vaccineGrouper": {
+    "system": "http://snomed.info/sct",
+    "code": "1345042009",
+    "display": "Chikungunya virus antigen-containing vaccine product"
+   },
+   "vaccineEcl": "<<1345042009",
+   "productCount": 3,
+   "targetDisease": {
+    "system": "http://snomed.info/sct",
+    "code": "111864006",
+    "display": "Chikungunya fever"
+   },
+   "cdsiAntigen": "Chikungunya",
+   "icd11": []
+  },
+  {
+   "id": "ebola",
+   "name": "Ebola",
+   "vaccineGrouper": {
+    "system": "http://snomed.info/sct",
+    "code": "836421005",
+    "display": "Ebolavirus antigen-containing vaccine product"
+   },
+   "vaccineEcl": "<<836421005",
+   "productCount": 3,
+   "targetDisease": {
+    "system": "http://snomed.info/sct",
+    "code": "37109004",
+    "display": "Ebola virus disease"
+   },
+   "cdsiAntigen": "Ebola",
+   "icd11": []
+  },
+  {
+   "id": "orthopoxvirus",
+   "name": "Mpox / smallpox (orthopoxvirus)",
+   "vaccineGrouper": {
+    "system": "http://snomed.info/sct",
+    "code": "836389008",
+    "display": "Vaccinia virus antigen-containing vaccine product"
+   },
+   "vaccineEcl": "<<836389008 OR <<1290624003",
+   "eclNote": "Vaccinia (including MVA) and variola antigen vaccines.",
+   "productCount": 6,
+   "targetDisease": {
+    "system": "http://snomed.info/sct",
+    "code": "359814004",
+    "display": "Mpox"
+   },
+   "cdsiAntigen": "Orthopoxvirus",
+   "icd11": []
+  }
+ ],
+ "products": [
+  {
+   "code": "1296678009",
+   "display": "3 antigen Hepatitis B recombinant surface only vaccine product",
+   "antigens": [
+    "hepb"
+   ]
+  },
+  {
+   "code": "2101000221107",
+   "display": "Acellular Bordetella pertussis and Clostridium tetani and Corynebacterium diphtheriae and Haemophilus influenzae type b and Hepatitis B virus and Human poliovirus antigens only pediatric vaccine product",
+   "antigens": [
+    "hepb",
+    "polio",
+    "diphtheria",
+    "tetanus",
+    "pertussis",
+    "hib"
+   ]
+  },
+  {
+   "code": "1162637003",
+   "display": "Acellular Bordetella pertussis and Clostridium tetani and Corynebacterium diphtheriae and Haemophilus influenzae type b and Hepatitis B virus and inactivated Human poliovirus antigens only vaccine product",
+   "antigens": [
+    "hepb",
+    "polio",
+    "diphtheria",
+    "tetanus",
+    "pertussis",
+    "hib"
+   ]
+  },
+  {
+   "code": "2091000221104",
+   "display": "Acellular Bordetella pertussis and Clostridium tetani and Corynebacterium diphtheriae and Haemophilus influenzae type b and Human poliovirus antigens only paediatric vaccine product",
+   "antigens": [
+    "polio",
+    "diphtheria",
+    "tetanus",
+    "pertussis",
+    "hib"
+   ]
+  },
+  {
+   "code": "871888001",
+   "display": "Acellular Bordetella pertussis and Clostridium tetani and Corynebacterium diphtheriae and Haemophilus influenzae type b and inactivated Human poliovirus antigens only vaccine product",
+   "antigens": [
+    "polio",
+    "diphtheria",
+    "tetanus",
+    "pertussis",
+    "hib"
+   ]
+  },
+  {
+   "code": "871891001",
+   "display": "Acellular Bordetella pertussis and Clostridium tetani and Corynebacterium diphtheriae and Hepatitis B and inactivated whole Human poliovirus antigens only vaccine product",
+   "antigens": [
+    "hepb",
+    "polio",
+    "diphtheria",
+    "tetanus",
+    "pertussis"
+   ]
+  },
+  {
+   "code": "871883005",
+   "display": "Acellular Bordetella pertussis and Clostridium tetani and Corynebacterium diphtheriae and Human poliovirus antigens only pediatric vaccine product",
+   "antigens": [
+    "polio",
+    "diphtheria",
+    "tetanus",
+    "pertussis"
+   ]
+  },
+  {
+   "code": "1381704004",
+   "display": "Acellular Bordetella pertussis and Clostridium tetani and Corynebacterium diphtheriae and Human poliovirus antigens only vaccine product",
+   "antigens": [
+    "polio",
+    "diphtheria",
+    "tetanus",
+    "pertussis"
+   ]
+  },
+  {
+   "code": "871893003",
+   "display": "Acellular Bordetella pertussis and Clostridium tetani and Corynebacterium diphtheriae and inactivated Human poliovirus antigens only vaccine product",
+   "antigens": [
+    "polio",
+    "diphtheria",
+    "tetanus",
+    "pertussis"
+   ]
+  },
+  {
+   "code": "871876003",
+   "display": "Acellular Bordetella pertussis and Clostridium tetani and Corynebacterium diphtheriae antigens only vaccine product",
+   "antigens": [
+    "diphtheria",
+    "tetanus",
+    "pertussis"
+   ]
+  },
+  {
+   "code": "871894009",
+   "display": "Acellular Bordetella pertussis and Clostridium tetani and low dose Corynebacterium diphtheriae and inactivated Human poliovirus antigens only vaccine product",
+   "antigens": [
+    "polio",
+    "diphtheria",
+    "tetanus",
+    "pertussis"
+   ]
+  },
+  {
+   "code": "318351000221106",
+   "display": "Acellular Bordetella pertussis and Clostridium tetani toxoid and Corynebacterium diphtheriae toxoid and inactivated whole Human Poliovirus serotype 1, 2 and 3 antigens only pediatric vaccine product",
+   "antigens": [
+    "polio",
+    "diphtheria",
+    "tetanus",
+    "pertussis"
+   ]
+  },
+  {
+   "code": "871889009",
+   "display": "Acellular Bordetella pertussis and Corynebacterium diphtheriae and Hepatitis B virus and inactivated whole Human poliovirus antigens only vaccine product",
+   "antigens": [
+    "hepb",
+    "polio",
+    "diphtheria",
+    "pertussis"
+   ]
+  },
+  {
+   "code": "318341000221109",
+   "display": "Acellular Bordetella pertussis and Corynebacterium diphtheriae toxoid and Clostridium tetani toxoid and Haemophilus influenzae type b capsular polysaccharide conjugated antigens only paediatric vaccine",
+   "antigens": [
+    "diphtheria",
+    "tetanus",
+    "pertussis",
+    "hib"
+   ]
+  },
+  {
+   "code": "871759008",
+   "display": "Acellular Bordetella pertussis only vaccine product",
+   "antigens": [
+    "pertussis"
+   ]
+  },
+  {
+   "code": "2081000221102",
+   "display": "Acellular Bordetella pertussis, Clostridium tetani and Corynebacterium diphtheriae toxoids, Haemophilus influenzae type b capsular polysaccharide conjugated, Hepatitis B virus surface antigens only paediatric vaccine",
+   "antigens": [
+    "hepb",
+    "diphtheria",
+    "tetanus",
+    "pertussis",
+    "hib"
+   ]
+  },
+  {
+   "code": "1162634005",
+   "display": "Acellular Bordetella pertussis, Clostridium tetani toxoid, Corynebacterium diphtheriae toxoid, Haemophilus influenzae type b conjugated, Hepatitis B virus and inactivated Human poliovirus antigens only paediatric vaccine product",
+   "antigens": [
+    "hepb",
+    "polio",
+    "diphtheria",
+    "tetanus",
+    "pertussis",
+    "hib"
+   ]
+  },
+  {
+   "code": "2051000221107",
+   "display": "Adult acellular Bordetella pertussis and Clostridium tetani toxoid and Corynebacterium diphtheriae toxoid antigens only vaccine product",
+   "antigens": [
+    "diphtheria",
+    "tetanus",
+    "pertussis"
+   ]
+  },
+  {
+   "code": "1287596002",
+   "display": "Adult B and BA.4/BA.5 lineage SARS-CoV-2 bivalent mRNA only vaccine product",
+   "antigens": [
+    "covid-19"
+   ]
+  },
+  {
+   "code": "1287964002",
+   "display": "B lineage SARS-CoV-2 monovalent mRNA only vaccine product",
+   "antigens": [
+    "covid-19"
+   ]
+  },
+  {
+   "code": "1861000221106",
+   "display": "Bacillus Calmette-Guerin antigen only vaccine product",
+   "antigens": [
+    "tuberculosis"
+   ]
+  },
+  {
+   "code": "319941000221104",
+   "display": "Bacillus Calmette-Guerin antigen only vaccine product in parenteral dose form",
+   "antigens": [
+    "tuberculosis"
+   ]
+  },
+  {
+   "code": "836402002",
+   "display": "Bacillus Calmette-Guerin antigen-containing vaccine product",
+   "antigens": [
+    "tuberculosis"
+   ]
+  },
+  {
+   "code": "871895005",
+   "display": "Bordetella pertussis and Clostridium tetani and Corynebacterium diphtheriae and Haemophilus influenzae type b and Hepatitis B virus and Human poliovirus antigens only vaccine product",
+   "antigens": [
+    "hepb",
+    "polio",
+    "diphtheria",
+    "tetanus",
+    "pertussis",
+    "hib"
+   ]
+  },
+  {
+   "code": "871886002",
+   "display": "Bordetella pertussis and Clostridium tetani and Corynebacterium diphtheriae and Haemophilus influenzae type b and Hepatitis B virus antigens only vaccine product",
+   "antigens": [
+    "hepb",
+    "diphtheria",
+    "tetanus",
+    "pertussis",
+    "hib"
+   ]
+  },
+  {
+   "code": "871887006",
+   "display": "Bordetella pertussis and Clostridium tetani and Corynebacterium diphtheriae and Haemophilus influenzae type b and Human poliovirus antigens only vaccine product",
+   "antigens": [
+    "polio",
+    "diphtheria",
+    "tetanus",
+    "pertussis",
+    "hib"
+   ]
+  },
+  {
+   "code": "871839001",
+   "display": "Bordetella pertussis and Clostridium tetani and Corynebacterium diphtheriae and Haemophilus influenzae type b antigens only vaccine product",
+   "antigens": [
+    "diphtheria",
+    "tetanus",
+    "pertussis",
+    "hib"
+   ]
+  },
+  {
+   "code": "1156879008",
+   "display": "Bordetella pertussis and Clostridium tetani and Corynebacterium diphtheriae and Hepatitis B virus antigens only vaccine product",
+   "antigens": [
+    "hepb",
+    "diphtheria",
+    "tetanus",
+    "pertussis"
+   ]
+  },
+  {
+   "code": "871928003",
+   "display": "Bordetella pertussis and Clostridium tetani and Corynebacterium diphtheriae and Human poliovirus and Measles morbillivirus antigens only vaccine product",
+   "antigens": [
+    "polio",
+    "diphtheria",
+    "tetanus",
+    "pertussis",
+    "measles"
+   ]
+  },
+  {
+   "code": "871878002",
+   "display": "Bordetella pertussis and Clostridium tetani and Corynebacterium diphtheriae and Human poliovirus antigens only vaccine product",
+   "antigens": [
+    "polio",
+    "diphtheria",
+    "tetanus",
+    "pertussis"
+   ]
+  },
+  {
+   "code": "871875004",
+   "display": "Bordetella pertussis and Clostridium tetani and Corynebacterium diphtheriae antigens only vaccine product",
+   "antigens": [
+    "diphtheria",
+    "tetanus",
+    "pertussis"
+   ]
+  },
+  {
+   "code": "871758000",
+   "display": "Bordetella pertussis antigen only vaccine product",
+   "antigens": [
+    "pertussis"
+   ]
+  },
+  {
+   "code": "601000221108",
+   "display": "Bordetella pertussis antigen-containing vaccine product",
+   "antigens": [
+    "pertussis"
+   ]
+  },
+  {
+   "code": "1345202008",
+   "display": "Chikungunya virus antigen only vaccine product",
+   "antigens": [
+    "chikungunya"
+   ]
+  },
+  {
+   "code": "1345042009",
+   "display": "Chikungunya virus antigen-containing vaccine product",
+   "antigens": [
+    "chikungunya"
+   ]
+  },
+  {
+   "code": "871890000",
+   "display": "Clostridium tetani and Corynebacterium diphtheriae and Haemophilus influenzae type b and Human poliovirus antigens only vaccine product",
+   "antigens": [
+    "polio",
+    "diphtheria",
+    "tetanus",
+    "hib"
+   ]
+  },
+  {
+   "code": "871929006",
+   "display": "Clostridium tetani and Corynebacterium diphtheriae and Hepatitis B virus antigens only vaccine product",
+   "antigens": [
+    "hepb",
+    "diphtheria",
+    "tetanus"
+   ]
+  },
+  {
+   "code": "871837004",
+   "display": "Clostridium tetani and Corynebacterium diphtheriae and Human poliovirus antigens only vaccine product",
+   "antigens": [
+    "polio",
+    "diphtheria",
+    "tetanus"
+   ]
+  },
+  {
+   "code": "871826000",
+   "display": "Clostridium tetani and Corynebacterium diphtheriae antigens only vaccine product",
+   "antigens": [
+    "diphtheria",
+    "tetanus"
+   ]
+  },
+  {
+   "code": "2031000221103",
+   "display": "Clostridium tetani and Corynebacterium diphtheriae toxoids only adult vaccine product",
+   "antigens": [
+    "diphtheria",
+    "tetanus"
+   ]
+  },
+  {
+   "code": "871816007",
+   "display": "Clostridium tetani and Human poliovirus antigens only vaccine product",
+   "antigens": [
+    "polio",
+    "tetanus"
+   ]
+  },
+  {
+   "code": "871838009",
+   "display": "Clostridium tetani and low dose Corynebacterium diphtheriae and inactivated Human poliovirus antigens only vaccine product",
+   "antigens": [
+    "polio",
+    "diphtheria",
+    "tetanus"
+   ]
+  },
+  {
+   "code": "871827009",
+   "display": "Clostridium tetani and low dose Corynebacterium diphtheriae antigens only vaccine product",
+   "antigens": [
+    "diphtheria",
+    "tetanus"
+   ]
+  },
+  {
+   "code": "871742003",
+   "display": "Clostridium tetani antigen only vaccine product",
+   "antigens": [
+    "tetanus"
+   ]
+  },
+  {
+   "code": "863911006",
+   "display": "Clostridium tetani antigen-containing vaccine product",
+   "antigens": [
+    "tetanus"
+   ]
+  },
+  {
+   "code": "775641005",
+   "display": "Clostridium tetani toxoid adsorbed and Corynebacterium diphtheriae toxoid antigens only vaccine product",
+   "antigens": [
+    "diphtheria",
+    "tetanus"
+   ]
+  },
+  {
+   "code": "777725002",
+   "display": "Clostridium tetani toxoid antigen adsorbed only vaccine product",
+   "antigens": [
+    "tetanus"
+   ]
+  },
+  {
+   "code": "2021000221101",
+   "display": "Clostridium tetani toxoid antigen only vaccine product",
+   "antigens": [
+    "tetanus"
+   ]
+  },
+  {
+   "code": "1101000221104",
+   "display": "Clostridium tetani toxoid antigen-containing vaccine product",
+   "antigens": [
+    "tetanus"
+   ]
+  },
+  {
+   "code": "871729003",
+   "display": "Corynebacterium diphtheriae antigen only vaccine product",
+   "antigens": [
+    "diphtheria"
+   ]
+  },
+  {
+   "code": "836381006",
+   "display": "Corynebacterium diphtheriae antigen-containing vaccine product",
+   "antigens": [
+    "diphtheria"
+   ]
+  },
+  {
+   "code": "871830002",
+   "display": "Corynebacterium diphtheriae toxoid antigen-containing vaccine product",
+   "antigens": [
+    "diphtheria"
+   ]
+  },
+  {
+   "code": "29061000087103",
+   "display": "COVID-19 non-replicating viral vector vaccine",
+   "antigens": [
+    "covid-19"
+   ]
+  },
+  {
+   "code": "28531000087107",
+   "display": "COVID-19 vaccine",
+   "antigens": [
+    "covid-19"
+   ]
+  },
+  {
+   "code": "871720004",
+   "display": "Dengue virus antigen only vaccine product",
+   "antigens": [
+    "dengue"
+   ]
+  },
+  {
+   "code": "840563003",
+   "display": "Dengue virus antigen-containing vaccine product",
+   "antigens": [
+    "dengue"
+   ]
+  },
+  {
+   "code": "871721000",
+   "display": "Ebolavirus antigen only vaccine product",
+   "antigens": [
+    "ebola"
+   ]
+  },
+  {
+   "code": "836421005",
+   "display": "Ebolavirus antigen-containing vaccine product",
+   "antigens": [
+    "ebola"
+   ]
+  },
+  {
+   "code": "871806004",
+   "display": "Haemophilus influenzae type b and Hepatitis B virus antigens only vaccine product",
+   "antigens": [
+    "hepb",
+    "hib"
+   ]
+  },
+  {
+   "code": "1119351006",
+   "display": "Haemophilus influenzae type b and Neisseria meningitidis serogroup C and Y antigens only vaccine product",
+   "antigens": [
+    "hib",
+    "meningococcal"
+   ]
+  },
+  {
+   "code": "836500008",
+   "display": "Haemophilus influenzae type b and Neisseria meningitidis serogroup C antigens only vaccine product",
+   "antigens": [
+    "hib",
+    "meningococcal"
+   ]
+  },
+  {
+   "code": "871764007",
+   "display": "Haemophilus influenzae type b antigen only vaccine product",
+   "antigens": [
+    "hib"
+   ]
+  },
+  {
+   "code": "836380007",
+   "display": "Haemophilus influenzae type b antigen-containing vaccine product",
+   "antigens": [
+    "hib"
+   ]
+  },
+  {
+   "code": "2041000221105",
+   "display": "Haemophilus influenzae type b capsular polysaccharide antigen conjugated only vaccine product",
+   "antigens": [
+    "hib"
+   ]
+  },
+  {
+   "code": "1010689004",
+   "display": "Haemophilus influenzae type b capsular polysaccharide polyribosylribitol phosphate antigen conjugated to Clostridium tetani toxoid only vaccine product",
+   "antigens": [
+    "hib"
+   ]
+  },
+  {
+   "code": "871803007",
+   "display": "Hepatitis A and Hepatitis B virus antigens only vaccine product",
+   "antigens": [
+    "hepb",
+    "hepa"
+   ]
+  },
+  {
+   "code": "871804001",
+   "display": "Hepatitis A virus and Salmonella enterica subspecies enterica serovar Typhi antigens only vaccine product",
+   "antigens": [
+    "hepa",
+    "typhoid"
+   ]
+  },
+  {
+   "code": "865997008",
+   "display": "Hepatitis A virus antigen only adult vaccine product",
+   "antigens": [
+    "hepa"
+   ]
+  },
+  {
+   "code": "871750007",
+   "display": "Hepatitis A virus antigen only pediatric vaccine product",
+   "antigens": [
+    "hepa"
+   ]
+  },
+  {
+   "code": "871751006",
+   "display": "Hepatitis A virus antigen only vaccine product",
+   "antigens": [
+    "hepa"
+   ]
+  },
+  {
+   "code": "836375003",
+   "display": "Hepatitis A virus antigen-containing vaccine product",
+   "antigens": [
+    "hepa"
+   ]
+  },
+  {
+   "code": "1296677004",
+   "display": "Hepatitis B high dose recombinant surface antigen only vaccine product",
+   "antigens": [
+    "hepb"
+   ]
+  },
+  {
+   "code": "1296676008",
+   "display": "Hepatitis B recombinant adsorbed surface antigen only vaccine product",
+   "antigens": [
+    "hepb"
+   ]
+  },
+  {
+   "code": "1304283008",
+   "display": "Hepatitis B recombinant surface antigen only vaccine product",
+   "antigens": [
+    "hepb"
+   ]
+  },
+  {
+   "code": "871925000",
+   "display": "Hepatitis B surface antigen only vaccine product",
+   "antigens": [
+    "hepb"
+   ]
+  },
+  {
+   "code": "871822003",
+   "display": "Hepatitis B virus antigen only vaccine product",
+   "antigens": [
+    "hepb"
+   ]
+  },
+  {
+   "code": "836374004",
+   "display": "Hepatitis B virus antigen-containing vaccine product",
+   "antigens": [
+    "hepb"
+   ]
+  },
+  {
+   "code": "871908002",
+   "display": "Human alphaherpesvirus 3 and Measles morbillivirus and Mumps orthorubulavirus and Rubella virus antigens only vaccine product",
+   "antigens": [
+    "measles",
+    "mumps",
+    "rubella",
+    "varicella"
+   ]
+  },
+  {
+   "code": "871919004",
+   "display": "Human alphaherpesvirus 3 antigen only vaccine product",
+   "antigens": [
+    "varicella"
+   ]
+  },
+  {
+   "code": "836495005",
+   "display": "Human alphaherpesvirus 3 antigen-containing vaccine product",
+   "antigens": [
+    "varicella"
+   ]
+  },
+  {
+   "code": "1156183006",
+   "display": "Human alphaherpesvirus 3 recombinant surface glycoprotein E antigen only vaccine product",
+   "antigens": [
+    "zoster"
+   ]
+  },
+  {
+   "code": "1991000221106",
+   "display": "Human papillomavirus 16 and 18 antigens only vaccine product",
+   "antigens": [
+    "hpv"
+   ]
+  },
+  {
+   "code": "2001000221108",
+   "display": "Human papillomavirus 6, 11, 16 and 18 antigens only vaccine product",
+   "antigens": [
+    "hpv"
+   ]
+  },
+  {
+   "code": "1209197008",
+   "display": "Human papillomavirus 6, 11, 16, 18, 31, 33, 45, 52 and 58 antigens only vaccine product",
+   "antigens": [
+    "hpv"
+   ]
+  },
+  {
+   "code": "911000221103",
+   "display": "Human papillomavirus antigen only vaccine product",
+   "antigens": [
+    "hpv"
+   ]
+  },
+  {
+   "code": "836379009",
+   "display": "Human papillomavirus antigen-containing vaccine product",
+   "antigens": [
+    "hpv"
+   ]
+  },
+  {
+   "code": "871739009",
+   "display": "Human poliovirus antigen only vaccine product",
+   "antigens": [
+    "polio"
+   ]
+  },
+  {
+   "code": "1031000221108",
+   "display": "Human poliovirus antigen-containing vaccine product",
+   "antigens": [
+    "polio"
+   ]
+  },
+  {
+   "code": "1399530002",
+   "display": "Inactivated whole cell Bordetella pertussis antigen only vaccine product",
+   "antigens": [
+    "pertussis"
+   ]
+  },
+  {
+   "code": "121000221105",
+   "display": "Inactivated whole Hepatitis A and Hepatitis B surface antigens only vaccine product",
+   "antigens": [
+    "hepb",
+    "hepa"
+   ]
+  },
+  {
+   "code": "91000221102",
+   "display": "Inactivated whole Hepatitis A virus antigen only vaccine product",
+   "antigens": [
+    "hepa"
+   ]
+  },
+  {
+   "code": "1010318006",
+   "display": "Inactivated whole Hepatitis A virus GBM strain antigen only vaccine product",
+   "antigens": [
+    "hepa"
+   ]
+  },
+  {
+   "code": "1010308001",
+   "display": "Inactivated whole Hepatitis A virus HM-175 strain antigen only vaccine product",
+   "antigens": [
+    "hepa"
+   ]
+  },
+  {
+   "code": "871740006",
+   "display": "Inactivated whole Human poliovirus antigen only vaccine product",
+   "antigens": [
+    "polio"
+   ]
+  },
+  {
+   "code": "1119279002",
+   "display": "Inactivated whole Influenza A virus subtype H5N1 antigen only vaccine product",
+   "antigens": [
+    "influenza"
+   ]
+  },
+  {
+   "code": "871825001",
+   "display": "Inactivated whole Japanese encephalitis virus antigen adsorbed only vaccine product",
+   "antigens": [
+    "japanese-encephalitis"
+   ]
+  },
+  {
+   "code": "871725009",
+   "display": "Inactivated whole Japanese encephalitis virus antigen only vaccine product",
+   "antigens": [
+    "japanese-encephalitis"
+   ]
+  },
+  {
+   "code": "2201000221100",
+   "display": "Inactivated whole Rabies lyssavirus antigen grown in brain tissue only vaccine product",
+   "antigens": [
+    "rabies"
+   ]
+  },
+  {
+   "code": "2191000221103",
+   "display": "Inactivated whole Rabies lyssavirus antigen grown in cellular line only vaccine product",
+   "antigens": [
+    "rabies"
+   ]
+  },
+  {
+   "code": "1157024006",
+   "display": "Inactivated whole SARS-CoV-2 antigen vaccine",
+   "antigens": [
+    "covid-19"
+   ]
+  },
+  {
+   "code": "1362134008",
+   "display": "Inactivated whole Vibrio cholerae and Vibrio cholerae recombinant toxin B subunit antigens only vaccine product in oral dose form",
+   "antigens": [
+    "cholera"
+   ]
+  },
+  {
+   "code": "1001000221103",
+   "display": "Inactivated whole Vibrio cholerae antigen only vaccine product in oral dose form",
+   "antigens": [
+    "cholera"
+   ]
+  },
+  {
+   "code": "1157356006",
+   "display": "Influenza A virus A/California/7/2009 (H1N1)-like virus strain split virion hemagglutinin antigen only vaccine product",
+   "antigens": [
+    "influenza"
+   ]
+  },
+  {
+   "code": "1162629006",
+   "display": "Influenza A virus A/Indonesia/05/2005 (H5N1)-like virus strain split virion hemagglutinin antigen only vaccine product",
+   "antigens": [
+    "influenza"
+   ]
+  },
+  {
+   "code": "871772009",
+   "display": "Influenza A virus subtype H1N1 antigen only vaccine product",
+   "antigens": [
+    "influenza"
+   ]
+  },
+  {
+   "code": "1003499009",
+   "display": "Influenza A virus subtype H5N1 antigen only vaccine product",
+   "antigens": [
+    "influenza"
+   ]
+  },
+  {
+   "code": "30041000234101",
+   "display": "Influenza A virus subtype H5N8 antigen only vaccine product",
+   "antigens": [
+    "influenza"
+   ]
+  },
+  {
+   "code": "2261000221104",
+   "display": "Influenza A virus subtypes H1N1 and H3N2 and Influenza B virus Victoria and Yamagata lineage antigens only vaccine product",
+   "antigens": [
+    "influenza"
+   ]
+  },
+  {
+   "code": "2211000221102",
+   "display": "Influenza A virus subtypes H1N1 and H3N2 and influenza B virus Victoria lineage antigens only vaccine product",
+   "antigens": [
+    "influenza"
+   ]
+  },
+  {
+   "code": "1399583005",
+   "display": "Influenza virus and severe acute respiratory syndrome coronavirus 2 antigens only vaccine product",
+   "antigens": [
+    "influenza",
+    "covid-19"
+   ]
+  },
+  {
+   "code": "1181000221105",
+   "display": "Influenza virus antigen only vaccine product",
+   "antigens": [
+    "influenza"
+   ]
+  },
+  {
+   "code": "871768005",
+   "display": "Influenza virus antigen only vaccine product in nasal dose form",
+   "antigens": [
+    "influenza"
+   ]
+  },
+  {
+   "code": "836377006",
+   "display": "Influenza virus antigen-containing vaccine product",
+   "antigens": [
+    "influenza"
+   ]
+  },
+  {
+   "code": "1397103008",
+   "display": "Influenza virus mRNA only vaccine product",
+   "antigens": [
+    "influenza"
+   ]
+  },
+  {
+   "code": "1397308007",
+   "display": "Influenza virus mRNA-containing vaccine product",
+   "antigens": [
+    "influenza"
+   ]
+  },
+  {
+   "code": "871724008",
+   "display": "Japanese encephalitis virus antigen only vaccine product",
+   "antigens": [
+    "japanese-encephalitis"
+   ]
+  },
+  {
+   "code": "836378001",
+   "display": "Japanese encephalitis virus antigen-containing vaccine product",
+   "antigens": [
+    "japanese-encephalitis"
+   ]
+  },
+  {
+   "code": "1345036005",
+   "display": "Live attenuated Chikungunya virus antigen only vaccine product",
+   "antigens": [
+    "chikungunya"
+   ]
+  },
+  {
+   "code": "1010322001",
+   "display": "Live attenuated Human alphaherpesvirus 3 Oka strain only vaccine product",
+   "antigens": [
+    "varicella"
+   ]
+  },
+  {
+   "code": "1010310004",
+   "display": "Live attenuated Human alphaherpesvirus 3 Oka-Merck strain only vaccine product",
+   "antigens": [
+    "varicella"
+   ]
+  },
+  {
+   "code": "2221000221107",
+   "display": "Live attenuated Human alphaherpesvirus 3 only vaccine product",
+   "antigens": [
+    "varicella"
+   ]
+  },
+  {
+   "code": "1397313006",
+   "display": "Live attenuated Human poliovirus serotype 1, 2 and 3 antigens only vaccine product",
+   "antigens": [
+    "polio"
+   ]
+  },
+  {
+   "code": "1051000221104",
+   "display": "Live attenuated Human poliovirus serotypes 1 and 3 antigens only vaccine product in oral dose form",
+   "antigens": [
+    "polio"
+   ]
+  },
+  {
+   "code": "1010313002",
+   "display": "Live attenuated Influenza virus antigen only vaccine product",
+   "antigens": [
+    "influenza"
+   ]
+  },
+  {
+   "code": "2251000221101",
+   "display": "Live attenuated Measles morbillivirus and Mumps orthorubulavirus and Rubella virus and Human alphaherpesvirus 3 antigens only vaccine product",
+   "antigens": [
+    "measles",
+    "mumps",
+    "rubella",
+    "varicella"
+   ]
+  },
+  {
+   "code": "2241000221103",
+   "display": "Live attenuated Measles morbillivirus and Mumps orthorubulavirus and Rubella virus antigens only vaccine product",
+   "antigens": [
+    "measles",
+    "mumps",
+    "rubella"
+   ]
+  },
+  {
+   "code": "2231000221105",
+   "display": "Live attenuated Measles morbillivirus and Rubella virus antigens only vaccine product",
+   "antigens": [
+    "measles",
+    "rubella"
+   ]
+  },
+  {
+   "code": "871766009",
+   "display": "Live attenuated Measles morbillivirus antigen only vaccine product",
+   "antigens": [
+    "measles"
+   ]
+  },
+  {
+   "code": "871738001",
+   "display": "Live attenuated Mumps orthorubulavirus antigen only vaccine product",
+   "antigens": [
+    "mumps"
+   ]
+  },
+  {
+   "code": "1081000221109",
+   "display": "Live attenuated Rotavirus antigen only vaccine product",
+   "antigens": [
+    "rotavirus"
+   ]
+  },
+  {
+   "code": "1297215000",
+   "display": "Live attenuated Rubella virus antigen only vaccine product",
+   "antigens": [
+    "rubella"
+   ]
+  },
+  {
+   "code": "971000221109",
+   "display": "Live attenuated Salmonella enterica subspecies enterica serovar Typhi antigen only vaccine product in oral dose form",
+   "antigens": [
+    "typhoid"
+   ]
+  },
+  {
+   "code": "1269346004",
+   "display": "Live attenuated Vaccinia virus antigen only vaccine product",
+   "antigens": [
+    "orthopoxvirus"
+   ]
+  },
+  {
+   "code": "1011000221100",
+   "display": "Live attenuated Vibrio cholerae antigen only vaccine product in oral dose form",
+   "antigens": [
+    "cholera"
+   ]
+  },
+  {
+   "code": "1121000221106",
+   "display": "Live attenuated Yellow fever virus antigen only vaccine product",
+   "antigens": [
+    "yellow-fever"
+   ]
+  },
+  {
+   "code": "45891000087103",
+   "display": "Live attenuated Zaire ebolavirus antigen only vaccine product",
+   "antigens": [
+    "ebola"
+   ]
+  },
+  {
+   "code": "462321000124107",
+   "display": "Low dose acellular Bordetella pertussis and Clostridium tetani and low dose Corynebacterium diphtheriae antigens only vaccine product",
+   "antigens": [
+    "diphtheria",
+    "tetanus",
+    "pertussis"
+   ]
+  },
+  {
+   "code": "871730008",
+   "display": "Low dose Corynebacterium diphtheriae antigen only vaccine product",
+   "antigens": [
+    "diphtheria"
+   ]
+  },
+  {
+   "code": "871831003",
+   "display": "Measles morbillivirus and Mumps orthorubulavirus and Rubella virus antigens only vaccine product",
+   "antigens": [
+    "measles",
+    "mumps",
+    "rubella"
+   ]
+  },
+  {
+   "code": "1252703004",
+   "display": "Measles morbillivirus and Mumps orthorubulavirus antigens only vaccine product",
+   "antigens": [
+    "measles",
+    "mumps"
+   ]
+  },
+  {
+   "code": "871817003",
+   "display": "Measles morbillivirus and Rubella virus antigens only vaccine product",
+   "antigens": [
+    "measles",
+    "rubella"
+   ]
+  },
+  {
+   "code": "871765008",
+   "display": "Measles morbillivirus antigen only vaccine product",
+   "antigens": [
+    "measles"
+   ]
+  },
+  {
+   "code": "836382004",
+   "display": "Measles morbillivirus antigen-containing vaccine product",
+   "antigens": [
+    "measles"
+   ]
+  },
+  {
+   "code": "1293025000",
+   "display": "Modified Vaccinia virus Ankara antigen only vaccine product",
+   "antigens": [
+    "orthopoxvirus"
+   ]
+  },
+  {
+   "code": "871737006",
+   "display": "Mumps orthorubulavirus antigen only vaccine product",
+   "antigens": [
+    "mumps"
+   ]
+  },
+  {
+   "code": "836498007",
+   "display": "Mumps orthorubulavirus antigen-containing vaccine product",
+   "antigens": [
+    "mumps"
+   ]
+  },
+  {
+   "code": "921000221108",
+   "display": "Neisseria meningitidis antigen only vaccine product",
+   "antigens": [
+    "meningococcal"
+   ]
+  },
+  {
+   "code": "836401009",
+   "display": "Neisseria meningitidis antigen-containing vaccine product",
+   "antigens": [
+    "meningococcal"
+   ]
+  },
+  {
+   "code": "1061000221102",
+   "display": "Neisseria meningitidis capsular polysaccharide antigen-only vaccine product",
+   "antigens": [
+    "meningococcal"
+   ]
+  },
+  {
+   "code": "871871008",
+   "display": "Neisseria meningitidis serogroup A and C antigens only vaccine product",
+   "antigens": [
+    "meningococcal"
+   ]
+  },
+  {
+   "code": "1252690003",
+   "display": "Neisseria meningitidis serogroup A antigen only vaccine product",
+   "antigens": [
+    "meningococcal"
+   ]
+  },
+  {
+   "code": "52821000087108",
+   "display": "Neisseria meningitidis serogroup A capsular polysaccharide conjugated antigen only vaccine product",
+   "antigens": [
+    "meningococcal"
+   ]
+  },
+  {
+   "code": "1397266006",
+   "display": "Neisseria meningitidis serogroup A, B, C, W and Y antigens only vaccine product",
+   "antigens": [
+    "meningococcal",
+    "meningococcal-b"
+   ]
+  },
+  {
+   "code": "1382083004",
+   "display": "Neisseria meningitidis serogroup A, C, and W135 capsular polysaccharide unconjugated antigens only vaccine product",
+   "antigens": [
+    "meningococcal"
+   ]
+  },
+  {
+   "code": "871916006",
+   "display": "Neisseria meningitidis serogroup A, C, W135 and Y capsular oligosaccharide conjugated antigens only vaccine product",
+   "antigens": [
+    "meningococcal"
+   ]
+  },
+  {
+   "code": "1971000221105",
+   "display": "Neisseria meningitidis serogroup A, C, W135 and Y capsular polysaccharide conjugated antigens only vaccine product",
+   "antigens": [
+    "meningococcal"
+   ]
+  },
+  {
+   "code": "871873006",
+   "display": "Neisseria meningitidis serogroup A, C, W135 and Y only vaccine product",
+   "antigens": [
+    "meningococcal"
+   ]
+  },
+  {
+   "code": "1396376000",
+   "display": "Neisseria meningitidis serogroup B and C antigens only vaccine product",
+   "antigens": [
+    "meningococcal",
+    "meningococcal-b"
+   ]
+  },
+  {
+   "code": "1981000221108",
+   "display": "Neisseria meningitidis serogroup B antigen only vaccine product",
+   "antigens": [
+    "meningococcal-b"
+   ]
+  },
+  {
+   "code": "951000221102",
+   "display": "Neisseria meningitidis serogroup C capsular polysaccharide conjugated antigen only vaccine product",
+   "antigens": [
+    "meningococcal"
+   ]
+  },
+  {
+   "code": "871866001",
+   "display": "Neisseria meningitidis serogroup C only vaccine product",
+   "antigens": [
+    "meningococcal"
+   ]
+  },
+  {
+   "code": "1397320004",
+   "display": "Orthopneumovirus hominis mRNA only vaccine product",
+   "antigens": [
+    "rsv"
+   ]
+  },
+  {
+   "code": "1297217008",
+   "display": "Paediatric acellular Bordetella pertussis and Clostridium tetani toxoid and Corynebacterium diphtheriae toxoid antigens only vaccine product",
+   "antigens": [
+    "diphtheria",
+    "tetanus",
+    "pertussis"
+   ]
+  },
+  {
+   "code": "1287595003",
+   "display": "Paediatric B and BA.4/BA.5 lineage SARS-CoV-2 bivalent mRNA only vaccine product",
+   "antigens": [
+    "covid-19"
+   ]
+  },
+  {
+   "code": "1296864005",
+   "display": "Pediatric Hepatitis B recombinant adsorbed surface antigen only vaccine product",
+   "antigens": [
+    "hepb"
+   ]
+  },
+  {
+   "code": "1296753004",
+   "display": "Pediatric vaccine inactivated whole Hepatitis A and Hepatitis B surface antigens only vaccine product",
+   "antigens": [
+    "hepb",
+    "hepa"
+   ]
+  },
+  {
+   "code": "45861000087106",
+   "display": "Plasmodium falciparum antigen-containing vaccine product",
+   "antigens": [
+    "malaria"
+   ]
+  },
+  {
+   "code": "871726005",
+   "display": "Rabies lyssavirus antigen only vaccine product",
+   "antigens": [
+    "rabies"
+   ]
+  },
+  {
+   "code": "836393002",
+   "display": "Rabies lyssavirus antigen-containing vaccine product",
+   "antigens": [
+    "rabies"
+   ]
+  },
+  {
+   "code": "51311000087100",
+   "display": "Respiratory syncytial virus only vaccine product",
+   "antigens": [
+    "rsv"
+   ]
+  },
+  {
+   "code": "871761004",
+   "display": "Rotavirus antigen only vaccine product",
+   "antigens": [
+    "rotavirus"
+   ]
+  },
+  {
+   "code": "836387005",
+   "display": "Rotavirus antigen-containing vaccine product",
+   "antigens": [
+    "rotavirus"
+   ]
+  },
+  {
+   "code": "871732000",
+   "display": "Rubella virus antigen only vaccine product",
+   "antigens": [
+    "rubella"
+   ]
+  },
+  {
+   "code": "836388000",
+   "display": "Rubella virus antigen-containing vaccine product",
+   "antigens": [
+    "rubella"
+   ]
+  },
+  {
+   "code": "1399557000",
+   "display": "Salmonella enterica subspecies enterica serovar Paratyphi A and Salmonella enterica subspecies enterica serovar Paratyphi B and Salmonella enterica subspecies enterica serovar Typhi antigens only vaccine product",
+   "antigens": [
+    "typhoid"
+   ]
+  },
+  {
+   "code": "961000221100",
+   "display": "Salmonella enterica subspecies enterica serovar Typhi antigen only vaccine product",
+   "antigens": [
+    "typhoid"
+   ]
+  },
+  {
+   "code": "836390004",
+   "display": "Salmonella enterica subspecies enterica serovar Typhi antigen-containing vaccine product",
+   "antigens": [
+    "typhoid"
+   ]
+  },
+  {
+   "code": "2171000221104",
+   "display": "Salmonella enterica subspecies enterica serovar Typhi capsular polysaccharide unconjugated antigen only vaccine product in parenteral dose form",
+   "antigens": [
+    "typhoid"
+   ]
+  },
+  {
+   "code": "871755002",
+   "display": "Salmonella enterica subspecies enterica serovar Typhi capsular polysaccharide Vi antigen only vaccine product",
+   "antigens": [
+    "typhoid"
+   ]
+  },
+  {
+   "code": "1119305005",
+   "display": "SARS-CoV-2 antigen vaccine",
+   "antigens": [
+    "covid-19"
+   ]
+  },
+  {
+   "code": "1187593009",
+   "display": "SARS-CoV-2 DNA plasmid encoding spike protein vaccine",
+   "antigens": [
+    "covid-19"
+   ]
+  },
+  {
+   "code": "1119349007",
+   "display": "SARS-CoV-2 mRNA vaccine",
+   "antigens": [
+    "covid-19"
+   ]
+  },
+  {
+   "code": "1162643001",
+   "display": "SARS-CoV-2 recombinant spike protein antigen vaccine",
+   "antigens": [
+    "covid-19"
+   ]
+  },
+  {
+   "code": "30141000087107",
+   "display": "SARS-CoV-2 virus-like particle antigen vaccine",
+   "antigens": [
+    "covid-19"
+   ]
+  },
+  {
+   "code": "981000221107",
+   "display": "Streptococcus pneumoniae antigen only vaccine product",
+   "antigens": [
+    "pneumococcal"
+   ]
+  },
+  {
+   "code": "836398006",
+   "display": "Streptococcus pneumoniae antigen-containing vaccine product",
+   "antigens": [
+    "pneumococcal"
+   ]
+  },
+  {
+   "code": "1801000221105",
+   "display": "Streptococcus pneumoniae capsular polysaccharide antigen conjugated only vaccine product",
+   "antigens": [
+    "pneumococcal"
+   ]
+  },
+  {
+   "code": "1119220001",
+   "display": "Streptococcus pneumoniae Danish serotype 1, 2, 3, 4, 5, 6B, 7F, 8, 9N, 9V, 10A, 11A, 12F, 14, 15B, 17F, 18C, 19A, 19F, 20, 22F, 23F, and 33F capsular polysaccharide antigens only vaccine product",
+   "antigens": [
+    "pneumococcal"
+   ]
+  },
+  {
+   "code": "1252709000",
+   "display": "Streptococcus pneumoniae Danish serotype 1, 3, 4, 5, 6A, 6B, 7F, 8, 9V, 10A, 11A, 12F, 14, 15B, 18C, 19A, 19F, 22F, 23F, 33F capsular polysaccharide antigens conjugated only vaccine product",
+   "antigens": [
+    "pneumococcal"
+   ]
+  },
+  {
+   "code": "1252708008",
+   "display": "Streptococcus pneumoniae Danish serotype 1, 3, 4, 5, 6A, 6B, 7F, 9V, 14, 18C, 19A, 19F, 22F, 23F, and 33F capsular polysaccharide conjugated antigens only vaccine product",
+   "antigens": [
+    "pneumococcal"
+   ]
+  },
+  {
+   "code": "51451000087105",
+   "display": "Streptococcus pneumoniae Danish serotype 1, 3, 4, 5, 6A, 6B, 7F, 9V, 14, 18C, 19A, 19F, 23F, capsular polysaccharide conjugated antigens only vaccine product",
+   "antigens": [
+    "pneumococcal"
+   ]
+  },
+  {
+   "code": "1052330009",
+   "display": "Streptococcus pneumoniae Danish serotype 1, 4, 5, 6B, 7F, 9V, 14, 18C, 19F, and 23F capsular polysaccharide antigens conjugated only vaccine product",
+   "antigens": [
+    "pneumococcal"
+   ]
+  },
+  {
+   "code": "1360050007",
+   "display": "Streptococcus pneumoniae Danish serotype 3, 6A, 7F, 8, 9N, 10A, 11A, 12F, 15A, de-O-acetylated 15B, 16F, 17F, 19A, 20A, 22F, 23A, 23B, 24F, 31, 33F, 35B capsular polysaccharide antigens conjugated only vaccine product",
+   "antigens": [
+    "pneumococcal"
+   ]
+  },
+  {
+   "code": "1052328007",
+   "display": "Streptococcus pneumoniae Danish serotype 4, 6B, 9V, 14, 18C, 19F, and 23F capsular polysaccharide antigens conjugated only vaccine product",
+   "antigens": [
+    "pneumococcal"
+   ]
+  },
+  {
+   "code": "1287338003",
+   "display": "Tick-borne encephalitis virus antigen only pediatric vaccine product",
+   "antigens": [
+    "tbe"
+   ]
+  },
+  {
+   "code": "871719005",
+   "display": "Tick-borne encephalitis virus antigen only vaccine product",
+   "antigens": [
+    "tbe"
+   ]
+  },
+  {
+   "code": "836403007",
+   "display": "Tick-borne encephalitis virus antigen-containing vaccine product",
+   "antigens": [
+    "tbe"
+   ]
+  },
+  {
+   "code": "1131000221109",
+   "display": "Vaccine product containing only inactivated whole Rabies lyssavirus antigen",
+   "antigens": [
+    "rabies"
+   ]
+  },
+  {
+   "code": "1290764006",
+   "display": "Vaccine product containing only live pentavalent Rotavirus antigen",
+   "antigens": [
+    "rotavirus"
+   ]
+  },
+  {
+   "code": "871727001",
+   "display": "Vaccinia virus antigen only vaccine product",
+   "antigens": [
+    "orthopoxvirus"
+   ]
+  },
+  {
+   "code": "836389008",
+   "display": "Vaccinia virus antigen-containing vaccine product",
+   "antigens": [
+    "orthopoxvirus"
+   ]
+  },
+  {
+   "code": "1290625002",
+   "display": "Variola virus antigen only vaccine product",
+   "antigens": [
+    "orthopoxvirus"
+   ]
+  },
+  {
+   "code": "1290624003",
+   "display": "Variola virus antigen-containing vaccine product",
+   "antigens": [
+    "orthopoxvirus"
+   ]
+  },
+  {
+   "code": "991000221105",
+   "display": "Vibrio cholerae antigen only vaccine product",
+   "antigens": [
+    "cholera"
+   ]
+  },
+  {
+   "code": "2181000221101",
+   "display": "Vibrio cholerae antigen only vaccine product in oral dose form",
+   "antigens": [
+    "cholera"
+   ]
+  },
+  {
+   "code": "836383009",
+   "display": "Vibrio cholerae antigen-containing vaccine product",
+   "antigens": [
+    "cholera"
+   ]
+  },
+  {
+   "code": "774618008",
+   "display": "Whole cell Bordetella pertussis and Clostridium tetani toxoid adsorbed and Corynebacterium diphtheriae toxoid antigens only vaccine product",
+   "antigens": [
+    "diphtheria",
+    "tetanus",
+    "pertussis"
+   ]
+  },
+  {
+   "code": "2061000221109",
+   "display": "Whole cell Bordetella pertussis and Clostridium tetani toxoid and Corynebacterium diphtheriae toxoid only pediatric vaccine product",
+   "antigens": [
+    "diphtheria",
+    "tetanus",
+    "pertussis"
+   ]
+  },
+  {
+   "code": "2071000221100",
+   "display": "Whole cell Bordetella pertussis and Corynebacterium diphtheriae toxoid and Clostridium tetani toxoid and Haemophilus influenzae type b capsular polysaccharide conjugated antigens only pediatric vaccine",
+   "antigens": [
+    "diphtheria",
+    "tetanus",
+    "pertussis",
+    "hib"
+   ]
+  },
+  {
+   "code": "871717007",
+   "display": "Yellow fever virus antigen only vaccine product",
+   "antigens": [
+    "yellow-fever"
+   ]
+  },
+  {
+   "code": "836385002",
+   "display": "Yellow fever virus antigen-containing vaccine product",
+   "antigens": [
+    "yellow-fever"
+   ]
+  }
+ ],
+ "orderables": [
+  {
+   "code": "1861000221106",
+   "display": "Bacillus Calmette-Guerin antigen only vaccine product",
+   "vaccineGroup": "bcg",
+   "antigens": [
+    "tuberculosis"
+   ],
+   "sources": [
+    "who-dak"
+   ]
+  },
+  {
+   "code": "871822003",
+   "display": "Hepatitis B virus antigen only vaccine product",
+   "vaccineGroup": "hepb",
+   "antigens": [
+    "hepb"
+   ],
+   "sources": [
+    "who-dak",
+    "cdc-cdsi"
+   ]
+  },
+  {
+   "code": "871886002",
+   "display": "Bordetella pertussis and Clostridium tetani and Corynebacterium diphtheriae and Haemophilus influenzae type b and Hepatitis B virus antigens only vaccine product",
+   "vaccineGroup": "dtp",
+   "antigens": [
+    "hepb",
+    "diphtheria",
+    "tetanus",
+    "pertussis",
+    "hib"
+   ],
+   "sources": [
+    "who-dak"
+   ],
+   "note": "Pentavalent DTwP-HepB-Hib, the usual EPI product for DTP doses 1-3."
+  },
+  {
+   "code": "774618008",
+   "display": "Whole cell Bordetella pertussis and Clostridium tetani toxoid adsorbed and Corynebacterium diphtheriae toxoid antigens only vaccine product",
+   "vaccineGroup": "dtp",
+   "antigens": [
+    "diphtheria",
+    "tetanus",
+    "pertussis"
+   ],
+   "sources": [
+    "who-dak"
+   ],
+   "note": "Whole cell DTP for the pertussis-containing booster."
+  },
+  {
+   "code": "871827009",
+   "display": "Clostridium tetani and low dose Corynebacterium diphtheriae antigens only vaccine product",
+   "vaccineGroup": "dtp",
+   "antigens": [
+    "diphtheria",
+    "tetanus"
+   ],
+   "sources": [
+    "who-dak",
+    "cdc-cdsi"
+   ],
+   "note": "Td for tetanus and diphtheria boosters."
+  },
+  {
+   "code": "871876003",
+   "display": "Acellular Bordetella pertussis and Clostridium tetani and Corynebacterium diphtheriae antigens only vaccine product",
+   "vaccineGroup": "dtp",
+   "antigens": [
+    "diphtheria",
+    "tetanus",
+    "pertussis"
+   ],
+   "sources": [
+    "cdc-cdsi"
+   ],
+   "note": "DTaP for the childhood series."
+  },
+  {
+   "code": "462321000124107",
+   "display": "Low dose acellular Bordetella pertussis and Clostridium tetani and low dose Corynebacterium diphtheriae antigens only vaccine product",
+   "vaccineGroup": "dtp",
+   "antigens": [
+    "diphtheria",
+    "tetanus",
+    "pertussis"
+   ],
+   "sources": [
+    "cdc-cdsi"
+   ],
+   "note": "Tdap for the adolescent booster."
+  },
+  {
+   "code": "1051000221104",
+   "display": "Live attenuated Human poliovirus serotypes 1 and 3 antigens only vaccine product in oral dose form",
+   "vaccineGroup": "polio",
+   "antigens": [
+    "polio"
+   ],
+   "sources": [
+    "who-dak"
+   ],
+   "note": "bOPV (serotypes 1 and 3)."
+  },
+  {
+   "code": "871740006",
+   "display": "Inactivated whole Human poliovirus antigen only vaccine product",
+   "vaccineGroup": "polio",
+   "antigens": [
+    "polio"
+   ],
+   "sources": [
+    "who-dak",
+    "cdc-cdsi"
+   ],
+   "note": "IPV."
+  },
+  {
+   "code": "871764007",
+   "display": "Haemophilus influenzae type b antigen only vaccine product",
+   "vaccineGroup": "hib",
+   "antigens": [
+    "hib"
+   ],
+   "sources": [
+    "who-dak",
+    "cdc-cdsi"
+   ]
+  },
+  {
+   "code": "1801000221105",
+   "display": "Streptococcus pneumoniae capsular polysaccharide antigen conjugated only vaccine product",
+   "vaccineGroup": "pneumococcal",
+   "antigens": [
+    "pneumococcal"
+   ],
+   "sources": [
+    "who-dak",
+    "cdc-cdsi"
+   ],
+   "note": "Pneumococcal conjugate vaccine."
+  },
+  {
+   "code": "1081000221109",
+   "display": "Live attenuated Rotavirus antigen only vaccine product",
+   "vaccineGroup": "rotavirus",
+   "antigens": [
+    "rotavirus"
+   ],
+   "sources": [
+    "who-dak",
+    "cdc-cdsi"
+   ]
+  },
+  {
+   "code": "871817003",
+   "display": "Measles morbillivirus and Rubella virus antigens only vaccine product",
+   "vaccineGroup": "mmr",
+   "antigens": [
+    "measles",
+    "rubella"
+   ],
+   "sources": [
+    "who-dak"
+   ],
+   "note": "MR, as used for WHO measles and rubella doses."
+  },
+  {
+   "code": "871831003",
+   "display": "Measles morbillivirus and Mumps orthorubulavirus and Rubella virus antigens only vaccine product",
+   "vaccineGroup": "mmr",
+   "antigens": [
+    "measles",
+    "mumps",
+    "rubella"
+   ],
+   "sources": [
+    "who-dak",
+    "cdc-cdsi"
+   ],
+   "note": "MMR."
+  },
+  {
+   "code": "871919004",
+   "display": "Human alphaherpesvirus 3 antigen only vaccine product",
+   "vaccineGroup": "varicella",
+   "antigens": [
+    "varicella"
+   ],
+   "sources": [
+    "who-dak",
+    "cdc-cdsi"
+   ]
+  },
+  {
+   "code": "871751006",
+   "display": "Hepatitis A virus antigen only vaccine product",
+   "vaccineGroup": "hepa",
+   "antigens": [
+    "hepa"
+   ],
+   "sources": [
+    "who-dak",
+    "cdc-cdsi"
+   ]
+  },
+  {
+   "code": "911000221103",
+   "display": "Human papillomavirus antigen only vaccine product",
+   "vaccineGroup": "hpv",
+   "antigens": [
+    "hpv"
+   ],
+   "sources": [
+    "who-dak",
+    "cdc-cdsi"
+   ]
+  },
+  {
+   "code": "871873006",
+   "display": "Neisseria meningitidis serogroup A, C, W135 and Y only vaccine product",
+   "vaccineGroup": "meningococcal",
+   "antigens": [
+    "meningococcal"
+   ],
+   "sources": [
+    "cdc-cdsi"
+   ],
+   "note": "MenACWY."
+  },
+  {
+   "code": "1252690003",
+   "display": "Neisseria meningitidis serogroup A antigen only vaccine product",
+   "vaccineGroup": "meningococcal",
+   "antigens": [
+    "meningococcal"
+   ],
+   "sources": [
+    "who-dak"
+   ],
+   "note": "MenA conjugate, the WHO default meningococcal schedule."
+  },
+  {
+   "code": "1981000221108",
+   "display": "Neisseria meningitidis serogroup B antigen only vaccine product",
+   "vaccineGroup": "meningococcal-b",
+   "antigens": [
+    "meningococcal-b"
+   ],
+   "sources": [
+    "cdc-cdsi"
+   ]
+  },
+  {
+   "code": "1181000221105",
+   "display": "Influenza virus antigen only vaccine product",
+   "vaccineGroup": "influenza",
+   "antigens": [
+    "influenza"
+   ],
+   "sources": [
+    "who-dak",
+    "cdc-cdsi"
+   ]
+  },
+  {
+   "code": "1119349007",
+   "display": "SARS-CoV-2 mRNA vaccine",
+   "vaccineGroup": "covid-19",
+   "antigens": [
+    "covid-19"
+   ],
+   "sources": [
+    "cdc-cdsi"
+   ]
+  },
+  {
+   "code": "51311000087100",
+   "display": "Respiratory syncytial virus only vaccine product",
+   "vaccineGroup": "rsv",
+   "antigens": [
+    "rsv"
+   ],
+   "sources": [
+    "cdc-cdsi"
+   ]
+  },
+  {
+   "code": "1156183006",
+   "display": "Human alphaherpesvirus 3 recombinant surface glycoprotein E antigen only vaccine product",
+   "vaccineGroup": "zoster",
+   "antigens": [
+    "zoster"
+   ],
+   "sources": [
+    "cdc-cdsi"
+   ]
+  },
+  {
+   "code": "1121000221106",
+   "display": "Live attenuated Yellow fever virus antigen only vaccine product",
+   "vaccineGroup": "yellow-fever",
+   "antigens": [
+    "yellow-fever"
+   ],
+   "sources": [
+    "who-dak",
+    "cdc-cdsi"
+   ]
+  },
+  {
+   "code": "871724008",
+   "display": "Japanese encephalitis virus antigen only vaccine product",
+   "vaccineGroup": "japanese-encephalitis",
+   "antigens": [
+    "japanese-encephalitis"
+   ],
+   "sources": [
+    "who-dak",
+    "cdc-cdsi"
+   ]
+  },
+  {
+   "code": "871719005",
+   "display": "Tick-borne encephalitis virus antigen only vaccine product",
+   "vaccineGroup": "tbe",
+   "antigens": [
+    "tbe"
+   ],
+   "sources": [
+    "who-dak",
+    "cdc-cdsi"
+   ]
+  },
+  {
+   "code": "961000221100",
+   "display": "Salmonella enterica subspecies enterica serovar Typhi antigen only vaccine product",
+   "vaccineGroup": "typhoid",
+   "antigens": [
+    "typhoid"
+   ],
+   "sources": [
+    "who-dak",
+    "cdc-cdsi"
+   ]
+  },
+  {
+   "code": "1001000221103",
+   "display": "Inactivated whole Vibrio cholerae antigen only vaccine product in oral dose form",
+   "vaccineGroup": "cholera",
+   "antigens": [
+    "cholera"
+   ],
+   "sources": [
+    "who-dak",
+    "cdc-cdsi"
+   ]
+  },
+  {
+   "code": "871726005",
+   "display": "Rabies lyssavirus antigen only vaccine product",
+   "vaccineGroup": "rabies",
+   "antigens": [
+    "rabies"
+   ],
+   "sources": [
+    "who-dak",
+    "cdc-cdsi"
+   ]
+  },
+  {
+   "code": "871720004",
+   "display": "Dengue virus antigen only vaccine product",
+   "vaccineGroup": "dengue",
+   "antigens": [
+    "dengue"
+   ],
+   "sources": [
+    "who-dak",
+    "cdc-cdsi"
+   ]
+  },
+  {
+   "code": "45861000087106",
+   "display": "Plasmodium falciparum antigen-containing vaccine product",
+   "vaccineGroup": "malaria",
+   "antigens": [
+    "malaria"
+   ],
+   "sources": [
+    "who-dak"
+   ],
+   "note": "No antigen-only malaria product exists yet; the grouper is used."
+  }
+ ],
+ "unassignedProducts": [
+  {
+   "code": "871722007",
+   "display": "Adenovirus antigen only vaccine product"
+  },
+  {
+   "code": "836400005",
+   "display": "Adenovirus antigen-containing vaccine product"
+  },
+  {
+   "code": "860818003",
+   "display": "Bacillus anthracis antigen only vaccine product"
+  },
+  {
+   "code": "836384003",
+   "display": "Bacillus anthracis antigen-containing vaccine product"
+  },
+  {
+   "code": "863950005",
+   "display": "Bacteria and virus antigens-containing vaccine product"
+  },
+  {
+   "code": "836368004",
+   "display": "Bacteria antigen-containing vaccine product"
+  },
+  {
+   "code": "871911001",
+   "display": "Borrelia burgdorferi antigen only vaccine product"
+  },
+  {
+   "code": "840599008",
+   "display": "Borrelia burgdorferi antigen-containing vaccine product"
+  },
+  {
+   "code": "871723002",
+   "display": "Coxiella burnetii antigen only vaccine product"
+  },
+  {
+   "code": "836397001",
+   "display": "Coxiella burnetii antigen-containing vaccine product"
+  },
+  {
+   "code": "51591000087104",
+   "display": "Enterovirus A71 antigen only vaccine"
+  },
+  {
+   "code": "871716003",
+   "display": "Francisella tularensis antigen only vaccine product"
+  },
+  {
+   "code": "840551008",
+   "display": "Francisella tularensis antigen-containing vaccine product"
+  },
+  {
+   "code": "860722004",
+   "display": "Junin virus antigen-containing vaccine product"
+  },
+  {
+   "code": "840564009",
+   "display": "Leptospira antigen-containing vaccine product"
+  },
+  {
+   "code": "1111000221101",
+   "display": "Live attenuated Junin virus antigen-containing vaccine product"
+  },
+  {
+   "code": "1254676002",
+   "display": "Live attenuated virus antigen-containing vaccine product"
+  },
+  {
+   "code": "409568008",
+   "display": "Pentavalent botulinum toxoid vaccine"
+  },
+  {
+   "code": "1290123005",
+   "display": "Protozoa antigen-containing vaccine product"
+  },
+  {
+   "code": "871918007",
+   "display": "Rickettsia antigen-containing vaccine product"
+  },
+  {
+   "code": "871897002",
+   "display": "Rocky Mountain spotted fever vaccine"
+  },
+  {
+   "code": "871921009",
+   "display": "Staphylococcus toxoid vaccine"
+  },
+  {
+   "code": "1397261001",
+   "display": "Streptococcus agalactiae antigen only vaccine product"
+  },
+  {
+   "code": "1397307002",
+   "display": "Streptococcus agalactiae antigen-containing vaccine product"
+  },
+  {
+   "code": "37146000",
+   "display": "Typhus vaccine"
+  },
+  {
+   "code": "787859002",
+   "display": "Vaccine product"
+  },
+  {
+   "code": "836369007",
+   "display": "Virus antigen-containing vaccine product"
+  },
+  {
+   "code": "1397260000",
+   "display": "Virus mRNA-containing vaccine product"
+  },
+  {
+   "code": "871718002",
+   "display": "Yersinia pestis antigen only vaccine product"
+  },
+  {
+   "code": "840549009",
+   "display": "Yersinia pestis antigen-containing vaccine product"
+  }
+ ],
+ "whoSnomedCrossCheck": [
+  {
+   "whoVaccineType": "DE1",
+   "antigen": "tuberculosis",
+   "snomed": "418268006",
+   "display": "Bacillus Calmette-Guerin antigen-containing product"
+  },
+  {
+   "whoVaccineType": "DE1",
+   "antigen": "tuberculosis",
+   "snomed": "774702006",
+   "display": "Bacillus Calmette-Guerin antigen only product"
+  }
+ ]
+}

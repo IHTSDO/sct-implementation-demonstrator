@@ -9,17 +9,52 @@ forecasting engine do not depend on the source.
 
 | File | Role |
 |---|---|
-| `immunization-schedule.model.ts` | TypeScript model (`ScheduleDocument`) |
+| `immunization-schedule.model.ts` | TypeScript model (`ScheduleDocument`, `VaccineCatalog`) |
 | `src/assets/immunization-schedules/cdc-cdsi.json` | Generated from CDC CDSi Supporting Data (ACIP) |
 | `src/assets/immunization-schedules/who-dak.json` | Generated from the WHO SMART DAK IMMZ scheduling tables |
+| `src/assets/immunization-schedules/vaccine-catalog.json` | Generated SNOMED CT vaccine catalog shared by both schedules |
 | `scripts/import-cdsi-schedules.js` | CDSi importer (`npm run import:cdsi-schedules`) |
 | `scripts/import-who-dak-schedules.js` | WHO importer (`npm run import:who-dak-schedules`) |
+| `scripts/build-vaccine-catalog.js` | Catalog builder (`npm run build:vaccine-catalog`) |
 | `scripts/data/who-dak-schedule-curation.json` | Curator decisions applied on top of the WHO tables |
+| `scripts/data/immunization-antigens.json` | Curated antigen table and default orderable products |
 | `scripts/lib/immunization-schedule-common.js` | Shared antigen and vaccine group ids, offset parser |
 
-The generated JSON files are committed. Both importers download their source by default and
-accept `--source` with a local copy. The WHO importer prints remaining unresolved values
-with `--report`.
+The generated JSON files are committed. The importers and the catalog builder download
+their sources by default (`--source` / `--who-package` take a local copy). The WHO importer
+prints remaining unresolved values with `--report`.
+
+## Coding: SNOMED CT at three levels
+
+| Level | Used for | Code | Links |
+|---|---|---|---|
+| Vaccine product | `Immunization.vaccineCode`, orders | SNOMED CT `<<787859002 \|Vaccine product\|` | Antigens it protects against |
+| Antigen | What schedules count | SNOMED CT "*X antigen-containing vaccine product*" grouper | CDSi antigen name, WHO IMMZ.Z vaccine type, ICD-11 |
+| Disease | FHIR `targetDisease` | SNOMED CT disorder | – |
+
+`scripts/build-vaccine-catalog.js` expands each antigen's ECL on the terminology server
+(Implementation Demo SnowstormX by default, one request at a time) and stores which antigens
+every product covers, so a combined vaccine such as MMR or a hexavalent counts for all its
+antigens without a hand-made map and without runtime expansions. ICD-11 codes and WHO
+vaccine types come from the WHO SMART Immunizations IG package.
+
+The antigen-containing groupers cover most antigens. Where they do not, the curated table
+uses ECL:
+
+- Varicella and zoster share the *Human alphaherpesvirus 3* grouper; zoster is the
+  recombinant glycoprotein E vaccine, varicella is the rest.
+- There are no meningococcal serogroup groupers; MenB and non-B are split by active ingredient.
+- mRNA, DNA and vector vaccines (COVID-19, influenza mRNA, RSV mRNA) are not under the
+  antigen-containing groupers and are added explicitly.
+- RSV has no grouper. CDSi's infant RSV dose is nirsevimab, a monoclonal antibody, not a
+  vaccine product.
+
+`orderables` are the products the cart proposes per vaccine group and source (e.g.
+pentavalent DTwP-HepB-Hib and Td for WHO; DTaP, Tdap and Td for CDC). The cart should pick
+the orderable whose antigens cover the due doses with the fewest extra antigens.
+
+CVX codes are not mapped to SNOMED CT: the catalog makes them unnecessary for the calendar
+and the cart. A CVX map would only be needed to import records coded in CVX.
 
 ## Model in short
 
@@ -28,7 +63,8 @@ ScheduleDocument
 ├── meta              source, version, license, attribution
 ├── antigens          shared ids: measles, pertussis, hepb, …
 ├── vaccineGroups     calendar rows (MMR, DTP / Td, HepB, …) + WHO recommendation scope
-├── vaccines          catalog: vaccine -> antigens (CVX for CDSi; empty for WHO)
+├── vaccines          source catalog: CVX -> antigens for CDSi; empty for WHO
+│                     (SNOMED CT products live in vaccine-catalog.json)
 ├── contexts          deployment choices (e.g. measles transmission level)
 └── series[]          one antigen series (CDSi) or one schedule table (WHO)
     ├── kind, isDefault, preference, seriesGroup, selection (start ages, gender, context)
@@ -73,15 +109,44 @@ end of the primary series. Values WHO leaves to Member States are set in the cur
 with a `curationNote`, or stay as `unresolved`. The 19 values still unresolved are pregnancy
 schedules (anchored on ANC contacts), the WC-rBS cholera boosters and the rabies
 pre-exposure start. They do not affect the routine childhood calendar. The source has no
-product codes, so `vaccines` is empty. CC BY-NC-SA 3.0 IGO; attribution in `meta.attribution`.
+product codes, so its `vaccines` list is empty and matching uses `vaccine-catalog.json`. CC BY-NC-SA 3.0 IGO; attribution in `meta.attribution`.
+
+## Forecasting engine
+
+`immunization-forecast.ts` holds pure functions (no Angular), tested in
+`immunization-forecast.spec.ts`. `ImmunizationScheduleService` loads the assets once and
+runs it on a patient's FHIR `Immunization` resources.
+
+1. **Match doses to antigens.** Each completed `Immunization` is mapped through the catalog
+   (SNOMED CT product → antigens; CVX through the schedule's own catalog as a fallback).
+2. **Pick a series per series group.** Candidates are filtered by kind (`standard` by
+   default), gender, deployment context and start age. Each is evaluated, and the best one
+   wins: complete, then most valid doses, then the default, then fewest doses left, then
+   preference. Groups with no default (WHO polio birth dose, CDC MenB) appear only once
+   started.
+3. **Evaluate given doses.** Doses are consumed in date order. A dose given before the
+   absolute minimum age or interval, or after the maximum age, is recorded as invalid and
+   the target dose stays open. Conditional skips run in the evaluation context.
+4. **Forecast the rest.** Each remaining dose gets earliest, due, overdue and expiry dates.
+   Later doses are projected as if each earlier one were given on max(due date, today), and
+   forecast-context skips see those projected doses. If the first dose of a series has
+   expired, the whole series is expired.
+5. **FHIR output.** `toImmunizationRecommendation` emits one recommendation per antigen
+   (R4 allows one `targetDisease`), with the orderable product as `vaccineCode`, the SNOMED
+   CT disorder as `targetDisease`, `forecastStatus` (`due`, `overdue`, `complete`, or text
+   for not yet due), LOINC date criteria and the supporting immunizations.
+
+Known simplifications: matching is by antigen, not by product (so WHO's mixed bOPV/IPV
+schedule counts any polio vaccine in table order); no contraindications, immunity evidence,
+live-virus spacing or risk indications; "completed series" skip conditions are never met;
+recurring doses are projected once. CDSi's infant RSV dose is nirsevimab, which the order
+cart should not propose as a vaccine.
 
 ## Open points
 
-- Forecasting engine: picks one series per `seriesGroup` (default, gender, start age,
-  context), evaluates given doses, applies skip rules, and produces FHIR
-  `ImmunizationRecommendation`.
-- Shared vaccine catalog with SNOMED CT products. CDSi has CVX → antigen; WHO needs a
-  catalog too. Matching an administered `Immunization.vaccineCode` (SNOMED) to antigens can
-  use the product's active ingredients through `TerminologyService` (cached, sequential).
-- `AntigenDef.targetDisease` and `VaccineDef.snomed` are slots for curated SNOMED CT maps.
+- Calendar UI and order cart on top of `ImmunizationScheduleService`.
+- An `Immunization.vaccineCode` outside the catalog (e.g. from a national extension) can
+  fall back to subsumption checks against the antigen ECL through `TerminologyService`
+  (cached, sequential).
+- Product-level matching for mixed-product series (bOPV vs IPV).
 - WHO pregnancy Td schedules could connect to the antenatal record (ANC contact dates).
