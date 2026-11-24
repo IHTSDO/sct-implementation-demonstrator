@@ -1,0 +1,209 @@
+{
+  "_comment": "Curation applied by scripts/import-who-dak-schedules.js on top of the WHO DAK IMMZ scheduling tables. It picks the default series per vaccine group, declares deployment contexts, fills values WHO leaves to Member States (each with a curationNote), and hides doses meant only for risk groups from the routine calendar. Keys under 'series' are WHO schedule IDs; keys under 'doses' are the WHO service names.",
+  "sourceVersion": "DAK IMMZ decision-support logic workbook (smart-immunizations main branch, retrieved 2026-11-24)",
+  "recommendationScopes": {
+    "bcg": "all",
+    "hepb": "all",
+    "polio": "all",
+    "dtp": "all",
+    "hib": "all",
+    "pneumococcal": "all",
+    "rotavirus": "all",
+    "mmr": "all",
+    "hpv": "all",
+    "japanese-encephalitis": "regional",
+    "yellow-fever": "regional",
+    "tbe": "regional",
+    "malaria": "regional",
+    "typhoid": "high-risk",
+    "cholera": "high-risk",
+    "meningococcal": "high-risk",
+    "hepa": "high-risk",
+    "rabies": "high-risk",
+    "dengue": "high-risk",
+    "influenza": "programme-specific",
+    "varicella": "programme-specific"
+  },
+  "contexts": [
+    {
+      "id": "measles-transmission",
+      "name": "Measles transmission level",
+      "options": [
+        { "value": "ongoing", "label": "Ongoing transmission (MCV1 at 9 months)" },
+        { "value": "low", "label": "Low transmission (MCV1 at 12 months)" }
+      ],
+      "defaultValue": "ongoing"
+    },
+    {
+      "id": "rubella-incidence",
+      "name": "Rubella incidence",
+      "options": [
+        { "value": "high", "label": "High incidence (dose at 9 months)" },
+        { "value": "low", "label": "Low incidence (dose at 12 months)" }
+      ],
+      "defaultValue": "high"
+    }
+  ],
+  "series": {
+    "IMMZ.D18.S.BCG schedule": { "isDefault": true, "preference": 1 },
+
+    "IMMZ.D18.S.Hepatitis B.Birth dose schedule": { "isDefault": true, "preference": 1, "seriesGroup": "hepb-birth" },
+    "IMMZ.D18.S.Hepatitis B.4-dose schedule": {
+      "isDefault": true,
+      "preference": 1,
+      "doses": {
+        "Hepatitis B dose 1": {
+          "age": { "min": { "weeks": 6 }, "earliestRec": { "weeks": 6 } },
+          "resolves": ["due"],
+          "curationNote": "Member State lower limit set to 6 weeks so the three infant doses follow the birth dose together with DTP-containing vaccines."
+        }
+      }
+    },
+    "IMMZ.D18.S.Hepatitis B.3-dose schedule": {
+      "preference": 2,
+      "doses": {
+        "Hepatitis B dose 1": {
+          "age": { "min": { "days": 0 }, "earliestRec": { "days": 0 } },
+          "resolves": ["due"],
+          "curationNote": "Member State lower limit set to birth: WHO describes this option as a monovalent birth dose followed by two doses."
+        }
+      }
+    },
+    "IMMZ.D18.S.Hepatitis B.Delayed start schedule": {
+      "preference": 3,
+      "doses": {
+        "Hepatitis B dose 1": {
+          "resolves": ["overdue"],
+          "curationNote": "The delayed start applies once the Member State lower age limit has passed; the engine selects this series for late starters instead of using an overdue date."
+        }
+      }
+    },
+
+    "IMMZ.D18.S.Polio.Birth dose schedule": { "preference": 1, "seriesGroup": "polio-birth" },
+    "IMMZ.D18.S.Polio.bOPV plus IPV schedule": { "isDefault": true, "preference": 1 },
+    "IMMZ.D18.S.Polio.Sequential IPV-bOPV schedule": { "preference": 2 },
+    "IMMZ.D18.S.Polio.IPV-only schedule": { "preference": 3 },
+
+    "IMMZ.D18.S.DTP.On-time start schedule": {
+      "isDefault": true,
+      "preference": 1,
+      "doses": {
+        "Pertussis-containing vaccine booster dose": {
+          "intervals": [{ "from": { "targetDose": 3 }, "min": { "months": 6 }, "earliestRec": { "months": 6 } }],
+          "curationNote": "WHO: at least 6 months after the last primary dose (DTP dose 3). The source formula points at the latest DTP-containing dose, which would chain it after the Td boosters listed before it."
+        }
+      }
+    },
+    "IMMZ.D18.S.DTP.Delayed or interrupted schedule": {
+      "preference": 2,
+      "doses": {
+        "DTP dose 1 (delayed start)": {
+          "resolves": ["due"],
+          "curationNote": "WHO: as soon as possible. No age constraint beyond series selection."
+        }
+      }
+    },
+
+    "IMMZ.D18.S.Hib.3 doses schedule": { "isDefault": true, "preference": 1 },
+    "IMMZ.D18.S.Hib.3 doses with booster dose schedule": { "preference": 2 },
+    "IMMZ.D18.S.Hib.2 doses with booster dose schedule": { "preference": 3 },
+
+    "IMMZ.D18.S.Pneumococcal.3 doses schedule": {
+      "isDefault": true,
+      "preference": 1,
+      "doses": {
+        "Pneumococcal dose 2, first after 24m": {
+          "exclude": true,
+          "curationNote": "Catch-up variant of dose 2 for children starting after 24 months; not part of the on-time calendar."
+        },
+        "Pneumococcal booster dose": {
+          "forecast": false,
+          "curationNote": "Booster only for HIV-positive infants and preterm neonates; hidden from the routine calendar."
+        }
+      }
+    },
+    "IMMZ.D18.S.Pneumococcal.2 doses with booster dose schedule": {
+      "preference": 2,
+      "doses": {
+        "Pneumococcal second booster dose": {
+          "forecast": false,
+          "curationNote": "Only for HIV-positive infants and preterm neonates; hidden from the routine calendar."
+        }
+      }
+    },
+
+    "IMMZ.D18.S.Rotavirus schedule": { "isDefault": true, "preference": 1 },
+
+    "IMMZ.D18.S.Measles.Ongoing transmission schedule": {
+      "isDefault": true,
+      "preference": 1,
+      "selection": { "context": { "id": "measles-transmission", "value": "ongoing" } }
+    },
+    "IMMZ.D18.S.Measles.Low transmission schedule": {
+      "isDefault": true,
+      "preference": 1,
+      "selection": { "context": { "id": "measles-transmission", "value": "low" } }
+    },
+    "IMMZ.D18.S.Measles.MCV dose 0 schedule": { "preference": 1, "seriesGroup": "measles-mcv0" },
+    "IMMZ.D18.S.Measles.Supplementary dose schedule": { "preference": 1, "seriesGroup": "measles-supplementary" },
+    "IMMZ.D18.S.Rubella.High incidence schedule": {
+      "isDefault": true,
+      "preference": 1,
+      "selection": { "context": { "id": "rubella-incidence", "value": "high" } }
+    },
+    "IMMZ.D18.S.Rubella.Low incidence schedule": {
+      "isDefault": true,
+      "preference": 1,
+      "selection": { "context": { "id": "rubella-incidence", "value": "low" } }
+    },
+    "IMMZ.D18.S.Mumps schedule": { "isDefault": true, "preference": 1 },
+
+    "IMMZ.D18.S.Single-dose schedule": {
+      "isDefault": true,
+      "preference": 1,
+      "name": "HPV.Single-dose schedule",
+      "selection": { "gender": "female" },
+      "doses": {
+        "HPV dose 2 (Immunocompromised or HIV-positive)": { "forecast": false, "curationNote": "Only for immunocompromised or HIV-positive individuals." },
+        "HPV dose 3 (Immunocompromised or HIV-positive)": { "forecast": false, "curationNote": "Only for immunocompromised or HIV-positive individuals." }
+      }
+    },
+    "IMMZ.D18.S.HPV.2-dose schedule": {
+      "preference": 2,
+      "selection": { "gender": "female" },
+      "doses": {
+        "HPV dose 3 (immunocompromised or HIV-positive)": { "forecast": false, "curationNote": "Only for immunocompromised or HIV-positive individuals." }
+      }
+    },
+
+    "IMMZ.D18.S.Typhoid.TCV schedule": { "isDefault": true, "preference": 1 },
+    "IMMZ.D18.S.Typhoid.ViPS schedule": { "preference": 2 },
+    "IMMZ.D18.S.Typhoid.Ty21a schedule": { "preference": 3 },
+    "IMMZ.D18.S.JE.Inactivated Vero cell-derived vaccination schedule": { "isDefault": true, "preference": 1 },
+    "IMMZ.D18.S.JE.Live attenuated vaccination schedule": { "preference": 2 },
+    "IMMZ.D18.S.JE.Live recombinant vaccination schedule": { "preference": 3 },
+    "IMMZ.D18.S.Yellow fever schedule": { "isDefault": true, "preference": 1 },
+    "IMMZ.D18.S.TBE.FSME-Immun schedule": { "isDefault": true, "preference": 1 },
+    "IMMZ.D18.S.TBE.Encepur schedule": { "preference": 2 },
+    "IMMZ.D18.S.TBE.TBE-Moscow schedule": { "preference": 3 },
+    "IMMZ.D18.S.TBE.EnceVir schedule": { "preference": 4 },
+    "IMMZ.D18.S.Cholera.WC vaccines schedule": { "isDefault": true, "preference": 1 },
+    "IMMZ.D18.S.Cholera.WC-rBS vaccine 2-dose schedule": { "preference": 2 },
+    "IMMZ.D18.S.Cholera.WC-rBS vaccine 3-dose schedule": { "preference": 3 },
+    "IMMZ.D18.S.Meningococcal.MenA conjugate vaccine 1-dose schedule": { "isDefault": true, "preference": 1 },
+    "IMMZ.D18.S.Meningococcal.MenA conjugate vaccine 2-dose schedule": { "preference": 2 },
+    "IMMZ.D18.S.Meningococcal.Quadrivalent conjugate vaccines 1-dose schedule": { "preference": 3 },
+    "IMMZ.D18.S.Meningococcal.Quadrivalent conjugate vaccines 2-dose schedule": { "preference": 4 },
+    "IMMZ.D18.S.Meningococcal.Monovalent MenC conjugate vaccine schedule": { "preference": 5 },
+    "IMMZ.D18.S.Meningococcal.Polysaccharide vaccines schedule": { "preference": 6 },
+    "IMMZ.D18.S.Hepatitis A.Inactivated HAV 1-dose schedule": { "isDefault": true, "preference": 1 },
+    "IMMZ.D18.S.Hepatitis A.Inactivated HAV 2-dose schedule": { "preference": 2 },
+    "IMMZ.D18.S.Hepatitis A.Live attenuated HAV 1-dose schedule": { "preference": 3 },
+    "IMMZ.D18.S.Rabies schedule": { "isDefault": true, "preference": 1 },
+    "IMMZ.D18.S.Dengue schedule": { "isDefault": true, "preference": 1 },
+    "IMMZ.D18.S.Malaria schedule": { "isDefault": true, "preference": 1 },
+    "IMMZ.D18.S.Seasonal influenza schedule": { "isDefault": true, "preference": 1 },
+    "IMMZ.D18.S.Varicella.2-dose schedule": { "isDefault": true, "preference": 1 },
+    "IMMZ.D18.S.Varicella.1-dose schedule": { "preference": 2 }
+  }
+}

@@ -1,0 +1,4623 @@
+{
+ "meta": {
+  "id": "who-dak",
+  "title": "WHO SMART DAK IMMZ scheduling logic",
+  "publisher": "World Health Organization",
+  "sourceVersion": "DAK IMMZ decision-support logic workbook (smart-immunizations main branch, retrieved 2026-11-24)",
+  "sourceUrl": "https://smart.who.int/dak-immz/",
+  "license": "CC BY-NC-SA 3.0 IGO",
+  "attribution": "Source: World Health Organization. Digital adaptation kit for immunizations: operational requirements for implementing WHO recommendations in digital systems. Decision-support logic workbook, scheduling-logic tables (IMMZ.D18.S). Licence: CC BY-NC-SA 3.0 IGO. Adapted for demonstration purposes; WHO does not endorse this adaptation.",
+  "importedAt": "2026-11-24T14:38:04.596Z",
+  "importer": "scripts/import-who-dak-schedules.js",
+  "notes": [
+   "Only scheduling-logic tables (IMMZ.D18.S) are imported; decision and contraindication tables are not.",
+   "WHO schedules are global recommendations; values marked as Member State decisions are filled by the curation file or left unresolved.",
+   "The source has no vaccine product codes; vaccine-to-antigen matching uses a shared catalog.",
+   "Tabs not imported: COVER, READ ME, Decision table (READ ME), Hepatitis B (old), Cholera L2 Publication, References."
+  ]
+ },
+ "antigens": [
+  {
+   "id": "tuberculosis",
+   "name": "Tuberculosis (BCG)"
+  },
+  {
+   "id": "hepb",
+   "name": "Hepatitis B"
+  },
+  {
+   "id": "polio",
+   "name": "Polio"
+  },
+  {
+   "id": "diphtheria",
+   "name": "Diphtheria"
+  },
+  {
+   "id": "tetanus",
+   "name": "Tetanus"
+  },
+  {
+   "id": "pertussis",
+   "name": "Pertussis"
+  },
+  {
+   "id": "hib",
+   "name": "Haemophilus influenzae type b"
+  },
+  {
+   "id": "pneumococcal",
+   "name": "Pneumococcal"
+  },
+  {
+   "id": "rotavirus",
+   "name": "Rotavirus"
+  },
+  {
+   "id": "measles",
+   "name": "Measles"
+  },
+  {
+   "id": "mumps",
+   "name": "Mumps"
+  },
+  {
+   "id": "rubella",
+   "name": "Rubella"
+  },
+  {
+   "id": "varicella",
+   "name": "Varicella"
+  },
+  {
+   "id": "hepa",
+   "name": "Hepatitis A"
+  },
+  {
+   "id": "hpv",
+   "name": "Human papillomavirus"
+  },
+  {
+   "id": "meningococcal",
+   "name": "Meningococcal (ACWY)"
+  },
+  {
+   "id": "influenza",
+   "name": "Influenza"
+  },
+  {
+   "id": "yellow-fever",
+   "name": "Yellow fever"
+  },
+  {
+   "id": "japanese-encephalitis",
+   "name": "Japanese encephalitis"
+  },
+  {
+   "id": "tbe",
+   "name": "Tick-borne encephalitis"
+  },
+  {
+   "id": "typhoid",
+   "name": "Typhoid"
+  },
+  {
+   "id": "cholera",
+   "name": "Cholera"
+  },
+  {
+   "id": "rabies",
+   "name": "Rabies"
+  },
+  {
+   "id": "dengue",
+   "name": "Dengue"
+  },
+  {
+   "id": "malaria",
+   "name": "Malaria"
+  }
+ ],
+ "vaccineGroups": [
+  {
+   "id": "bcg",
+   "name": "BCG",
+   "antigens": [
+    "tuberculosis"
+   ],
+   "displayOrder": 1,
+   "recommendationScope": "all"
+  },
+  {
+   "id": "hepb",
+   "name": "Hepatitis B",
+   "antigens": [
+    "hepb"
+   ],
+   "displayOrder": 2,
+   "recommendationScope": "all"
+  },
+  {
+   "id": "polio",
+   "name": "Polio",
+   "antigens": [
+    "polio"
+   ],
+   "displayOrder": 3,
+   "recommendationScope": "all"
+  },
+  {
+   "id": "dtp",
+   "name": "DTP / Td",
+   "antigens": [
+    "diphtheria",
+    "tetanus",
+    "pertussis"
+   ],
+   "displayOrder": 4,
+   "recommendationScope": "all"
+  },
+  {
+   "id": "hib",
+   "name": "Hib",
+   "antigens": [
+    "hib"
+   ],
+   "displayOrder": 5,
+   "recommendationScope": "all"
+  },
+  {
+   "id": "pneumococcal",
+   "name": "Pneumococcal",
+   "antigens": [
+    "pneumococcal"
+   ],
+   "displayOrder": 6,
+   "recommendationScope": "all"
+  },
+  {
+   "id": "rotavirus",
+   "name": "Rotavirus",
+   "antigens": [
+    "rotavirus"
+   ],
+   "displayOrder": 7,
+   "recommendationScope": "all"
+  },
+  {
+   "id": "mmr",
+   "name": "Measles, mumps, rubella",
+   "antigens": [
+    "measles",
+    "mumps",
+    "rubella"
+   ],
+   "displayOrder": 8,
+   "recommendationScope": "all"
+  },
+  {
+   "id": "varicella",
+   "name": "Varicella",
+   "antigens": [
+    "varicella"
+   ],
+   "displayOrder": 9,
+   "recommendationScope": "programme-specific"
+  },
+  {
+   "id": "hepa",
+   "name": "Hepatitis A",
+   "antigens": [
+    "hepa"
+   ],
+   "displayOrder": 10,
+   "recommendationScope": "high-risk"
+  },
+  {
+   "id": "hpv",
+   "name": "HPV",
+   "antigens": [
+    "hpv"
+   ],
+   "displayOrder": 11,
+   "recommendationScope": "all"
+  },
+  {
+   "id": "meningococcal",
+   "name": "Meningococcal ACWY",
+   "antigens": [
+    "meningococcal"
+   ],
+   "displayOrder": 12,
+   "recommendationScope": "high-risk"
+  },
+  {
+   "id": "influenza",
+   "name": "Influenza",
+   "antigens": [
+    "influenza"
+   ],
+   "displayOrder": 14,
+   "recommendationScope": "programme-specific"
+  },
+  {
+   "id": "yellow-fever",
+   "name": "Yellow fever",
+   "antigens": [
+    "yellow-fever"
+   ],
+   "displayOrder": 18,
+   "recommendationScope": "regional"
+  },
+  {
+   "id": "japanese-encephalitis",
+   "name": "Japanese encephalitis",
+   "antigens": [
+    "japanese-encephalitis"
+   ],
+   "displayOrder": 19,
+   "recommendationScope": "regional"
+  },
+  {
+   "id": "tbe",
+   "name": "Tick-borne encephalitis",
+   "antigens": [
+    "tbe"
+   ],
+   "displayOrder": 20,
+   "recommendationScope": "regional"
+  },
+  {
+   "id": "typhoid",
+   "name": "Typhoid",
+   "antigens": [
+    "typhoid"
+   ],
+   "displayOrder": 21,
+   "recommendationScope": "high-risk"
+  },
+  {
+   "id": "cholera",
+   "name": "Cholera",
+   "antigens": [
+    "cholera"
+   ],
+   "displayOrder": 22,
+   "recommendationScope": "high-risk"
+  },
+  {
+   "id": "rabies",
+   "name": "Rabies",
+   "antigens": [
+    "rabies"
+   ],
+   "displayOrder": 23,
+   "recommendationScope": "high-risk"
+  },
+  {
+   "id": "dengue",
+   "name": "Dengue",
+   "antigens": [
+    "dengue"
+   ],
+   "displayOrder": 24,
+   "recommendationScope": "high-risk"
+  },
+  {
+   "id": "malaria",
+   "name": "Malaria",
+   "antigens": [
+    "malaria"
+   ],
+   "displayOrder": 25,
+   "recommendationScope": "regional"
+  }
+ ],
+ "vaccines": [],
+ "contexts": [
+  {
+   "id": "measles-transmission",
+   "name": "Measles transmission level",
+   "options": [
+    {
+     "value": "ongoing",
+     "label": "Ongoing transmission (MCV1 at 9 months)"
+    },
+    {
+     "value": "low",
+     "label": "Low transmission (MCV1 at 12 months)"
+    }
+   ],
+   "defaultValue": "ongoing"
+  },
+  {
+   "id": "rubella-incidence",
+   "name": "Rubella incidence",
+   "options": [
+    {
+     "value": "high",
+     "label": "High incidence (dose at 9 months)"
+    },
+    {
+     "value": "low",
+     "label": "Low incidence (dose at 12 months)"
+    }
+   ],
+   "defaultValue": "high"
+  }
+ ],
+ "series": [
+  {
+   "id": "who-bcg-schedule",
+   "name": "BCG schedule",
+   "vaccineGroup": "bcg",
+   "antigens": [
+    "tuberculosis"
+   ],
+   "kind": "standard",
+   "isDefault": true,
+   "preference": 1,
+   "seriesGroup": "bcg",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Bacille Calmette-Guérin (BCG) dose 1",
+     "age": {
+      "min": {
+       "days": 0
+      },
+      "earliestRec": {
+       "days": 0
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "BCG dose should be provided if the client has not received any BCG doses and is in a high incidence of tuberculosis (TB) and/or high leprosy burden. It should also be provided after a negative test result for tuberculin skin test (TST) or interferon-gamma release assay (IGRA) tests. The client should also receive vaccination if they are infected with HIV, on antiretroviral therapy (ART) and clinically well and immunologically stable. This dose also applies to neonates born to women with an unknown HIV status, as well as neonates with an unknown HIV status who were born to women infected with HIV."
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.BCG schedule"
+  },
+  {
+   "id": "who-hepatitis-b-birth-dose-schedule",
+   "name": "Hepatitis B.Birth dose schedule",
+   "vaccineGroup": "hepb",
+   "antigens": [
+    "hepb"
+   ],
+   "kind": "standard",
+   "isDefault": true,
+   "preference": 1,
+   "seriesGroup": "hepb-birth",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Hepatitis B birth dose",
+     "age": {
+      "min": {
+       "days": 0
+      },
+      "earliestRec": {
+       "days": 0
+      },
+      "latestRec": {
+       "hours": 24
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "All infants should receive a first dose of the hepatitis B-containing vaccine as soon as possible after birth, ideally within 24 hours"
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Hepatitis B.Birth dose schedule"
+  },
+  {
+   "id": "who-hepatitis-b-3-dose-schedule",
+   "name": "Hepatitis B.3-dose schedule",
+   "vaccineGroup": "hepb",
+   "antigens": [
+    "hepb"
+   ],
+   "kind": "standard",
+   "isDefault": false,
+   "preference": 2,
+   "seriesGroup": "hepb",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Hepatitis B dose 1",
+     "age": {
+      "min": {
+       "days": 0
+      },
+      "earliestRec": {
+       "days": 0
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "The following option is considered appropriate: a 3-dose schedule with the first dose (monovalent) being given at birth and the second and third (monovalent or as part of a combined vaccine) given at the same time as the first and third doses of DTP-containing vaccine. The interval between doses should be at least 4 weeks.",
+     "curationNote": "Member State lower limit set to birth: WHO describes this option as a monovalent birth dose followed by two doses."
+    },
+    {
+     "doseNumber": 2,
+     "label": "Hepatitis B dose 2",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "weeks": 4
+       },
+       "earliestRec": {
+        "weeks": 4
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true
+    },
+    {
+     "doseNumber": 3,
+     "label": "Hepatitis B dose 3",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "weeks": 4
+       },
+       "earliestRec": {
+        "weeks": 4
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "A birth dose of hepatitis B-containing vaccine can be given to low-birth-weight (< 2000 g) and premature infants. For these infants, the birth dose should not count as part of the primary 3-dose series; the 3 doses of the standard primary series should be given according to the national vaccination schedule."
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Hepatitis B.3-dose schedule"
+  },
+  {
+   "id": "who-hepatitis-b-4-dose-schedule",
+   "name": "Hepatitis B.4-dose schedule",
+   "vaccineGroup": "hepb",
+   "antigens": [
+    "hepb"
+   ],
+   "kind": "standard",
+   "isDefault": true,
+   "preference": 1,
+   "seriesGroup": "hepb",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Hepatitis B dose 1",
+     "age": {
+      "min": {
+       "weeks": 6
+      },
+      "earliestRec": {
+       "weeks": 6
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "The following option is considered appropriate: 4 doses, where a monovalent birth dose is followed by 3 (monovalent or combined vaccine) doses, usually given with other routine infant vaccines; the additional dose does not cause any harm. The interval between doses should be at least 4 weeks.",
+     "curationNote": "Member State lower limit set to 6 weeks so the three infant doses follow the birth dose together with DTP-containing vaccines."
+    },
+    {
+     "doseNumber": 2,
+     "label": "Hepatitis B dose 2",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "weeks": 4
+       },
+       "earliestRec": {
+        "weeks": 4
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true
+    },
+    {
+     "doseNumber": 3,
+     "label": "Hepatitis B dose 3",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "weeks": 4
+       },
+       "earliestRec": {
+        "weeks": 4
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Hepatitis B.4-dose schedule"
+  },
+  {
+   "id": "who-hepatitis-b-delayed-start-schedule",
+   "name": "Hepatitis B.Delayed start schedule",
+   "vaccineGroup": "hepb",
+   "antigens": [
+    "hepb"
+   ],
+   "kind": "catch-up",
+   "isDefault": false,
+   "preference": 3,
+   "seriesGroup": "hepb",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Hepatitis B dose 1",
+     "age": {
+      "min": {
+       "days": 0
+      },
+      "earliestRec": {
+       "days": 0
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "If delayed or interrupted scheduling of vaccination for children, adolescents and adults, 3 doses are recommended, with the second dose administered at least 1 month after the first, and the third dose 6 months after the first dose.",
+     "curationNote": "The delayed start applies once the Member State lower age limit has passed; the engine selects this series for late starters instead of using an overdue date."
+    },
+    {
+     "doseNumber": 2,
+     "label": "Hepatitis B dose 2",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "months": 1
+       },
+       "earliestRec": {
+        "months": 1
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true
+    },
+    {
+     "doseNumber": 3,
+     "label": "Hepatitis B dose 3",
+     "age": {},
+     "intervals": [
+      {
+       "from": {
+        "targetDose": 1
+       },
+       "min": {
+        "months": 6
+       },
+       "earliestRec": {
+        "months": 6
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Hepatitis B.Delayed start schedule"
+  },
+  {
+   "id": "who-polio-birth-dose-schedule",
+   "name": "Polio.Birth dose schedule",
+   "vaccineGroup": "polio",
+   "antigens": [
+    "polio"
+   ],
+   "kind": "standard",
+   "isDefault": false,
+   "preference": 1,
+   "seriesGroup": "polio-birth",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "bOPV birth dose (a zero dose)",
+     "age": {
+      "min": {
+       "days": 0
+      },
+      "earliestRec": {
+       "days": 0
+      },
+      "latestRec": {
+       "days": 1
+      },
+      "max": {
+       "weeks": 1
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "bOPV birth dose (a zero dose) should be provided within the first week of life and if the client is in a polio-endemic country or a country at high risk for importation and subsequent spread of polio"
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Polio.Birth dose schedule"
+  },
+  {
+   "id": "who-polio-bopv-plus-ipv-schedule",
+   "name": "Polio.bOPV plus IPV schedule",
+   "vaccineGroup": "polio",
+   "antigens": [
+    "polio"
+   ],
+   "kind": "standard",
+   "isDefault": true,
+   "preference": 1,
+   "seriesGroup": "polio",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "bOPV dose 1",
+     "age": {
+      "min": {
+       "weeks": 6
+      },
+      "earliestRec": {
+       "weeks": 6
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "The preferred schedule is to administer the 3 doses of bOPV starting from the minimum age of 6 weeks, with at least a 4 week-interval between doses."
+    },
+    {
+     "doseNumber": 2,
+     "label": "IPV dose 1",
+     "age": {
+      "min": {
+       "weeks": 14
+      },
+      "earliestRec": {
+       "weeks": 14
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "The first IPV dose should be administered from a minimum of 14 weeks of age."
+    },
+    {
+     "doseNumber": 3,
+     "label": "bOPV dose 2",
+     "age": {},
+     "intervals": [
+      {
+       "from": {
+        "targetDose": 1
+       },
+       "min": {
+        "weeks": 4
+       },
+       "earliestRec": {
+        "weeks": 4
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "The preferred schedule is to administer the 3 doses of bOPV starting from the minimum age of 6 weeks, with at least a 4 week-interval between doses."
+    },
+    {
+     "doseNumber": 4,
+     "label": "IPV dose 2",
+     "age": {},
+     "intervals": [
+      {
+       "from": {
+        "targetDose": 2
+       },
+       "min": {
+        "months": 4
+       },
+       "earliestRec": {
+        "months": 4
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "The first IPV dose should be administered from a minimum of 14 weeks of age (with the third dose of the diphtheria-tetanus-pertussis vaccine [DTP3] or pentavalent vaccine [penta3]), with the second IPV dose being given at least 4 months later (possibly coinciding with other vaccines administered at 9 months of age)."
+    },
+    {
+     "doseNumber": 5,
+     "label": "bOPV dose 3",
+     "age": {},
+     "intervals": [
+      {
+       "from": {
+        "targetDose": 3
+       },
+       "min": {
+        "weeks": 4
+       },
+       "earliestRec": {
+        "weeks": 4
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "The preferred schedule is to administer the 3 doses of bOPV starting from the minimum age of 6 weeks, with at least a 4 week-interval between doses."
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Polio.bOPV plus IPV schedule"
+  },
+  {
+   "id": "who-polio-sequential-ipv-bopv-schedule",
+   "name": "Polio.Sequential IPV-bOPV schedule",
+   "vaccineGroup": "polio",
+   "antigens": [
+    "polio"
+   ],
+   "kind": "standard",
+   "isDefault": false,
+   "preference": 2,
+   "seriesGroup": "polio",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "IPV dose 1",
+     "age": {
+      "min": {
+       "weeks": 8
+      },
+      "earliestRec": {
+       "weeks": 8
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "For sequential IPV- bOPV schedules, WHO recommends that the first dose of IPV be given starting from 8 weeks of age with an interval of 4-8 weeks before administration of the second IPV dose."
+    },
+    {
+     "doseNumber": 2,
+     "label": "IPV dose 2",
+     "age": {},
+     "intervals": [
+      {
+       "from": {
+        "targetDose": 1
+       },
+       "min": {
+        "weeks": 4
+       },
+       "earliestRec": {
+        "weeks": 4
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true
+    },
+    {
+     "doseNumber": 3,
+     "label": "bOPV dose 1",
+     "age": {},
+     "intervals": [
+      {
+       "from": {
+        "targetDose": 2
+       },
+       "min": {
+        "days": 0
+       },
+       "earliestRec": {
+        "days": 0
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Where a sequential IPV-bOPV schedule is used, the initial administration of 2 doses of IPV should be followed by ≥2 doses of bOPV separated by 4-8 weeks depending on the risk of exposure to poliovirus in early childhood."
+    },
+    {
+     "doseNumber": 4,
+     "label": "bOPV dose 2",
+     "age": {},
+     "intervals": [
+      {
+       "from": {
+        "targetDose": 3
+       },
+       "min": {
+        "weeks": 4
+       },
+       "earliestRec": {
+        "weeks": 4
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Polio.Sequential IPV-bOPV schedule"
+  },
+  {
+   "id": "who-polio-ipv-only-schedule",
+   "name": "Polio.IPV-only schedule",
+   "vaccineGroup": "polio",
+   "antigens": [
+    "polio"
+   ],
+   "kind": "standard",
+   "isDefault": false,
+   "preference": 3,
+   "seriesGroup": "polio",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "IPV dose 1",
+     "age": {
+      "min": {
+       "weeks": 6
+      },
+      "earliestRec": {
+       "weeks": 6
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "A primary 3-dose series of IPV administered beginning at 6 or 8 weeks of age, with a minimum 4 week-interval between doses, is recommended."
+    },
+    {
+     "doseNumber": 2,
+     "label": "IPV dose 2",
+     "age": {},
+     "intervals": [
+      {
+       "from": {
+        "targetDose": 1
+       },
+       "min": {
+        "weeks": 4
+       },
+       "earliestRec": {
+        "weeks": 4
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true
+    },
+    {
+     "doseNumber": 3,
+     "label": "IPV dose 3",
+     "age": {},
+     "intervals": [
+      {
+       "from": {
+        "targetDose": 2
+       },
+       "min": {
+        "weeks": 4
+       },
+       "earliestRec": {
+        "weeks": 4
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true
+    },
+    {
+     "doseNumber": 4,
+     "label": "IPV booster",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "months": 6
+       },
+       "earliestRec": {
+        "months": 6
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "If the primary series begins at 6 weeks, a booster dose should be given 6 months or more after the third dose"
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Polio.IPV-only schedule"
+  },
+  {
+   "id": "who-dtp-on-time-start-schedule",
+   "name": "DTP.On-time start schedule",
+   "vaccineGroup": "dtp",
+   "antigens": [
+    "diphtheria",
+    "tetanus",
+    "pertussis"
+   ],
+   "kind": "standard",
+   "isDefault": true,
+   "preference": 1,
+   "seriesGroup": "dtp",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "DTP dose 1",
+     "age": {
+      "min": {
+       "weeks": 6
+      },
+      "earliestRec": {
+       "weeks": 6
+      },
+      "max": {
+       "years": 1
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "DTP dose 1 should be provided if the client is older than 6 weeks of age."
+    },
+    {
+     "doseNumber": 2,
+     "label": "DTP dose 2",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "weeks": 4
+       },
+       "earliestRec": {
+        "weeks": 4
+       },
+       "latestRec": {
+        "weeks": 8
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "DTP dose 2 should be provided if the client was given the previous DTP dose more than 4 weeks ago."
+    },
+    {
+     "doseNumber": 3,
+     "label": "DTP dose 3",
+     "age": {
+      "latestRec": {
+       "months": 6
+      }
+     },
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "weeks": 4
+       },
+       "earliestRec": {
+        "weeks": 4
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "DTP dose 3 should be provided if the client received the previous dose more than 4 weeks ago."
+    },
+    {
+     "doseNumber": 4,
+     "label": "Tetanus and diphtheria-containing vaccine booster dose 1",
+     "antigens": [
+      "diphtheria",
+      "tetanus"
+     ],
+     "age": {
+      "min": {
+       "months": 12
+      },
+      "earliestRec": {
+       "months": 12
+      },
+      "latestRec": {
+       "months": 24
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Three booster doses of diphtheria-containing vaccine should be provided during childhood and adolescence. The diphtheria booster doses should be given in combination with tetanus using the same schedule (i.e at 12-23 months of age, 4-7 years of age and 9-15 years of age, using age-appropriate vaccine formulations). Ideally, there should be at least 4 years between booster doses. Member States may update this schedule based on their country context."
+    },
+    {
+     "doseNumber": 5,
+     "label": "Tetanus and diphtheria-containing vaccine booster dose 2",
+     "antigens": [
+      "diphtheria",
+      "tetanus"
+     ],
+     "age": {
+      "min": {
+       "years": 4
+      },
+      "earliestRec": {
+       "years": 4
+      },
+      "latestRec": {
+       "years": 8
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true
+    },
+    {
+     "doseNumber": 6,
+     "label": "Tetanus and diphtheria-containing vaccine booster dose 3",
+     "antigens": [
+      "diphtheria",
+      "tetanus"
+     ],
+     "age": {
+      "min": {
+       "years": 9
+      },
+      "earliestRec": {
+       "years": 9
+      },
+      "latestRec": {
+       "years": 16
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true
+    },
+    {
+     "doseNumber": 7,
+     "label": "Pertussis-containing vaccine booster dose",
+     "antigens": [
+      "pertussis"
+     ],
+     "age": {
+      "min": {
+       "years": 1
+      },
+      "earliestRec": {
+       "years": 1
+      },
+      "latestRec": {
+       "years": 7
+      },
+      "max": {
+       "years": 7
+      }
+     },
+     "intervals": [
+      {
+       "from": {
+        "targetDose": 3
+       },
+       "min": {
+        "months": 6
+       },
+       "earliestRec": {
+        "months": 6
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "A booster dose is recommended for children aged 1-6 years, preferably during the second year of life (≥6 months after last primary dose).",
+     "curationNote": "WHO: at least 6 months after the last primary dose (DTP dose 3). The source formula points at the latest DTP-containing dose, which would chain it after the Td boosters listed before it."
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.DTP.On-time start schedule"
+  },
+  {
+   "id": "who-dtp-delayed-or-interrupted-schedule",
+   "name": "DTP.Delayed or interrupted schedule",
+   "vaccineGroup": "dtp",
+   "antigens": [
+    "diphtheria",
+    "tetanus",
+    "pertussis"
+   ],
+   "kind": "catch-up",
+   "isDefault": false,
+   "preference": 2,
+   "seriesGroup": "dtp",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "DTP dose 1 (delayed start)",
+     "age": {},
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "For children whose vaccination series has been interrupted, the series should be resumed without repeating previous doses. Children aged 1 year to under 7 years who have not previously been vaccinated should receive 3 doses of vaccine following a 0, 1, 6 month schedule. If tetanus vaccination is started during adolescence or adulthood, a total of only 5 appropriately spaced doses are required to obtain lifelong protection. Pregnant women and their newborn infants are protected from birth-associated tetanus if the mother received 5 doses if first vaccinated during adolescence/adulthood.",
+     "curationNote": "WHO: as soon as possible. No age constraint beyond series selection."
+    },
+    {
+     "doseNumber": 2,
+     "label": "DTP dose 2 (delayed start)",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "weeks": 4
+       },
+       "earliestRec": {
+        "weeks": 4
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true
+    },
+    {
+     "doseNumber": 3,
+     "label": "DTP dose 3 (delayed start)",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "months": 6
+       },
+       "earliestRec": {
+        "months": 6
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true
+    },
+    {
+     "doseNumber": 4,
+     "label": "Tetanus and diphtheria-containing vaccine booster dose 1 (delayed start)",
+     "antigens": [
+      "diphtheria",
+      "tetanus"
+     ],
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "years": 1
+       },
+       "earliestRec": {
+        "years": 1
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Two subsequent booster doses using tetanus toxoid with reduced diphteria toxoid (Td) or Td with acellular pertussis (TdaP) combination vaccines are needed with an interval of at least 1 year between doses."
+    },
+    {
+     "doseNumber": 5,
+     "label": "Tetanus and diphtheria-containing vaccine booster dose 2 (delayed start)",
+     "antigens": [
+      "diphtheria",
+      "tetanus"
+     ],
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "years": 1
+       },
+       "earliestRec": {
+        "years": 1
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true
+    },
+    {
+     "doseNumber": 6,
+     "label": "Pertussis-containing vaccine booster dose 1 (delayed start)",
+     "antigens": [
+      "pertussis"
+     ],
+     "age": {
+      "latestRec": {
+       "years": 7
+      },
+      "max": {
+       "years": 7
+      }
+     },
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "months": 6
+       },
+       "earliestRec": {
+        "months": 6
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "A booster dose is recommended for children aged 1-6 years, preferably during the second year of life (≥ 6 months after last primary dose)."
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.DTP.Delayed or interrupted schedule"
+  },
+  {
+   "id": "who-dtp-pregnancy-starting-with-3-doses-schedule",
+   "name": "DTP.Pregnancy starting with 3 doses schedule",
+   "vaccineGroup": "dtp",
+   "antigens": [
+    "diphtheria",
+    "tetanus",
+    "pertussis"
+   ],
+   "kind": "pregnancy",
+   "isDefault": false,
+   "preference": 99,
+   "seriesGroup": "dtp",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Tetanus and diphtheria-containing vaccine booster dose 1 (during pregnancy)",
+     "antigens": [
+      "diphtheria",
+      "tetanus"
+     ],
+     "age": {},
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Pregnant women who have received only 3 doses of tetanus-containing vaccines during childhood without booster doses should receive 2 doses of tetanus-containing vaccines at the earliest opportunity during pregnancy with a minimal interval of 4 weeks between doses and the second dose at least 2 weeks before giving birth. Pregnant women who have received only 3 doses of tetanus-containing vaccines during childhood without booster doses should receive 2 doses of tetanus-containing vaccines at the earliest opportunity during pregnancy with a minimal interval of 4 weeks between doses and the second dose at least 2 weeks before giving birth. Although 1 booster dose should result in a rapid increase in antibody, the level of tetanus-specific antibodies in women who received only a 3-dose primary series during infancy is similar to that of unimmunized individuals 15 years post-immunization. Therefore, 2 doses are recommended to ensure a total of 5 doses before delivery. Pertussis: National programmes may consider the vaccination of pregnant women with 1 dose of TdaP (in the 2nd or 3rd trimester and preferably at least 15 days before the end of pregnancy) as a strategy additional to routine primary infant pertussis vaccination in countries or settings with high or increasing infant morbidity/mortality from pertussis.",
+     "unresolved": [
+      {
+       "field": "due",
+       "text": "\"Contact date\" WHEN \"ANC contact number\" = 1"
+      },
+      {
+       "field": "overdue",
+       "text": "Every subsequent contact until 38 weeks"
+      },
+      {
+       "field": "expiration",
+       "text": "Two weeks before birth for the pregnancy; however, individuals remain eligible to be vaccinated. \"Gestational age\" < 38 weeks"
+      }
+     ]
+    },
+    {
+     "doseNumber": 2,
+     "label": "Tetanus and diphtheria-containing vaccine booster dose 2 (during pregnancy)",
+     "antigens": [
+      "diphtheria",
+      "tetanus"
+     ],
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "weeks": 4
+       },
+       "earliestRec": {
+        "weeks": 4
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "unresolved": [
+      {
+       "field": "overdue",
+       "text": "Every subsequent contact until 38 weeks"
+      },
+      {
+       "field": "expiration",
+       "text": "Two weeks before birth for the pregnancy; however, individuals remain eligible to be vaccinated after giving birth. \"Gestational age\" < 38 weeks"
+      }
+     ]
+    },
+    {
+     "doseNumber": 3,
+     "label": "Tetanus and diphtheria-containing vaccine booster dose 3",
+     "antigens": [
+      "diphtheria",
+      "tetanus"
+     ],
+     "age": {},
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "A sixth dose would be needed at least 1 year after the fifth dose, or during the next pregnancy.",
+     "unresolved": [
+      {
+       "field": "due",
+       "text": "Latest \"Date and time of vaccination\" (where \"Vaccine type\" = \"Tetanus and diphtheria-containing vaccines\") + 1 year or during next pregnancy"
+      }
+     ]
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.DTP.Pregnancy starting with 3 doses schedule"
+  },
+  {
+   "id": "who-dtp-pregnancy-starting-with-4-doses-schedule",
+   "name": "DTP.Pregnancy starting with 4 doses schedule",
+   "vaccineGroup": "dtp",
+   "antigens": [
+    "diphtheria",
+    "tetanus",
+    "pertussis"
+   ],
+   "kind": "pregnancy",
+   "isDefault": false,
+   "preference": 99,
+   "seriesGroup": "dtp",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Tetanus and diphtheria-containing vaccine booster dose 2 (during pregnancy)",
+     "antigens": [
+      "diphtheria",
+      "tetanus"
+     ],
+     "age": {},
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Women who received 4 tetanus-containing vaccine doses during childhood or pre-adulthood need only 1 booster dose, which should be given at the first opportunity. If a woman has had 1-4 doses of a tetanus-containing vaccines in the past, she should receive one dose of a tetanus-containing vaccines during each subsequent pregnancy to a total of five doses (five doses protects throughout the childbearing years). Women who received 4 tetanus-containing vaccine doses during childhood or pre-adulthood need only 1 booster dose, which should be given at the first opportunity. In both scenarios, to provide lifelong protection, a sixth dose would be needed at least 1 year after the fifth dose.",
+     "unresolved": [
+      {
+       "field": "due",
+       "text": "\"Contact date\" WHEN \"ANC contact number\" = 1"
+      },
+      {
+       "field": "overdue",
+       "text": "Every subsequent contact until 38 weeks"
+      },
+      {
+       "field": "expiration",
+       "text": "Two weeks before birth for the pregnancy; however individuals remain eligible to be vaccinated \"Gestational age\" < 38 weeks"
+      }
+     ]
+    },
+    {
+     "doseNumber": 2,
+     "label": "Tetanus and diphtheria-containing vaccine booster dose 3",
+     "antigens": [
+      "diphtheria",
+      "tetanus"
+     ],
+     "age": {},
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "To provide lifelong protection for tetanus, a sixth dose should be provided at least 1 year after the fifth dose, or in next pregnancy. Women who received 4 tetanus-containing vaccine doses during childhood or pre-adulthood need only 1 booster dose, which should be given at the first opportunity. In both scenarios, to provide lifelong protection, a sixth dose would be needed at least 1 year after the fifth dose.",
+     "unresolved": [
+      {
+       "field": "due",
+       "text": "Latest \"Date and time of vaccination\" (where \"Vaccine type\" = \"Tetanus and diphtheria-containing vaccines\") + 1 year or during next pregnancy"
+      }
+     ]
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.DTP.Pregnancy starting with 4 doses schedule"
+  },
+  {
+   "id": "who-hib-3-doses-schedule",
+   "name": "Hib.3 doses schedule",
+   "vaccineGroup": "hib",
+   "antigens": [
+    "hib"
+   ],
+   "kind": "standard",
+   "isDefault": true,
+   "preference": 1,
+   "seriesGroup": "hib",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Haemophilus influenzae type b (Hib) dose 1",
+     "age": {
+      "min": {
+       "weeks": 6
+      },
+      "earliestRec": {
+       "weeks": 6
+      },
+      "max": {
+       "years": 6
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Immunization should start from 6 weeks of age, or as early as possible thereafter. Hib-containing vaccine is not required for healthy children aged over 5 years. Because serious Hib disease occurs most commonly in children aged 4-18 months, immunization should start from 6 weeks of age, or as early as possible thereafter"
+    },
+    {
+     "doseNumber": 2,
+     "label": "Hib dose 2",
+     "age": {
+      "max": {
+       "years": 6
+      }
+     },
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "weeks": 4
+       },
+       "earliestRec": {
+        "weeks": 4
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Hib dose 2 should be provided if the client was given the previous dose more than 4 weeks ago and the first Hib dose was received by the time the child turned 1 year old"
+    },
+    {
+     "doseNumber": 3,
+     "label": "Hib dose 3",
+     "age": {
+      "max": {
+       "years": 6
+      }
+     },
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "weeks": 4
+       },
+       "earliestRec": {
+        "weeks": 4
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Hib dose 3 should be provided if the client was given the previous dose more than 4 weeks before and the first Hib dose was received by the time the child turned 1 year old"
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Hib.3 doses schedule"
+  },
+  {
+   "id": "who-hib-3-doses-with-booster-dose-schedule",
+   "name": "Hib.3 doses with booster dose schedule",
+   "vaccineGroup": "hib",
+   "antigens": [
+    "hib"
+   ],
+   "kind": "standard",
+   "isDefault": false,
+   "preference": 2,
+   "seriesGroup": "hib",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Haemophilus influenzae type b (Hib) dose 1",
+     "age": {
+      "min": {
+       "weeks": 6
+      },
+      "earliestRec": {
+       "weeks": 6
+      },
+      "max": {
+       "years": 6
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Immunization should start from 6 weeks of age, or as early as possible thereafter. Hib-containing vaccine is not required for healthy children aged over 5 years. Because serious Hib disease occurs most commonly in children aged 4-18 months, immunization should start from 6 weeks of age, or as early as possible thereafter"
+    },
+    {
+     "doseNumber": 2,
+     "label": "Hib dose 2",
+     "age": {
+      "max": {
+       "years": 6
+      }
+     },
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "weeks": 4
+       },
+       "earliestRec": {
+        "weeks": 4
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Hib dose 2 should be provided if the client was given the previous dose more than 4 weeks ago and the first Hib dose was received by the time the child turned 1 year old"
+    },
+    {
+     "doseNumber": 3,
+     "label": "Hib dose 3",
+     "age": {
+      "max": {
+       "years": 6
+      }
+     },
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "weeks": 4
+       },
+       "earliestRec": {
+        "weeks": 4
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Hib dose 3 should be provided if the client was given the previous dose more than 4 weeks ago and the first Hib dose was received by the time the child turned 1 year old"
+    },
+    {
+     "doseNumber": 4,
+     "label": "Hib booster dose",
+     "age": {
+      "max": {
+       "years": 6
+      }
+     },
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "months": 6
+       },
+       "earliestRec": {
+        "months": 6
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Hib booster dose should be provided if the client was given the previous dose more than 6 months ago and the first Hib dose was received by the time the child turned 1 year old"
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Hib.3 doses with booster dose schedule"
+  },
+  {
+   "id": "who-hib-2-doses-with-booster-dose-schedule",
+   "name": "Hib.2 doses with booster dose schedule",
+   "vaccineGroup": "hib",
+   "antigens": [
+    "hib"
+   ],
+   "kind": "standard",
+   "isDefault": false,
+   "preference": 3,
+   "seriesGroup": "hib",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Haemophilus influenzae type b (Hib) dose 1",
+     "age": {
+      "min": {
+       "weeks": 6
+      },
+      "earliestRec": {
+       "weeks": 6
+      },
+      "max": {
+       "years": 6
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Hib dose 1 should be provided if the client is older than 6 weeks"
+    },
+    {
+     "doseNumber": 2,
+     "label": "Hib dose 2",
+     "age": {
+      "max": {
+       "years": 6
+      }
+     },
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "weeks": 8
+       },
+       "earliestRec": {
+        "weeks": 8
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Hib dose 2 should be provided if the client was given the previous dose more than 8 weeks ago"
+    },
+    {
+     "doseNumber": 3,
+     "label": "Hib booster dose",
+     "age": {
+      "max": {
+       "years": 6
+      }
+     },
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "months": 6
+       },
+       "earliestRec": {
+        "months": 6
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Hib booster dose should be provided if the client was given the previous dose more than 6 months ago"
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Hib.2 doses with booster dose schedule"
+  },
+  {
+   "id": "who-pneumococcal-2-doses-with-booster-dose-schedule",
+   "name": "Pneumococcal.2 doses with booster dose schedule",
+   "vaccineGroup": "pneumococcal",
+   "antigens": [
+    "pneumococcal"
+   ],
+   "kind": "standard",
+   "isDefault": false,
+   "preference": 2,
+   "seriesGroup": "pneumococcal",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Pneumococcal dose 1",
+     "age": {
+      "min": {
+       "weeks": 6
+      },
+      "earliestRec": {
+       "weeks": 6
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Pneumococcal dose 1 should be provided if the client is older than 6 weeks"
+    },
+    {
+     "doseNumber": 2,
+     "label": "Pneumococcal dose 2",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "weeks": 8
+       },
+       "earliestRec": {
+        "weeks": 8
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Pneumococcal dose 2 should be provided if the client was given the previous dose more than 8 weeks ago"
+    },
+    {
+     "doseNumber": 3,
+     "label": "Pneumococcal booster dose",
+     "age": {
+      "min": {
+       "months": 9
+      },
+      "earliestRec": {
+       "months": 9
+      },
+      "latestRec": {
+       "months": 18
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Pneumococcal booster dose should be provided if the client has received the 2 previous doses"
+    },
+    {
+     "doseNumber": 4,
+     "label": "Pneumococcal second booster dose",
+     "age": {
+      "min": {
+       "months": 12
+      },
+      "earliestRec": {
+       "months": 12
+      },
+      "latestRec": {
+       "months": 24
+      },
+      "max": {
+       "months": 24
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": false,
+     "guidance": "HIV-positive infants and preterm neonates who have received their 3 primary vaccine doses before 12 months of age may benefit from a booster dose in the second year of life",
+     "curationNote": "Only for HIV-positive infants and preterm neonates; hidden from the routine calendar."
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Pneumococcal.2 doses with booster dose schedule"
+  },
+  {
+   "id": "who-pneumococcal-3-doses-schedule",
+   "name": "Pneumococcal.3 doses schedule",
+   "vaccineGroup": "pneumococcal",
+   "antigens": [
+    "pneumococcal"
+   ],
+   "kind": "standard",
+   "isDefault": true,
+   "preference": 1,
+   "seriesGroup": "pneumococcal",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Pneumococcal dose 1",
+     "age": {
+      "min": {
+       "weeks": 6
+      },
+      "earliestRec": {
+       "weeks": 6
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Pneumococcal dose 1 should be provided if the client is older than 6 weeks"
+    },
+    {
+     "doseNumber": 2,
+     "label": "Pneumococcal dose 2, first within 24m",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "weeks": 4
+       },
+       "earliestRec": {
+        "weeks": 4
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Pneumococcal dose 2 should be provided if the client was given the previous dose more than 4 weeks ago"
+    },
+    {
+     "doseNumber": 3,
+     "label": "Pneumococcal dose 3",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "weeks": 4
+       },
+       "earliestRec": {
+        "weeks": 4
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Pneumococcal dose 3 should be provided if the client was given the previous dose more than 4 weeks ago"
+    },
+    {
+     "doseNumber": 4,
+     "label": "Pneumococcal booster dose",
+     "age": {
+      "min": {
+       "months": 12
+      },
+      "earliestRec": {
+       "months": 12
+      },
+      "latestRec": {
+       "months": 24
+      },
+      "max": {
+       "months": 24
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": false,
+     "guidance": "HIV-positive infants and preterm neonates who have received their 3 primary vaccine doses before 12 months of age may benefit from a booster dose in the second year of life",
+     "curationNote": "Booster only for HIV-positive infants and preterm neonates; hidden from the routine calendar."
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Pneumococcal.3 doses schedule"
+  },
+  {
+   "id": "who-rotavirus-schedule",
+   "name": "Rotavirus schedule",
+   "vaccineGroup": "rotavirus",
+   "antigens": [
+    "rotavirus"
+   ],
+   "kind": "standard",
+   "isDefault": true,
+   "preference": 1,
+   "seriesGroup": "rotavirus",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Rotavirus dose 1",
+     "age": {
+      "min": {
+       "weeks": 6
+      },
+      "earliestRec": {
+       "weeks": 6
+      },
+      "max": {
+       "months": 24
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "WHO recommends that the first dose of rotavirus vaccine be administered as soon as possible after 6 weeks of age."
+    },
+    {
+     "doseNumber": 2,
+     "label": "Rotavirus dose 2",
+     "age": {
+      "max": {
+       "months": 24
+      }
+     },
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "weeks": 4
+       },
+       "earliestRec": {
+        "weeks": 4
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "A minimum interval of 4 weeks should be maintained between doses."
+    },
+    {
+     "doseNumber": 3,
+     "label": "Rotavirus dose 3",
+     "age": {
+      "max": {
+       "months": 24
+      }
+     },
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "weeks": 4
+       },
+       "earliestRec": {
+        "weeks": 4
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "For a mixed series or a series with any unknown vaccine products, a total of 3 doses of rotavirus vaccine should be administered for a complete vaccination series. RotaTeq, Rotavac and Rotasiil should be administered in a 3-dose schedule."
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Rotavirus schedule"
+  },
+  {
+   "id": "who-measles-ongoing-transmission-schedule",
+   "name": "Measles.Ongoing transmission schedule",
+   "vaccineGroup": "mmr",
+   "antigens": [
+    "measles"
+   ],
+   "kind": "standard",
+   "isDefault": true,
+   "preference": 1,
+   "seriesGroup": "mmr",
+   "selection": {
+    "context": {
+     "id": "measles-transmission",
+     "value": "ongoing"
+    }
+   },
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "MCV dose 1 (MCV1)",
+     "age": {
+      "min": {
+       "months": 9
+      },
+      "earliestRec": {
+       "months": 9
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "The client is due for MCV1 if the client is at least 9 months of age."
+    },
+    {
+     "doseNumber": 2,
+     "label": "MCV2",
+     "age": {
+      "min": {
+       "months": 15
+      },
+      "earliestRec": {
+       "months": 15
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "The client is due for MCV2 if the client is at least 15 months of age."
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Measles.Ongoing transmission schedule"
+  },
+  {
+   "id": "who-measles-low-transmission-schedule",
+   "name": "Measles.Low transmission schedule",
+   "vaccineGroup": "mmr",
+   "antigens": [
+    "measles"
+   ],
+   "kind": "standard",
+   "isDefault": true,
+   "preference": 1,
+   "seriesGroup": "mmr",
+   "selection": {
+    "context": {
+     "id": "measles-transmission",
+     "value": "low"
+    }
+   },
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "MCV dose 1 (MCV1)",
+     "age": {
+      "min": {
+       "months": 12
+      },
+      "earliestRec": {
+       "months": 12
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "The client is due for MCV1 if the client is at least 12 months"
+    },
+    {
+     "doseNumber": 2,
+     "label": "MCV2",
+     "age": {
+      "min": {
+       "months": 15
+      },
+      "earliestRec": {
+       "months": 15
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "The client is due for MCV2 if the client is at least 15 months."
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Measles.Low transmission schedule"
+  },
+  {
+   "id": "who-measles-mcv-dose-0-schedule",
+   "name": "Measles.MCV dose 0 schedule",
+   "vaccineGroup": "mmr",
+   "antigens": [
+    "measles"
+   ],
+   "kind": "supplementary",
+   "isDefault": false,
+   "preference": 1,
+   "seriesGroup": "measles-mcv0",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "MCV0",
+     "age": {
+      "min": {
+       "months": 6
+      },
+      "earliestRec": {
+       "months": 6
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "In the following situations, a supplementary dose of MCV should be given to infants from 6 months of age: • during a measles outbreak as part of intensified service delivery; • during campaigns in settings where the risk of measles among infants aged under 9 months remains high (e.g. in endemic countries experiencing regular outbreaks); • for internally displaced populations and refugees, and populations in conflict zones; • for individual infants at high risk of contracting measles (e.g. contacts of known measles cases or in settings with increased risk of exposure during outbreaks such as day-care facilities); • for infants travelling to countries experiencing measles outbreaks; • for infants known to be HIV-infected or exposed (i.e. born to a woman infected with HIV). The supplementary dose (MCV 0) should be considered and applied according to the national policy. There should be at least 1 condition in place (from the list below) before administering the MCV0 dose: • intensified service delivery during a measles outbreak; • campaigns in settings where the risk of measles among infants aged under 9 months remains high (e.g. in endemic countries experiencing regular outbreaks); • internally displaced populations and refugees, and populations in conflict zones; • individual infants at high risk of contracting measles (e.g. contacts of known measles cases or in settings with increased risk of exposure during outbreaks such as day-care facilities); • infants travelling to countries experiencing measles outbreaks; • infants known to be HIV-infected or exposed (i.e. born to a woman infected with HIV).",
+     "unresolved": [
+      {
+       "field": "expiration",
+       "text": "\"Date of birth\" + 9 months for countries with ongoing transmission in which the risk of measles mortality remains high OR \"Date of birth\" + 12 months for countries with low levels of measles transmission"
+      }
+     ]
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Measles.MCV dose 0 schedule"
+  },
+  {
+   "id": "who-measles-supplementary-dose-schedule",
+   "name": "Measles.Supplementary dose schedule",
+   "vaccineGroup": "mmr",
+   "antigens": [
+    "measles"
+   ],
+   "kind": "supplementary",
+   "isDefault": false,
+   "preference": 1,
+   "seriesGroup": "measles-supplementary",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Measles-containing vaccine (MCV) supplementary dose",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "weeks": 4
+       },
+       "earliestRec": {
+        "weeks": 4
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Child is due for a MCV supplementary dose if child is HIV-positive, on antiretroviral therapy (ART) and immune reconstitution has been achieved. The supplementary dose should be considered and applied according to the national policy."
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Measles.Supplementary dose schedule"
+  },
+  {
+   "id": "who-rubella-high-incidence-schedule",
+   "name": "Rubella.High incidence schedule",
+   "vaccineGroup": "mmr",
+   "antigens": [
+    "rubella"
+   ],
+   "kind": "standard",
+   "isDefault": true,
+   "preference": 1,
+   "seriesGroup": "mmr",
+   "selection": {
+    "context": {
+     "id": "rubella-incidence",
+     "value": "high"
+    }
+   },
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Rubella dose 1",
+     "age": {
+      "min": {
+       "months": 9
+      },
+      "earliestRec": {
+       "months": 9
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Rubella dose 1 should be provided if the client's age is at least 9 months"
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Rubella.High incidence schedule"
+  },
+  {
+   "id": "who-rubella-low-incidence-schedule",
+   "name": "Rubella.Low incidence schedule",
+   "vaccineGroup": "mmr",
+   "antigens": [
+    "rubella"
+   ],
+   "kind": "standard",
+   "isDefault": true,
+   "preference": 1,
+   "seriesGroup": "mmr",
+   "selection": {
+    "context": {
+     "id": "rubella-incidence",
+     "value": "low"
+    }
+   },
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Rubella dose 1",
+     "age": {
+      "min": {
+       "months": 12
+      },
+      "earliestRec": {
+       "months": 12
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Rubella dose 1 should be provided if the client's age is at least 12 months"
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Rubella.Low incidence schedule"
+  },
+  {
+   "id": "who-hpv-2-dose-schedule",
+   "name": "HPV.2-dose schedule",
+   "vaccineGroup": "hpv",
+   "antigens": [
+    "hpv"
+   ],
+   "kind": "standard",
+   "isDefault": false,
+   "preference": 2,
+   "seriesGroup": "hpv",
+   "selection": {
+    "gender": "female"
+   },
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "HPV dose 1",
+     "age": {
+      "min": {
+       "years": 9
+      },
+      "earliestRec": {
+       "years": 9
+      },
+      "latestRec": {
+       "years": 14
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "HPV dose 1 should be provided if the client is female and older than 9 years of age."
+    },
+    {
+     "doseNumber": 2,
+     "label": "HPV dose 2",
+     "age": {
+      "latestRec": {
+       "years": 14
+      }
+     },
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "months": 6
+       },
+       "earliestRec": {
+        "months": 6
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "HPV dose 2 should be provided if dose 1 was given 6 months ago."
+    },
+    {
+     "doseNumber": 3,
+     "label": "HPV dose 3 (immunocompromised or HIV-positive)",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "months": 6
+       },
+       "earliestRec": {
+        "months": 6
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": false,
+     "guidance": "Where possible, three HPV doses should be provided to individuals known to be immunocompromised or infected with HIV.",
+     "curationNote": "Only for immunocompromised or HIV-positive individuals."
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.HPV.2-dose schedule"
+  },
+  {
+   "id": "who-single-dose-schedule",
+   "name": "HPV.Single-dose schedule",
+   "vaccineGroup": "hpv",
+   "antigens": [
+    "hpv"
+   ],
+   "kind": "standard",
+   "isDefault": true,
+   "preference": 1,
+   "seriesGroup": "hpv",
+   "selection": {
+    "gender": "female"
+   },
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Human papillomavirus (HPV) dose 1",
+     "age": {
+      "min": {
+       "years": 9
+      },
+      "earliestRec": {
+       "years": 9
+      },
+      "latestRec": {
+       "years": 20
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "HPV dose 1 should be provided if the client is older than 9 years of age."
+    },
+    {
+     "doseNumber": 2,
+     "label": "HPV dose 2 (Immunocompromised or HIV-positive)",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "months": 6
+       },
+       "earliestRec": {
+        "months": 6
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": false,
+     "guidance": "Individuals known to be immunocompromised or infected with HIV should receive at least two HPV vaccine doses.",
+     "curationNote": "Only for immunocompromised or HIV-positive individuals."
+    },
+    {
+     "doseNumber": 3,
+     "label": "HPV dose 3 (Immunocompromised or HIV-positive)",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "months": 6
+       },
+       "earliestRec": {
+        "months": 6
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": false,
+     "guidance": "Where possible, three HPV doses should be provided to individuals known to be immunocompromised or infected with HIV.",
+     "curationNote": "Only for immunocompromised or HIV-positive individuals."
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Single-dose schedule"
+  },
+  {
+   "id": "who-typhoid-tcv-schedule",
+   "name": "Typhoid.TCV schedule",
+   "vaccineGroup": "typhoid",
+   "antigens": [
+    "typhoid"
+   ],
+   "kind": "standard",
+   "isDefault": true,
+   "preference": 1,
+   "seriesGroup": "typhoid",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "TCV dose 1",
+     "age": {
+      "min": {
+       "months": 6
+      },
+      "earliestRec": {
+       "months": 6
+      },
+      "max": {
+       "years": 45
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "TCV dose 1 should be provided if the client's age is over 6 months, and the region recommends typhoid vaccination."
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Typhoid.TCV schedule"
+  },
+  {
+   "id": "who-typhoid-vips-schedule",
+   "name": "Typhoid.ViPS schedule",
+   "vaccineGroup": "typhoid",
+   "antigens": [
+    "typhoid"
+   ],
+   "kind": "standard",
+   "isDefault": false,
+   "preference": 2,
+   "seriesGroup": "typhoid",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Typhoid dose 1",
+     "age": {
+      "min": {
+       "years": 2
+      },
+      "earliestRec": {
+       "years": 2
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Typhoid dose 1 should be provided if the client's age is over 2 years, and the region recommends typhoid vaccination."
+    },
+    {
+     "doseNumber": 2,
+     "label": "Typhoid booster dose(s)",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "years": 3
+       },
+       "earliestRec": {
+        "years": 3
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Revaccination is recommended every 3 years for ViPS."
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Typhoid.ViPS schedule"
+  },
+  {
+   "id": "who-typhoid-ty21a-schedule",
+   "name": "Typhoid.Ty21a schedule",
+   "vaccineGroup": "typhoid",
+   "antigens": [
+    "typhoid"
+   ],
+   "kind": "standard",
+   "isDefault": false,
+   "preference": 3,
+   "seriesGroup": "typhoid",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Typhoid Ty21a primary series",
+     "age": {
+      "min": {
+       "years": 6
+      },
+      "earliestRec": {
+       "years": 6
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Ty21a - 3-doses to be administered orally every second day from 6 years of age."
+    },
+    {
+     "doseNumber": 2,
+     "label": "Typhoid booster dose(s) repeat 3-doses series",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "years": 3
+       },
+       "earliestRec": {
+        "years": 3
+       },
+       "latestRec": {
+        "years": 7
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Revaccination (3-doses) is recommended every 3-7 years for Ty21a."
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Typhoid.Ty21a schedule"
+  },
+  {
+   "id": "who-je-inactivated-vero-cell-derived-vaccination-schedule",
+   "name": "JE.Inactivated Vero cell-derived vaccination schedule",
+   "vaccineGroup": "japanese-encephalitis",
+   "antigens": [
+    "japanese-encephalitis"
+   ],
+   "kind": "standard",
+   "isDefault": true,
+   "preference": 1,
+   "seriesGroup": "japanese-encephalitis",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Japanese encephalitis (JE) dose 1",
+     "age": {
+      "min": {
+       "months": 6
+      },
+      "earliestRec": {
+       "months": 6
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "JE dose 1 should be provided if the client's age is 6 months or older and the country is administering the Inactivated Vero cell-derived antigen."
+    },
+    {
+     "doseNumber": 2,
+     "label": "JE dose 2",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "weeks": 4
+       },
+       "earliestRec": {
+        "weeks": 4
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "JE inactivated Vero cell-derived vaccine dose 2 should be provided if dose 1 was administered at least 4 weeks ago."
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.JE.Inactivated Vero cell-derived vaccination schedule"
+  },
+  {
+   "id": "who-je-live-attenuated-vaccination-schedule",
+   "name": "JE.Live attenuated vaccination schedule",
+   "vaccineGroup": "japanese-encephalitis",
+   "antigens": [
+    "japanese-encephalitis"
+   ],
+   "kind": "standard",
+   "isDefault": false,
+   "preference": 2,
+   "seriesGroup": "japanese-encephalitis",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Japanese encephalitis (JE) dose 1",
+     "age": {
+      "min": {
+       "months": 8
+      },
+      "earliestRec": {
+       "months": 8
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Live attenuated vaccine: Single dose administered at ≥ 8 months of age"
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.JE.Live attenuated vaccination schedule"
+  },
+  {
+   "id": "who-je-live-recombinant-vaccination-schedule",
+   "name": "JE.Live recombinant vaccination schedule",
+   "vaccineGroup": "japanese-encephalitis",
+   "antigens": [
+    "japanese-encephalitis"
+   ],
+   "kind": "standard",
+   "isDefault": false,
+   "preference": 3,
+   "seriesGroup": "japanese-encephalitis",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Japanese encephalitis (JE) dose 1",
+     "age": {
+      "min": {
+       "months": 9
+      },
+      "earliestRec": {
+       "months": 9
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Live recombinant vaccine: Single dose administered at ≥9 months of age"
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.JE.Live recombinant vaccination schedule"
+  },
+  {
+   "id": "who-yellow-fever-schedule",
+   "name": "Yellow fever schedule",
+   "vaccineGroup": "yellow-fever",
+   "antigens": [
+    "yellow-fever"
+   ],
+   "kind": "standard",
+   "isDefault": true,
+   "preference": 1,
+   "seriesGroup": "yellow-fever",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Yellow fever dose 1",
+     "age": {
+      "min": {
+       "months": 9
+      },
+      "earliestRec": {
+       "months": 9
+      },
+      "latestRec": {
+       "months": 12
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "The client is due for yellow fever dose 1 if the client's age is at least 9 months and living in a yellow fever endemic area. A single dose of yellow fever vaccine is sufficient to confer sustained lifelong protective immunity against yellow fever disease; a booster dose is not necessary."
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Yellow fever schedule"
+  },
+  {
+   "id": "who-tbe-fsme-immun-schedule",
+   "name": "TBE.FSME-Immun schedule",
+   "vaccineGroup": "tbe",
+   "antigens": [
+    "tbe"
+   ],
+   "kind": "standard",
+   "isDefault": true,
+   "preference": 1,
+   "seriesGroup": "tbe",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Tick-borne encephalitis (TBE) FSME-Immun dose 1",
+     "age": {
+      "min": {
+       "years": 1
+      },
+      "earliestRec": {
+       "years": 1
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "The vaccine can be given from > 1 year of age"
+    },
+    {
+     "doseNumber": 2,
+     "label": "TBE FSME-Immun dose 2",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "months": 1
+       },
+       "earliestRec": {
+        "months": 1
+       },
+       "latestRec": {
+        "months": 3
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "An interval of 1-3 months is recommended between the first 2 doses"
+    },
+    {
+     "doseNumber": 3,
+     "label": "TBE FSME-Immun dose 3",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "months": 5
+       },
+       "earliestRec": {
+        "months": 5
+       },
+       "latestRec": {
+        "months": 12
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "An interval of 5-12 months is recommended between the second and third doses"
+    },
+    {
+     "doseNumber": 4,
+     "label": "TBE FSME-Immun booster dose",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "years": 3
+       },
+       "earliestRec": {
+        "years": 3
+       },
+       "latestRec": {
+        "years": 5
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "The manufacturer recommends a booster dose to be administered 3 years after completion of the primary series"
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.TBE.FSME-Immun schedule"
+  },
+  {
+   "id": "who-tbe-encepur-schedule",
+   "name": "TBE.Encepur schedule",
+   "vaccineGroup": "tbe",
+   "antigens": [
+    "tbe"
+   ],
+   "kind": "standard",
+   "isDefault": false,
+   "preference": 2,
+   "seriesGroup": "tbe",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Tick-borne encephalitis (TBE) Encepur dose 1",
+     "age": {
+      "min": {
+       "years": 1
+      },
+      "earliestRec": {
+       "years": 1
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "The vaccine can be given from > 1 year of age."
+    },
+    {
+     "doseNumber": 2,
+     "label": "TBE Encepur dose 2",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "months": 1
+       },
+       "earliestRec": {
+        "months": 1
+       },
+       "latestRec": {
+        "months": 3
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "An interval of 1-3 months is recommended between the first 2 doses."
+    },
+    {
+     "doseNumber": 3,
+     "label": "TBE Encepur dose 3",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "months": 9
+       },
+       "earliestRec": {
+        "months": 9
+       },
+       "latestRec": {
+        "months": 12
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "For Encepur, the requirement is 9-12 months between doses 2 and 3."
+    },
+    {
+     "doseNumber": 4,
+     "label": "TBE Encepur booster dose",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "years": 3
+       },
+       "earliestRec": {
+        "years": 3
+       },
+       "latestRec": {
+        "years": 5
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "The manufacturer recommends a booster dose to be administered 3 years after completion of the primary series."
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.TBE.Encepur schedule"
+  },
+  {
+   "id": "who-tbe-tbe-moscow-schedule",
+   "name": "TBE.TBE-Moscow schedule",
+   "vaccineGroup": "tbe",
+   "antigens": [
+    "tbe"
+   ],
+   "kind": "standard",
+   "isDefault": false,
+   "preference": 3,
+   "seriesGroup": "tbe",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Tick-borne encephalitis (TBE)-Moscow dose 1",
+     "age": {
+      "min": {
+       "years": 3
+      },
+      "earliestRec": {
+       "years": 3
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "The TBE-Moscow vaccine is not licensed for use in children aged under 3 years."
+    },
+    {
+     "doseNumber": 2,
+     "label": "TBE-Moscow dose 2",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "months": 1
+       },
+       "earliestRec": {
+        "months": 1
+       },
+       "latestRec": {
+        "months": 7
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "The manufacturer of TBE-Moscow recommends a standard primary immunization schedule of 2 doses given at an interval of 1-7 months."
+    },
+    {
+     "doseNumber": 3,
+     "label": "TBE-Moscow dose 3",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "months": 12
+       },
+       "earliestRec": {
+        "months": 12
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "The recommended interval is 12 months between the second and third doses."
+    },
+    {
+     "doseNumber": 4,
+     "label": "TBE-Moscow booster dose(s)",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "years": 3
+       },
+       "earliestRec": {
+        "years": 3
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "TBE booster dose should be provided every 3 years to the client if the country recognizes TBE as a priority and the client has completed the primary series."
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.TBE.TBE-Moscow schedule"
+  },
+  {
+   "id": "who-tbe-encevir-schedule",
+   "name": "TBE.EnceVir schedule",
+   "vaccineGroup": "tbe",
+   "antigens": [
+    "tbe"
+   ],
+   "kind": "standard",
+   "isDefault": false,
+   "preference": 4,
+   "seriesGroup": "tbe",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Tick-borne encephalitis (TBE) EnceVir dose 1",
+     "age": {
+      "min": {
+       "years": 3
+      },
+      "earliestRec": {
+       "years": 3
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "The TBE-Moscow vaccine is not licensed for use in children aged under 3 years."
+    },
+    {
+     "doseNumber": 2,
+     "label": "TBE EnceVir Dose 2",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "months": 5
+       },
+       "earliestRec": {
+        "months": 5
+       },
+       "latestRec": {
+        "months": 7
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "The manufacturer of EnceVir recommends 2 doses given at an interval of 5-7 months."
+    },
+    {
+     "doseNumber": 3,
+     "label": "TBE EnceVir dose 3",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "months": 12
+       },
+       "earliestRec": {
+        "months": 12
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "The recommended interval is 12 months between the second and third doses."
+    },
+    {
+     "doseNumber": 4,
+     "label": "TBE EnceVir booster dose",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "years": 3
+       },
+       "earliestRec": {
+        "years": 3
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "TBE booster dose should be provided every 3 years to the client if the country recognizes TBE as a priority and the client has completed the primary series."
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.TBE.EnceVir schedule"
+  },
+  {
+   "id": "who-cholera-wc-vaccines-schedule",
+   "name": "Cholera.WC vaccines schedule",
+   "vaccineGroup": "cholera",
+   "antigens": [
+    "cholera"
+   ],
+   "kind": "standard",
+   "isDefault": true,
+   "preference": 1,
+   "seriesGroup": "cholera",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Cholera dose 1",
+     "age": {
+      "min": {
+       "years": 1
+      },
+      "earliestRec": {
+       "years": 1
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "WC vaccines: 2 doses should be given 14 days apart to individuals aged ≥ 1 year. Revaccination is recommended where there is continued risk of Vibrio cholerae infection. For WC vaccines, revaccination is recommended after 3 years."
+    },
+    {
+     "doseNumber": 2,
+     "label": "Cholera dose 2",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "weeks": 2
+       },
+       "earliestRec": {
+        "weeks": 2
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "WC vaccines: 2 doses should be given 14 days apart to individuals aged ≥ 1 year."
+    },
+    {
+     "doseNumber": 3,
+     "label": "Cholera booster dose 1",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "weeks": 2
+       },
+       "earliestRec": {
+        "weeks": 2
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "For WC vaccines, revaccination is recommended after 3 years."
+    },
+    {
+     "doseNumber": 4,
+     "label": "Cholera booster dose 2",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "years": 3
+       },
+       "earliestRec": {
+        "years": 3
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "For WC vaccines, revaccination is recommended after 3 years."
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Cholera.WC vaccines schedule"
+  },
+  {
+   "id": "who-cholera-wc-rbs-vaccine-3-dose-schedule",
+   "name": "Cholera.WC-rBS vaccine 3-dose schedule",
+   "vaccineGroup": "cholera",
+   "antigens": [
+    "cholera"
+   ],
+   "kind": "standard",
+   "isDefault": false,
+   "preference": 3,
+   "seriesGroup": "cholera",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Cholera dose 1",
+     "age": {
+      "min": {
+       "years": 2
+      },
+      "earliestRec": {
+       "years": 2
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "For WC-rBS vaccine (Dukoral), 3 doses should be given to children 2-5 years of age, with an interval of 1-6 weeks between doses. If the interval since the last dose ≥ 6 weeks, restart the primary series. Revaccination for children aged 2-5 years: If more than 6 months have passed since completion of primary vaccination series, the primary series of 3 doses should be repeated."
+    },
+    {
+     "doseNumber": 2,
+     "label": "Cholera dose 2",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "weeks": 1
+       },
+       "earliestRec": {
+        "weeks": 1
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "For WC-rBS vaccine (Dukoral), 3 doses should be given to children aged 2-5 years, with an interval of 1-6 weeks between doses.",
+     "unresolved": [
+      {
+       "field": "expiration",
+       "text": "Latest \"Date and time of vaccination\" (where \"Vaccine type\" = \"Cholera vaccines\") + 6 weeks"
+      }
+     ]
+    },
+    {
+     "doseNumber": 3,
+     "label": "Cholera dose 3",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "weeks": 1
+       },
+       "earliestRec": {
+        "weeks": 1
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "For WC-rBS vaccine (Dukoral), 3 doses should be given to children aged 2-5 years, with an interval of 1-6 weeks between doses.",
+     "unresolved": [
+      {
+       "field": "expiration",
+       "text": "Latest \"Date and time of vaccination\" (where \"Vaccine type\" = \"Cholera vaccines\") + 6 weeks"
+      }
+     ]
+    },
+    {
+     "doseNumber": 4,
+     "label": "Cholera booster dose",
+     "age": {},
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "For WC-rBS vaccine, for children aged 2-5 years, if less than 6 months have passed since completion of primary vaccination series, 1 dose for revaccination.",
+     "unresolved": [
+      {
+       "field": "due",
+       "text": "Latest \"Date and time of vaccination\" (where \"Vaccine type\" = \"Cholera vaccines\") ± Member States defined interval"
+      },
+      {
+       "field": "expiration",
+       "text": "Latest \"Date and time of vaccination\" (where \"Vaccine type\" = \"Cholera vaccines\") + 6 months ± Member States defined interval"
+      }
+     ]
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Cholera.WC-rBS vaccine 3-dose schedule"
+  },
+  {
+   "id": "who-cholera-wc-rbs-vaccine-2-dose-schedule",
+   "name": "Cholera.WC-rBS vaccine 2-dose schedule",
+   "vaccineGroup": "cholera",
+   "antigens": [
+    "cholera"
+   ],
+   "kind": "standard",
+   "isDefault": false,
+   "preference": 2,
+   "seriesGroup": "cholera",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Cholera dose 1",
+     "age": {
+      "min": {
+       "years": 2
+      },
+      "earliestRec": {
+       "years": 2
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "For WC-rBS vaccine (Dukoral), 2 doses should be given to children aged ≥ 6 years and adults, with an interval of 1-6 weeks between doses. If the interval since the last dose ≥ 6 weeks, restart the primary series. Revaccination for those aged ≥ 6 years: If more than 2 years have passed since completion of primary vaccination series, the primary series of 2 doses should be repeated."
+    },
+    {
+     "doseNumber": 2,
+     "label": "Cholera dose 2",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "weeks": 1
+       },
+       "earliestRec": {
+        "weeks": 1
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "For WC-rBS vaccine (Dukoral) 2 doses should be given to children aged ≥6 years and adults, with an interval of 1-6 weeks between doses.",
+     "unresolved": [
+      {
+       "field": "expiration",
+       "text": "Latest \"Date and time of vaccination\" (where \"Vaccine type\" = \"Cholera vaccines\") + 6 weeks"
+      }
+     ]
+    },
+    {
+     "doseNumber": 3,
+     "label": "Cholera booster dose",
+     "age": {},
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "For WC-rBS vaccine, for those aged ≥ 6 years of age, if less than 2 years have passed since completion of primary vaccination series, 1 dose for revaccination.",
+     "unresolved": [
+      {
+       "field": "due",
+       "text": "Latest \"Date and time of vaccination\" (where \"Vaccine type\" = \"Cholera vaccines\") ± Member States defined interval"
+      },
+      {
+       "field": "expiration",
+       "text": "Latest \"Date and time of vaccination\" (where \"Vaccine type\" = \"Cholera vaccines\") + 2 years + Member states defined interval"
+      }
+     ]
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Cholera.WC-rBS vaccine 2-dose schedule"
+  },
+  {
+   "id": "who-meningococcal-mena-conjugate-vaccine-1-dose-schedule",
+   "name": "Meningococcal.MenA conjugate vaccine 1-dose schedule",
+   "vaccineGroup": "meningococcal",
+   "antigens": [
+    "meningococcal"
+   ],
+   "kind": "standard",
+   "isDefault": true,
+   "preference": 1,
+   "seriesGroup": "meningococcal",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Meningococcal dose 1",
+     "age": {
+      "min": {
+       "months": 9
+      },
+      "earliestRec": {
+       "months": 9
+      },
+      "latestRec": {
+       "months": 18
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "For MenA conjugate vaccine (5µg), a 1-dose schedule is recommended at 9-18 months of age"
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Meningococcal.MenA conjugate vaccine 1-dose schedule"
+  },
+  {
+   "id": "who-meningococcal-mena-conjugate-vaccine-2-dose-schedule",
+   "name": "Meningococcal.MenA conjugate vaccine 2-dose schedule",
+   "vaccineGroup": "meningococcal",
+   "antigens": [
+    "meningococcal"
+   ],
+   "kind": "standard",
+   "isDefault": false,
+   "preference": 2,
+   "seriesGroup": "meningococcal",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Meningococcal dose 1",
+     "age": {
+      "min": {
+       "months": 3
+      },
+      "earliestRec": {
+       "months": 3
+      },
+      "max": {
+       "months": 9
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "If, in a specific context, there is a compelling reason to vaccinate infants aged under 9 months, a 2-priming dose infant schedule should be used starting at 3 months of age."
+    },
+    {
+     "doseNumber": 2,
+     "label": "Meningococcal dose 2",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "weeks": 8
+       },
+       "earliestRec": {
+        "weeks": 8
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Meningococcal dose 2 should be provided if the client's age is 3-9 months, 8 weeks after the first dose, and there is a compelling reason to vaccinate the infant."
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Meningococcal.MenA conjugate vaccine 2-dose schedule"
+  },
+  {
+   "id": "who-meningococcal-monovalent-menc-conjugate-vaccine-schedule",
+   "name": "Meningococcal.Monovalent MenC conjugate vaccine schedule",
+   "vaccineGroup": "meningococcal",
+   "antigens": [
+    "meningococcal"
+   ],
+   "kind": "standard",
+   "isDefault": false,
+   "preference": 5,
+   "seriesGroup": "meningococcal",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Meningococcal dose 1",
+     "age": {
+      "min": {
+       "months": 2
+      },
+      "earliestRec": {
+       "months": 2
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "For monovalent MenC conjugate vaccine, one single intramuscular dose is recommended for children aged ≥ 12 months, teenagers and adults. Children aged 2-11 months require 2 doses administered."
+    },
+    {
+     "doseNumber": 2,
+     "label": "Meningococcal dose 2",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "months": 2
+       },
+       "earliestRec": {
+        "months": 2
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Children 2-11 months require 2 doses administered at an interval of at least 2 months and a booster about 1 year after."
+    },
+    {
+     "doseNumber": 3,
+     "label": "Meningococcal booster dose",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "years": 1
+       },
+       "earliestRec": {
+        "years": 1
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Meningococcal.Monovalent MenC conjugate vaccine schedule"
+  },
+  {
+   "id": "who-meningococcal-quadrivalent-conjugate-vaccines-1-dose-schedule",
+   "name": "Meningococcal.Quadrivalent conjugate vaccines 1-dose schedule",
+   "vaccineGroup": "meningococcal",
+   "antigens": [
+    "meningococcal"
+   ],
+   "kind": "standard",
+   "isDefault": false,
+   "preference": 3,
+   "seriesGroup": "meningococcal",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Meningococcal dose 1",
+     "age": {
+      "min": {
+       "years": 2
+      },
+      "earliestRec": {
+       "years": 2
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Quadrivalent conjugate vaccines (A,C,W135,Y-D and A,C,W135,Y-CRM) should be administered as one single intramuscular dose to individuals aged ≥2 years."
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Meningococcal.Quadrivalent conjugate vaccines 1-dose schedule"
+  },
+  {
+   "id": "who-meningococcal-quadrivalent-conjugate-vaccines-2-dose-schedule",
+   "name": "Meningococcal.Quadrivalent conjugate vaccines 2-dose schedule",
+   "vaccineGroup": "meningococcal",
+   "antigens": [
+    "meningococcal"
+   ],
+   "kind": "standard",
+   "isDefault": false,
+   "preference": 4,
+   "seriesGroup": "meningococcal",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Meningococcal dose 1",
+     "age": {
+      "min": {
+       "months": 9
+      },
+      "earliestRec": {
+       "months": 9
+      },
+      "max": {
+       "months": 23
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "A,C,W135,Y-D is also licensed for children aged 9-23 months and given as a 2-dose series 3 months apart, beginning at 9 months of age."
+    },
+    {
+     "doseNumber": 2,
+     "label": "Meningococcal dose 2",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "months": 3
+       },
+       "earliestRec": {
+        "months": 3
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "A,C,W135,Y-D is also licensed for children aged 9-23 months and given as a 2-dose series 3 months apart, beginning at 9 months of age."
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Meningococcal.Quadrivalent conjugate vaccines 2-dose schedule"
+  },
+  {
+   "id": "who-meningococcal-polysaccharide-vaccines-schedule",
+   "name": "Meningococcal.Polysaccharide vaccines schedule",
+   "vaccineGroup": "meningococcal",
+   "antigens": [
+    "meningococcal"
+   ],
+   "kind": "standard",
+   "isDefault": false,
+   "preference": 6,
+   "seriesGroup": "meningococcal",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Meningococcal dose 1",
+     "age": {
+      "min": {
+       "years": 2
+      },
+      "earliestRec": {
+       "years": 2
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Polysaccharide vaccines should be administered to individuals aged ≥ 2 years."
+    },
+    {
+     "doseNumber": 2,
+     "label": "Meningococcal booster dose",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "years": 3
+       },
+       "earliestRec": {
+        "years": 3
+       },
+       "latestRec": {
+        "years": 5
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "One booster 3-5 years after the primary dose may be given to persons considered to be a continued high risk of exposure, including some health workers."
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Meningococcal.Polysaccharide vaccines schedule"
+  },
+  {
+   "id": "who-hepatitis-a-inactivated-hav-2-dose-schedule",
+   "name": "Hepatitis A.Inactivated HAV 2-dose schedule",
+   "vaccineGroup": "hepa",
+   "antigens": [
+    "hepa"
+   ],
+   "kind": "standard",
+   "isDefault": false,
+   "preference": 2,
+   "seriesGroup": "hepa",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Hepatitis A dose 1",
+     "age": {
+      "min": {
+       "months": 12
+      },
+      "earliestRec": {
+       "months": 12
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "With a 2-dose schedule, the first dose should be given from ≥ 12 months of age."
+    },
+    {
+     "doseNumber": 2,
+     "label": "Hepatitis A dose 2",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "months": 6
+       },
+       "earliestRec": {
+        "months": 6
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "The interval between doses is flexible, from 6 months to 4-5 years or more, but is usually 6-18 months."
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Hepatitis A.Inactivated HAV 2-dose schedule"
+  },
+  {
+   "id": "who-hepatitis-a-inactivated-hav-1-dose-schedule",
+   "name": "Hepatitis A.Inactivated HAV 1-dose schedule",
+   "vaccineGroup": "hepa",
+   "antigens": [
+    "hepa"
+   ],
+   "kind": "standard",
+   "isDefault": true,
+   "preference": 1,
+   "seriesGroup": "hepa",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Hepatitis A dose 1",
+     "age": {
+      "min": {
+       "months": 12
+      },
+      "earliestRec": {
+       "months": 12
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "WHO recommends that vaccination against HAV be introduced into national immunization schedules for individuals aged ≥ 12 months."
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Hepatitis A.Inactivated HAV 1-dose schedule"
+  },
+  {
+   "id": "who-hepatitis-a-live-attenuated-hav-1-dose-schedule",
+   "name": "Hepatitis A.Live attenuated HAV 1-dose schedule",
+   "vaccineGroup": "hepa",
+   "antigens": [
+    "hepa"
+   ],
+   "kind": "standard",
+   "isDefault": false,
+   "preference": 3,
+   "seriesGroup": "hepa",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Hepatitis A dose 1",
+     "age": {
+      "min": {
+       "months": 18
+      },
+      "earliestRec": {
+       "months": 18
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Live vaccines are licensed for individuals aged ≥ 18 months and are administered as a single subcutaneous dose."
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Hepatitis A.Live attenuated HAV 1-dose schedule"
+  },
+  {
+   "id": "who-rabies-schedule",
+   "name": "Rabies schedule",
+   "vaccineGroup": "rabies",
+   "antigens": [
+    "rabies"
+   ],
+   "kind": "standard",
+   "isDefault": true,
+   "preference": 1,
+   "seriesGroup": "rabies",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Rabies dose 1",
+     "age": {},
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Rabies dose 1 should be provided if the client is at a high risk of rabies virus exposure Since this is not a vaccine given routinely based on a client's age, the trigger date is the date when a client is considered to be an individual of high exposure to the rabies virus.",
+     "unresolved": [
+      {
+       "field": "due",
+       "text": "To be determined by Member States"
+      }
+     ]
+    },
+    {
+     "doseNumber": 2,
+     "label": "Rabies dose 2",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "days": 7
+       },
+       "earliestRec": {
+        "days": 7
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Rabies dose 2 should be provided if previous dose was given more than 1 week ago"
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Rabies schedule"
+  },
+  {
+   "id": "who-dengue-schedule",
+   "name": "Dengue schedule",
+   "vaccineGroup": "dengue",
+   "antigens": [
+    "dengue"
+   ],
+   "kind": "standard",
+   "isDefault": true,
+   "preference": 1,
+   "seriesGroup": "dengue",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Dengue dose 1",
+     "age": {
+      "min": {
+       "years": 9
+      },
+      "earliestRec": {
+       "years": 9
+      },
+      "max": {
+       "years": 46
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Dengue dose 1 should be provided based on vaccination strategy Regardless of vaccination strategy, the dengue vaccine should be administered with 3 doses, with each dose 6 months apart. Should a vaccine dose be delayed for any reason, it is not necessary to restart the course and the next dose in the series should be administered as soon as possible. At this time, there is no recommendation concerning a booster dose."
+    },
+    {
+     "doseNumber": 2,
+     "label": "Dengue dose 2",
+     "age": {
+      "max": {
+       "years": 46
+      }
+     },
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "months": 6
+       },
+       "earliestRec": {
+        "months": 6
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Dengue dose 2 should be provided if the previous dose was provide more than 6 months ago"
+    },
+    {
+     "doseNumber": 3,
+     "label": "Dengue dose 3",
+     "age": {
+      "max": {
+       "years": 46
+      }
+     },
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "months": 6
+       },
+       "earliestRec": {
+        "months": 6
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Dengue dose 3 should be provided if the previous dose was provide more than 6 months ago"
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Dengue schedule"
+  },
+  {
+   "id": "who-malaria-schedule",
+   "name": "Malaria schedule",
+   "vaccineGroup": "malaria",
+   "antigens": [
+    "malaria"
+   ],
+   "kind": "standard",
+   "isDefault": true,
+   "preference": 1,
+   "seriesGroup": "malaria",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Malaria dose 1",
+     "age": {
+      "min": {
+       "months": 5
+      },
+      "earliestRec": {
+       "months": 5
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "WHO recommends that the first dose of vaccine be administered from 5 months of age."
+    },
+    {
+     "doseNumber": 2,
+     "label": "Malaria dose 2",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "weeks": 4
+       },
+       "earliestRec": {
+        "weeks": 4
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "There should be a minimum interval of 4 weeks between doses."
+    },
+    {
+     "doseNumber": 3,
+     "label": "Malaria dose 3",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "weeks": 4
+       },
+       "earliestRec": {
+        "weeks": 4
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "There should be a minimum interval of 4 weeks between doses."
+    },
+    {
+     "doseNumber": 4,
+     "label": "Malaria dose 4",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "weeks": 4
+       },
+       "earliestRec": {
+        "weeks": 4
+       },
+       "latestRec": {
+        "months": 18
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "There should be a minimum interval of 4 weeks between doses. The fourth dose should be provided approximately 12-18 months after the third dose to prolong the duration of protection."
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Malaria schedule"
+  },
+  {
+   "id": "who-mumps-schedule",
+   "name": "Mumps schedule",
+   "vaccineGroup": "mmr",
+   "antigens": [
+    "mumps"
+   ],
+   "kind": "standard",
+   "isDefault": true,
+   "preference": 1,
+   "seriesGroup": "mmr",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Mumps dose 1",
+     "age": {
+      "min": {
+       "months": 12
+      },
+      "earliestRec": {
+       "months": 12
+      },
+      "latestRec": {
+       "months": 18
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "The first dose of the mumps-containing vaccine (monovalent or MMR [measles, mumps and rubella]) should be given at 12-18 months of age."
+    },
+    {
+     "doseNumber": 2,
+     "label": "Mumps dose 2",
+     "age": {
+      "latestRec": {
+       "years": 6
+      }
+     },
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "months": 1
+       },
+       "earliestRec": {
+        "months": 1
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "The age of administration of the second dose may range from the second year of life to age at school entry (about 6 years of age). The minimum interval between the first and the second doses is 1 month."
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Mumps schedule"
+  },
+  {
+   "id": "who-seasonal-influenza-schedule",
+   "name": "Seasonal influenza schedule",
+   "vaccineGroup": "influenza",
+   "antigens": [
+    "influenza"
+   ],
+   "kind": "standard",
+   "isDefault": true,
+   "preference": 1,
+   "seriesGroup": "influenza",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Seasonal influenza dose 1",
+     "age": {
+      "min": {
+       "months": 6
+      },
+      "earliestRec": {
+       "months": 6
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Influenza vaccines are safe and effective in children from 6 months of age"
+    },
+    {
+     "doseNumber": 2,
+     "label": "Seasonal influenza dose 2",
+     "age": {
+      "max": {
+       "years": 9
+      }
+     },
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "weeks": 4
+       },
+       "earliestRec": {
+        "weeks": 4
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Children aged 6 months to 8 years should receive 2 doses at least 4 weeks apart"
+    },
+    {
+     "doseNumber": 3,
+     "label": "Seasonal influenza annual dose",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "years": 1
+       },
+       "earliestRec": {
+        "years": 1
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Seasonal influenza vaccine annual dose should be provided 1 year after the previous dose"
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Seasonal influenza schedule"
+  },
+  {
+   "id": "who-varicella-1-dose-schedule",
+   "name": "Varicella.1-dose schedule",
+   "vaccineGroup": "varicella",
+   "antigens": [
+    "varicella"
+   ],
+   "kind": "standard",
+   "isDefault": false,
+   "preference": 2,
+   "seriesGroup": "varicella",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Varicella dose 1",
+     "age": {
+      "min": {
+       "months": 12
+      },
+      "earliestRec": {
+       "months": 12
+      },
+      "latestRec": {
+       "months": 18
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Depending on the goal of the vaccination programme, 1-2 doses should be given with the first dose administered at 12-18 months of age."
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Varicella.1-dose schedule"
+  },
+  {
+   "id": "who-varicella-2-dose-schedule",
+   "name": "Varicella.2-dose schedule",
+   "vaccineGroup": "varicella",
+   "antigens": [
+    "varicella"
+   ],
+   "kind": "standard",
+   "isDefault": true,
+   "preference": 1,
+   "seriesGroup": "varicella",
+   "selection": {},
+   "doses": [
+    {
+     "doseNumber": 1,
+     "label": "Varicella dose 1",
+     "age": {
+      "min": {
+       "months": 12
+      },
+      "earliestRec": {
+       "months": 12
+      },
+      "latestRec": {
+       "months": 18
+      }
+     },
+     "intervals": [],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "Depending on the goal of the vaccination programme, 1-2 doses should be given with the first dose administered at 12-18 months of age."
+    },
+    {
+     "doseNumber": 2,
+     "label": "Varicella dose 2",
+     "age": {},
+     "intervals": [
+      {
+       "from": "previous",
+       "min": {
+        "weeks": 4
+       },
+       "earliestRec": {
+        "weeks": 4
+       }
+      }
+     ],
+     "preferableVaccines": [],
+     "allowableVaccines": [],
+     "skipRules": [],
+     "recurring": false,
+     "forecast": true,
+     "guidance": "The minimum interval between doses should be as recommended by the manufacturer, ranging from 4 weeks to 3 months."
+    }
+   ],
+   "sourceRef": "IMMZ.D18.S.Varicella.2-dose schedule"
+  }
+ ]
+}
