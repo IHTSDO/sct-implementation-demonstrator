@@ -62,7 +62,7 @@ export class ExtensionsSearchComponent implements OnInit, OnDestroy {
   private readonly DEFAULT_MODULE_ID = '900000000000207008';
   private readonly INTERNATIONAL_MODULE_ID = '900000000000207008';
   private readonly EXPORT_COUNT = 1000;
-  private readonly DELAY_MS = 1000;
+  private readonly DELAY_MS = 3000;
   private serverChangeSub?: Subscription;
 
   constructor(
