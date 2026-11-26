@@ -81,7 +81,16 @@
                 <mat-icon class="edition-error-icon" [matTooltip]="getEditionErrorMessage($index)">error</mat-icon>
               }
             </span>
-            <span class="edition-count">{{ getLastRelease(edition) }} - Matches: {{ getCountDisplay($index) }}</span>
+            <span class="edition-count">
+              {{ getLastRelease(edition) }} - Matches:
+              @if (hasEditionError($index)) {
+                <span class="count-error" [matTooltip]="getEditionErrorMessage($index)">
+                  <mat-icon>error</mat-icon>Error
+                </span>
+              } @else {
+                {{ getCountDisplay($index) }}
+              }
+            </span>
             @if (moduleOverrides[$index]) {
               <span class="module-override-notice">
                 <mat-icon class="module-override-icon">tune</mat-icon>{{ moduleOverrides[$index]?.display }}

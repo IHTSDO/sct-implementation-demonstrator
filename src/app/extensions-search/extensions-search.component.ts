@@ -443,7 +443,9 @@ export class ExtensionsSearchComponent implements OnInit, OnDestroy {
       return `The terminology server rejected the request (HTTP ${status}), likely due to rate limiting. Try again in a moment.`;
     }
     if (status === 0) {
-      return 'Could not reach the terminology server (network error or timeout).';
+      // The server's error responses (invalid ECL, rate limiting) lack CORS headers,
+      // so the browser reports them as status 0 without details.
+      return 'The terminology server did not return a readable response. The ECL may be invalid for this edition, the server may be rate limiting requests, or it may be unreachable.';
     }
     if (diagnostics) {
       return status ? `HTTP ${status}: ${diagnostics}` : diagnostics;
