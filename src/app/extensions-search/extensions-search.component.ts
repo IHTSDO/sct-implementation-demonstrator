@@ -225,7 +225,7 @@ export class ExtensionsSearchComponent implements OnInit, OnDestroy {
             const fhirUrl = edition.resource.version;
             const moduleId = this.extractModuleId(fhirUrl);
             const eclWithModule = this.buildEclWithModule(this.eclInput, this.getEffectiveModuleId(index, moduleId));
-            return this.terminologyService.expandValueSetFromServer(
+            return this.terminologyService.expandValueSetFromServerRaw(
               fhirBase,
               fhirUrl,
               eclWithModule,
@@ -255,7 +255,7 @@ export class ExtensionsSearchComponent implements OnInit, OnDestroy {
                   firstPage: [],
                   executedEcl: eclWithModule,
                   hasError: true,
-                  errorMessage: err?.message || 'Request failed'
+                  errorMessage: this.describeError(err)
                 };
                 this.errorCount++;
                 return of(null);
@@ -309,7 +309,7 @@ export class ExtensionsSearchComponent implements OnInit, OnDestroy {
     const eclWithModule = this.buildEclWithModule(this.eclInput, this.getEffectiveModuleId(index, moduleId));
     this.runningEditionIndex = index;
     this.error = null;
-    this.terminologyService.expandValueSetFromServer(
+    this.terminologyService.expandValueSetFromServerRaw(
       fhirBase,
       fhirUrl,
       eclWithModule,
@@ -321,7 +321,7 @@ export class ExtensionsSearchComponent implements OnInit, OnDestroy {
       next: (res: any) => {
         const total = res?.expansion?.total ?? 0;
         const contains = res?.expansion?.contains ?? [];
-        this.editionsWithResults[index] = { edition, total, firstPage: contains, executedEcl: eclWithModule };
+        this.editionsWithResults[index] = { edition, total, firstPage: contains, executedEcl: eclWithModule, hasError: false };
         this.runningEditionIndex = null;
         if (this.selectedEditionIndex === index) {
           this.rightPanelResults = contains;
@@ -329,8 +329,21 @@ export class ExtensionsSearchComponent implements OnInit, OnDestroy {
         }
       },
       error: err => {
-        this.error = err?.message || 'Error running ECL for this edition';
+        const errorMessage = this.describeError(err);
+        this.editionsWithResults[index] = {
+          edition,
+          total: 0,
+          firstPage: [],
+          executedEcl: eclWithModule,
+          hasError: true,
+          errorMessage
+        };
+        this.error = `${this.getEditionTitle(edition)}: ${errorMessage}`;
         this.runningEditionIndex = null;
+        if (this.selectedEditionIndex === index) {
+          this.rightPanelResults = [];
+          this.rightPanelTotal = 0;
+        }
       }
     });
   }
@@ -344,7 +357,7 @@ export class ExtensionsSearchComponent implements OnInit, OnDestroy {
     const fhirUrl = edition.resource.version;
     const moduleId = this.extractModuleId(fhirUrl);
     const eclWithModule = this.buildEclWithModule(this.eclInput, this.getEffectiveModuleId(this.selectedEditionIndex!, moduleId));
-    this.terminologyService.expandValueSetFromServer(
+    this.terminologyService.expandValueSetFromServerRaw(
       fhirBase,
       fhirUrl,
       eclWithModule,
@@ -358,7 +371,8 @@ export class ExtensionsSearchComponent implements OnInit, OnDestroy {
         this.rightPanelTotal = res?.expansion?.total ?? 0;
         this.loadingRightPanel = false;
       },
-      error: () => {
+      error: err => {
+        this.error = `Could not load results: ${this.describeError(err)}`;
         this.loadingRightPanel = false;
       }
     });
@@ -381,7 +395,7 @@ export class ExtensionsSearchComponent implements OnInit, OnDestroy {
     const eclWithModule = this.buildEclWithModule(this.eclInput, this.getEffectiveModuleId(this.selectedEditionIndex!, moduleId));
     const offset = this.rightPanelResults.length; // Start from where we left off
     
-    this.terminologyService.expandValueSetFromServer(
+    this.terminologyService.expandValueSetFromServerRaw(
       fhirBase,
       fhirUrl,
       eclWithModule,
@@ -396,7 +410,8 @@ export class ExtensionsSearchComponent implements OnInit, OnDestroy {
         this.rightPanelTotal = res?.expansion?.total ?? this.rightPanelTotal;
         this.loadingRightPanel = false;
       },
-      error: () => {
+      error: err => {
+        this.error = `Could not load results: ${this.describeError(err)}`;
         this.loadingRightPanel = false;
       }
     });
@@ -418,6 +433,22 @@ export class ExtensionsSearchComponent implements OnInit, OnDestroy {
   hasEditionError(index: number): boolean {
     const item = this.editionsWithResults[index];
     return item?.hasError === true;
+  }
+
+  /** Builds a readable message from an HTTP / FHIR OperationOutcome error. */
+  private describeError(err: any): string {
+    const diagnostics = err?.error?.issue?.[0]?.diagnostics;
+    const status = err?.status;
+    if (status === 403 || status === 429) {
+      return `The terminology server rejected the request (HTTP ${status}), likely due to rate limiting. Try again in a moment.`;
+    }
+    if (status === 0) {
+      return 'Could not reach the terminology server (network error or timeout).';
+    }
+    if (diagnostics) {
+      return status ? `HTTP ${status}: ${diagnostics}` : diagnostics;
+    }
+    return err?.message || 'Request failed';
   }
 
   /** Get error message for edition at index */
@@ -528,7 +559,9 @@ export class ExtensionsSearchComponent implements OnInit, OnDestroy {
     this.exportingEditionName = '';
     const fhirBase = this.terminologyService.getSnowstormFhirBase();
     const exportData: ExportEditionConcepts[] = [];
+    const failedEditions: string[] = [];
     const executionDate = new Date();
+    this.error = null;
 
     from(this.editionsWithResults).pipe(
       concatMap((item, index) => {
@@ -562,7 +595,7 @@ export class ExtensionsSearchComponent implements OnInit, OnDestroy {
         return delayObs.pipe(
           concatMap(() => {
             const eclWithModule = this.buildEclWithModule(this.eclInput, this.getEffectiveModuleId(index, moduleId));
-            return this.terminologyService.expandValueSetFromServer(
+            return this.terminologyService.expandValueSetFromServerRaw(
               fhirBase,
               fhirUrl,
               eclWithModule,
@@ -584,8 +617,9 @@ export class ExtensionsSearchComponent implements OnInit, OnDestroy {
                 );
                 return of(null);
               }),
-              catchError(() => {
-                // On error, skip this edition
+              catchError((err) => {
+                // Skip this edition in the export, but report it to the user
+                failedEditions.push(`${extensionName} (${this.describeError(err)})`);
                 return of(null);
               })
             );
@@ -634,6 +668,9 @@ export class ExtensionsSearchComponent implements OnInit, OnDestroy {
         XLSX.utils.book_append_sheet(wb, metadataWs, 'Execution metadata');
         const timestamp = new Date().toISOString().replace(/-|:|T/g, '').slice(0, 14);
         XLSX.writeFile(wb, `extension_cross_country_matches_${timestamp}.xlsx`);
+        if (failedEditions.length) {
+          this.error = `Export completed without ${failedEditions.length} edition(s) that failed: ${failedEditions.join('; ')}`;
+        }
         this.exporting = false;
         this.exportingEditionName = '';
       }
