@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { TranslocoService } from '@jsverse/transloco';
 import { Subscription } from 'rxjs';
@@ -10,6 +11,7 @@ import { addOffset, compareDates, IsoDate, toIsoDate } from '../immunization-dat
 import { AdministeredDose, DoseResult, ForecastResult, InvalidDose, productRules, ProductRules } from '../immunization-forecast';
 import { CatalogProduct, VaccineCatalog } from '../immunization-schedule.model';
 import { ImmunizationScheduleService, ScheduleSourceId } from '../immunization-schedule.service';
+import { VaccineTerminologyDialogComponent, VaccineTerminologyDialogData } from '../vaccine-terminology-dialog/vaccine-terminology-dialog.component';
 
 type ImmunizationView = 'list' | 'calendar';
 export type CalendarZoom = 'infant' | 'child' | 'adult' | 'life';
@@ -172,6 +174,7 @@ export class ImmunizationsRecordComponent implements OnInit, OnChanges, OnDestro
     private readonly schedules: ImmunizationScheduleService,
     private readonly patientService: PatientService,
     private readonly snackBar: MatSnackBar,
+    private readonly dialog: MatDialog,
     private readonly transloco: TranslocoService,
   ) {}
 
@@ -750,6 +753,59 @@ export class ImmunizationsRecordComponent implements OnInit, OnChanges, OnDestro
   }
 
   // -------------------------------------------------------------------------
+  // Terminology dialog
+  // -------------------------------------------------------------------------
+
+  /** Opens the coded structure behind a dose: its product (given) or the products that fit it (pending). */
+  showTerminology(row: DoseRow): void {
+    const given = row.administered?.snomedCode;
+    const products = given
+      ? [this.product(given) ?? { code: given, display: row.administered?.display ?? given, antigens: row.antigens }]
+      : this.historyOptions(row);
+    this.openTerminology(this.groupName(row.groupId) + ' · ' + this.doseText(row), products, row.antigens);
+  }
+
+  /** From a calendar row: the vaccines given in it, then the schedule's orderables, then any product with the group's antigens. */
+  showGroupTerminology(groupId: string): void {
+    const antigens = this.result?.groups.find((g) => g.vaccineGroup.id === groupId)?.vaccineGroup.antigens
+      ?? [...new Set(this.rows.filter((r) => r.groupId === groupId).flatMap((r) => r.antigens))];
+    const given = this.rows
+      .filter((r) => r.groupId === groupId && r.administered?.snomedCode)
+      .map((r) => this.product(r.administered!.snomedCode!))
+      .filter((p): p is CatalogProduct => !!p);
+    const orderables = (this.catalog?.orderables ?? []).filter((o) => o.vaccineGroup === groupId && o.sources.includes(this.source));
+    const same = (this.catalog?.products ?? [])
+      .filter((p) => !p.grouper && this.sameAntigens(p, antigens))
+      .sort((a, b) => a.display.localeCompare(b.display));
+    const products = [...given, ...orderables, ...same].filter((p, i, all) => all.findIndex((x) => x.code === p.code) === i).slice(0, 20);
+    this.openTerminology(this.groupName(groupId), products, antigens);
+  }
+
+  showLineTerminology(line: CartLine): void {
+    const products = line.product ? [line.product, ...line.options.filter((o) => o.code !== line.product!.code)] : line.options;
+    const antigens = [...new Set(line.rows.flatMap((r) => r.antigens))];
+    this.openTerminology(line.rows.map((r) => this.groupName(r.groupId) + ' · ' + this.doseText(r)).join('; '), products, antigens);
+  }
+
+  showRequestTerminology(request: MedicationRequest): void {
+    const code = this.requestCode(request);
+    const product = this.product(code);
+    this.openTerminology('MedicationRequest · ' + this.requestProduct(request), product ? [product] : [], product?.antigens ?? []);
+  }
+
+  private openTerminology(heading: string, products: CatalogProduct[], antigens: string[]): void {
+    if (!this.catalog) return;
+    const data: VaccineTerminologyDialogData = {
+      catalog: this.catalog,
+      heading,
+      products,
+      antigens,
+      antigenName: (id) => this.antigenName(id),
+    };
+    this.dialog.open(VaccineTerminologyDialogComponent, { data, width: '900px', maxWidth: '95vw', autoFocus: false });
+  }
+
+  // -------------------------------------------------------------------------
   // Labels
   // -------------------------------------------------------------------------
 
@@ -770,13 +826,13 @@ export class ImmunizationsRecordComponent implements OnInit, OnChanges, OnDestro
   }
 
   antigenNames(row: DoseRow): string {
-    return row.antigens
-      .map((a) => {
-        const key = 'benefitsDemo.immunizationsRecord.antigens.' + a;
-        const translated = this.transloco.translate(key);
-        return translated === key ? this.catalog?.antigens.find((x) => x.id === a)?.name ?? a : translated;
-      })
-      .join(', ');
+    return row.antigens.map((a) => this.antigenName(a)).join(', ');
+  }
+
+  antigenName(id: string): string {
+    const key = 'benefitsDemo.immunizationsRecord.antigens.' + id;
+    const translated = this.transloco.translate(key);
+    return translated === key ? this.catalog?.antigens.find((x) => x.id === id)?.name ?? id : translated;
   }
 
   requestProduct(request: MedicationRequest): string {

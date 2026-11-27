@@ -1520,7 +1520,8 @@
       "cancel": "Cancel request",
       "recordAsGiven": "Record as already given ({{count}})",
       "cancelHistory": "Back",
-      "confirmHistory": "Record {{count}} doses"
+      "confirmHistory": "Record {{count}} doses",
+      "showTerminology": "Show coded terminology"
     },
     "sections": {
       "now": "Indicated now",
@@ -1675,5 +1676,46 @@
     "tooltips": {
       "recordAsGiven": "Records the selected past doses as given on their recommended date, with no vaccine or lot details."
     }
+  },
+  "vaccineTerminology": {
+    "title": "Vaccine terminology",
+    "product": "Product ({{count}} options)",
+    "noProduct": "No specific product: any vaccine with these antigens",
+    "copyCode": "Copy code",
+    "copyEcl": "Copy ECL",
+    "copied": "Copied",
+    "grouper": "Grouper",
+    "grouperHint": "Antigen-containing grouper: stands for any vaccine with these antigens",
+    "release": "From release {{release}}",
+    "combined": "Combined · {{count}} antigens",
+    "columns": {
+      "product": "Vaccine product",
+      "antigen": "Antigen (grouper)",
+      "disease": "Target disease",
+      "grouper": "SNOMED CT grouper",
+      "crosswalk": "CDSi / WHO / ICD-11",
+      "ecl": "Product set (ECL)"
+    },
+    "diagramLabel": "Diagram linking the vaccine product to its antigen groupers and target diseases",
+    "vaccineProduct": "Vaccine product",
+    "anyProduct": "Any product",
+    "antigenCount": "{{count}} antigens",
+    "legend": "Product = what is recorded and ordered · antigen = what schedule rules count · disease = FHIR targetDisease",
+    "codesTitle": "Codes per antigen",
+    "productCount": "{{count}} products",
+    "cvxTitle": "CDSi vaccine types (CVX) mapped to this product",
+    "noCvx": "No CVX type maps to this product.",
+    "exact": "exact",
+    "compatible": "compatible",
+    "exactHint": "The product carries every qualifier the CVX type states",
+    "compatibleHint": "Same antigens and no contradicting qualifier, but the product is more general than the CVX type",
+    "alternativesTitle": "Other products per antigen",
+    "alternativesHint": "More than one product usually fits a schedule rule. Pick one to see its structure.",
+    "sameAntigens": "Same antigens",
+    "focusHint": "Show this product",
+    "source": "SNOMED CT International Edition {{version}}",
+    "close": "Close",
+    "icd11Title": "ICD-11 codes · {{antigen}}",
+    "icd11Hint": "Extension codes (chapter X) that WHO lists for this vaccine type. They describe the vaccine, not a diagnosis."
   }
 }

@@ -37,7 +37,7 @@
           color="primary"
           (click)="addIndicated()"
           [disabled]="!indicatedNotOrdered">
-          <mat-icon>add_shopping_cart</mat-icon>
+          <mat-icon>post_add</mat-icon>
           {{ t('immunizationsRecord.actions.addIndicated', { count: indicatedNotOrdered }) }}
         </button>
       </div>
@@ -58,7 +58,7 @@
     <!-- Order in preparation -->
     <mat-card class="imm-cart" appearance="outlined" *ngIf="cart.length">
       <mat-card-header>
-        <mat-icon mat-card-avatar class="imm-cart-icon">shopping_cart</mat-icon>
+        <mat-icon mat-card-avatar class="imm-cart-icon">note_alt</mat-icon>
         <mat-card-title>{{ t('immunizationsRecord.labels.cartTitle') }}</mat-card-title>
         <mat-card-subtitle>{{ t('immunizationsRecord.labels.cartSubtitle', { vaccines: cart.length, doses: selected.size }) }}</mat-card-subtitle>
       </mat-card-header>
@@ -84,6 +84,9 @@
               {{ groupName(row.groupId) }} · {{ doseText(row) }}
             </span>
           </div>
+          <button mat-icon-button class="imm-term-btn" (click)="showLineTerminology(line)" [matTooltip]="t('immunizationsRecord.actions.showTerminology')" [attr.aria-label]="t('immunizationsRecord.actions.showTerminology')">
+            <mat-icon>account_tree</mat-icon>
+          </button>
           <button mat-icon-button (click)="removeLine(line)" [attr.aria-label]="t('immunizationsRecord.actions.remove')" [matTooltip]="t('immunizationsRecord.actions.remove')">
             <mat-icon>close</mat-icon>
           </button>
@@ -182,6 +185,9 @@
                 <span class="imm-chip" [ngClass]="'imm-chip-' + row.status">{{ t('immunizationsRecord.status.' + row.status) }}</span>
                 <span class="imm-chip imm-chip-ordered" *ngIf="row.ordered">{{ t('immunizationsRecord.status.ordered') }}</span>
                 <span class="imm-chip imm-chip-invalid" *ngIf="row.invalidReason">{{ t('immunizationsRecord.invalid.' + row.invalidReason) }}</span>
+                <button mat-icon-button class="imm-term-btn" (click)="showTerminology(row)" [matTooltip]="t('immunizationsRecord.actions.showTerminology')" [attr.aria-label]="t('immunizationsRecord.actions.showTerminology')">
+                  <mat-icon>account_tree</mat-icon>
+                </button>
               </div>
             </div>
           </section>
@@ -241,7 +247,17 @@
               </div>
             </div>
             <div class="imm-cal-row" *ngFor="let row of calendarRows">
-              <div class="imm-cal-label">{{ groupName(row.groupId) }}</div>
+              <div class="imm-cal-label">
+                <span>{{ groupName(row.groupId) }}</span>
+                <button
+                  type="button"
+                  class="imm-cal-term"
+                  (click)="showGroupTerminology(row.groupId)"
+                  [matTooltip]="t('immunizationsRecord.actions.showTerminology')"
+                  [attr.aria-label]="t('immunizationsRecord.actions.showTerminology')">
+                  <mat-icon>account_tree</mat-icon>
+                </button>
+              </div>
               <div class="imm-cal-track" [style.height.px]="row.height">
                 <span class="imm-gridline" *ngFor="let tick of ticks" [style.left.%]="tick.x"></span>
                 <span class="imm-today" *ngIf="todayX !== null" [style.left.%]="todayX"></span>
@@ -284,6 +300,9 @@
               <span class="imm-row-name">{{ requestProduct(request) }}</span>
               <span class="imm-row-detail">MedicationRequest · SNOMED CT {{ requestCode(request) }}<span *ngIf="request.dosageInstruction?.[0]?.text"> · {{ request.dosageInstruction?.[0]?.text }}</span></span>
             </div>
+            <button mat-icon-button class="imm-term-btn" (click)="showRequestTerminology(request)" [matTooltip]="t('immunizationsRecord.actions.showTerminology')" [attr.aria-label]="t('immunizationsRecord.actions.showTerminology')">
+              <mat-icon>account_tree</mat-icon>
+            </button>
             <span class="imm-chip" [ngClass]="'imm-chip-order-' + request.status">{{ t('immunizationsRecord.orderStatus.' + request.status) }}</span>
             <ng-container *ngIf="request.status === 'active'">
               <button mat-stroked-button color="primary" (click)="recordAdministration(request)">

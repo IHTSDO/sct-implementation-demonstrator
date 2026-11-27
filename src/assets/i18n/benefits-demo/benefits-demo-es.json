@@ -1520,7 +1520,8 @@
       "cancel": "Cancelar pedido",
       "recordAsGiven": "Registrar como ya aplicadas ({{count}})",
       "cancelHistory": "Volver",
-      "confirmHistory": "Registrar {{count}} dosis"
+      "confirmHistory": "Registrar {{count}} dosis",
+      "showTerminology": "Ver terminología codificada"
     },
     "sections": {
       "now": "Indicadas ahora",
@@ -1675,5 +1676,46 @@
     "tooltips": {
       "recordAsGiven": "Registra las dosis pasadas seleccionadas como aplicadas en su fecha recomendada, sin detalle de vacuna ni lote."
     }
+  },
+  "vaccineTerminology": {
+    "title": "Terminología de la vacuna",
+    "product": "Producto ({{count}} opciones)",
+    "noProduct": "Sin producto específico: cualquier vacuna con estos antígenos",
+    "copyCode": "Copiar código",
+    "copyEcl": "Copiar ECL",
+    "copied": "Copiado",
+    "grouper": "Agrupador",
+    "grouperHint": "Agrupador por antígeno: representa cualquier vacuna con estos antígenos",
+    "release": "Desde la versión {{release}}",
+    "combined": "Combinada · {{count}} antígenos",
+    "columns": {
+      "product": "Producto vacunal",
+      "antigen": "Antígeno (agrupador)",
+      "disease": "Enfermedad objetivo",
+      "grouper": "Agrupador SNOMED CT",
+      "crosswalk": "CDSi / OMS / CIE-11",
+      "ecl": "Conjunto de productos (ECL)"
+    },
+    "diagramLabel": "Diagrama que vincula el producto vacunal con sus agrupadores de antígeno y enfermedades objetivo",
+    "vaccineProduct": "Producto vacunal",
+    "anyProduct": "Cualquier producto",
+    "antigenCount": "{{count}} antígenos",
+    "legend": "Producto = lo que se registra y se ordena · antígeno = lo que cuentan las reglas del calendario · enfermedad = targetDisease de FHIR",
+    "codesTitle": "Códigos por antígeno",
+    "productCount": "{{count}} productos",
+    "cvxTitle": "Tipos de vacuna CDSi (CVX) mapeados a este producto",
+    "noCvx": "Ningún tipo CVX se mapea a este producto.",
+    "exact": "exacto",
+    "compatible": "compatible",
+    "exactHint": "El producto tiene todos los calificadores que indica el tipo CVX",
+    "compatibleHint": "Mismos antígenos y ningún calificador contradictorio, pero el producto es más general que el tipo CVX",
+    "alternativesTitle": "Otros productos por antígeno",
+    "alternativesHint": "Para una regla del calendario suele servir más de un producto. Elegí uno para ver su estructura.",
+    "sameAntigens": "Mismos antígenos",
+    "focusHint": "Ver este producto",
+    "source": "SNOMED CT International Edition {{version}}",
+    "close": "Cerrar",
+    "icd11Title": "Códigos CIE-11 · {{antigen}}",
+    "icd11Hint": "Códigos de extensión (capítulo X) que la OMS lista para este tipo de vacuna. Describen la vacuna, no un diagnóstico."
   }
 }
