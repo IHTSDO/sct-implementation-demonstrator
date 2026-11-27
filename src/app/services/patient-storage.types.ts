@@ -13,6 +13,7 @@ import type {
   Provenance,
   Procedure,
   QuestionnaireResponse,
+  MedicationRequest,
   ServiceRequest,
 } from '../model';
 
@@ -133,6 +134,11 @@ export interface PatientStorageBackend {
   createServiceRequest(patientId: string, serviceRequest: ServiceRequest): Promise<ServiceRequest>;
   updateServiceRequest(patientId: string, requestId: string, serviceRequest: ServiceRequest): Promise<ServiceRequest>;
   deleteServiceRequest(patientId: string, requestId: string): Promise<void>;
+
+  getMedicationRequests(patientId: string): Promise<MedicationRequest[]>;
+  createMedicationRequest(patientId: string, medicationRequest: MedicationRequest): Promise<MedicationRequest>;
+  updateMedicationRequest(patientId: string, requestId: string, medicationRequest: MedicationRequest): Promise<MedicationRequest>;
+  deleteMedicationRequest(patientId: string, requestId: string): Promise<void>;
 
   getLabOrders(patientId: string): Promise<LaboratoryOrderGroup[]>;
   createLabOrder(patientId: string, labOrder: LaboratoryOrderGroup): Promise<LaboratoryOrderGroup>;

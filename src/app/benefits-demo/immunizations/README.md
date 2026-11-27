@@ -45,9 +45,19 @@ uses ECL:
   recombinant glycoprotein E vaccine, varicella is the rest.
 - There are no meningococcal serogroup groupers; MenB and non-B are split by active ingredient.
 - mRNA, DNA and vector vaccines (COVID-19, influenza mRNA, RSV mRNA) are not under the
-  antigen-containing groupers and are added explicitly.
+  antigen-containing groupers. They are added by active ingredient (antigen, mRNA, DNA
+  plasmid or viral vector of that virus), so new products such as the combined influenza
+  and COVID-19 mRNA vaccine are picked up without listing codes.
 - RSV has no grouper. CDSi's infant RSV dose is nirsevimab, a monoclonal antibody, not a
   vaccine product.
+
+Only the SNOMED CT International Edition is used. The builder reads the newest release its
+server holds (Implementation Demo SnowstormX, 2026-07-01). Products of a newer release that
+the builder's server does not have yet go in `extraProducts` in
+`scripts/data/immunization-antigens.json`, with antigens verified against that release
+(currently 2026-11-01: whole-cell pertussis hexavalent, pentavalent and DTwP-HepB, the
+combined influenza and COVID-19 mRNA vaccine, a chikungunya VLP vaccine). The server's own
+answer replaces them once it has that release.
 
 `orderables` are the products the cart proposes per vaccine group and source (e.g.
 pentavalent DTwP-HepB-Hib and Td for WHO; DTaP, Tdap and Td for CDC). The cart should pick
@@ -136,15 +146,77 @@ runs it on a patient's FHIR `Immunization` resources.
    CT disorder as `targetDisease`, `forecastStatus` (`due`, `overdue`, `complete`, or text
    for not yet due), LOINC date criteria and the supporting immunizations.
 
-Known simplifications: matching is by antigen, not by product (so WHO's mixed bOPV/IPV
-schedule counts any polio vaccine in table order); no contraindications, immunity evidence,
+**Rules by antigen, records by product.** Schedules count doses per antigen; records and
+orders carry SNOMED CT products. CDSi also lists, per dose, the vaccine types (CVX) that are
+preferable or allowable, with their own age limits. The catalog maps every CVX to SNOMED CT
+products (`cvx`): same antigens and no contradicting qualifier (acellular or whole-cell
+pertussis, low-dose diphtheria, live or inactivated, mRNA/vector/protein, pneumococcal
+serotype count, HPV types, rotavirus valency, OPV serotypes, meningococcal serogroups,
+hepatitis B formulation). Exact when the product states every CVX qualifier.
+
+- *Evaluation:* a recorded product maps back to its most specific CVX (bOPV is "OPV
+  bivalent", IPV is "IPV"); a generic product (generic MMR, hexavalent without "acellular")
+  can be any compatible CVX. The dose is valid only if one of them is allowed at that age;
+  otherwise it is `vaccine-not-allowed` (e.g. bOPV under the CDC schedule). Groupers
+  ("antigen-containing") and unmapped codes are judged by antigens only. WHO doses have no
+  vaccine lists.
+- *Recommendation:* each pending CDSi dose lists the products of its preferable vaccine types
+  valid on its date; `ImmunizationRecommendation.vaccineCode` carries all of them.
+- *Cart:* each line offers the products every one of its doses accepts (CDSi) or the
+  products with the same antigens (WHO), with the suggestion preselected.
+- *Past doses:* "Record as already given" lets the user pick the product per dose (the ones
+  the schedule accepts, combinations included) or leave it unknown, which records the
+  product with those antigens that says the least, so no product rule rejects it.
+
+Known simplifications: WHO's mixed bOPV/IPV schedule counts any polio vaccine in table
+order; no contraindications, immunity evidence,
 live-virus spacing or risk indications; "completed series" skip conditions are never met;
 recurring doses are projected once. CDSi's infant RSV dose is nirsevimab, which the order
 cart should not propose as a vaccine.
 
+## Clinical record view
+
+`immunizations-record/` is the Immunizations view of the clinical record, in the Clinical
+group of the sidebar (URL `?section=immunizations&view=calendar|list&schedule=cdc-cdsi|who-dak&zoom=infant|child|adult|life`;
+defaults: calendar view, CDC schedule, and the zoom of the patient's life stage).
+
+- **List:** indicated now (due and overdue), next 12 months, later, given (with invalid
+  doses flagged), no longer applicable, and doses whose vaccine is not in the catalog.
+  Doses of one vaccine group that fall on the same date are merged (CDSi's diphtheria,
+  tetanus and pertussis series show as one DTP row). Doses are numbered among those that
+  apply to the patient.
+- **Calendar:** one row per vaccine group on an age axis, with a "today" line. Like the
+  published schedules (CDC child and adolescent schedule from birth to 18 years, adult
+  schedule from 19 in bands 19-26, 27-49, 50-64, 65+), the axis zooms to a life stage:
+  infant (0-2 years, month columns), child and adolescent (0-18), adult (19+) or whole
+  life. The default is the patient's stage; doses outside it are counted, not drawn. Given, due, overdue, upcoming and too-late doses
+  have their own marks; clicking a pending dose adds it to the order.
+- **Order cart:** "Add indicated" selects every due dose not yet ordered. The cart picks a
+  combination vaccine when all of its antigens are due (e.g. MMR for measles, mumps and
+  rubella doses), never adding antigens that are not due. "Create order" writes one
+  `MedicationRequest` per vaccine (`intent` order), sharing a `groupIdentifier`: the
+  SNOMED CT vaccine product is `medicationCodeableConcept`, `reasonCode` holds the target
+  diseases, `dosageInstruction.timing.event` the planned date and `basedOn` names the
+  forecast. This follows HL7 guidance for vaccine orders (the FHIR R6 ballot Immunization
+  page, Jira FHIR-15936, the WHO SMART Immunizations `SGVaccineRequest` profile):
+  ServiceRequest is for procedures and services, MedicationRequest for medication and
+  vaccine orders. The catalog's administration procedures are kept for reference only.
+- **Vaccine orders:** pending requests can be recorded as given (creates a FHIR
+  `Immunization` and completes the request, so the forecast updates) or cancelled. R4
+  `Immunization` has no `basedOn` (added in R5), so the order is cited in a note.
+
+**Adults (19 and over):** childhood vaccines are not evaluated. Pending doses whose
+recommended date falls before age 19 get the status `ignored` and are not shown (no BCG or
+infant series for a 50-year-old), and nothing is assumed about them: they do not count as
+given. Recorded doses are still evaluated, and repeating doses (influenza, COVID-19, Td
+boosters) are forecast from today. This is `ForecastOptions.childhoodCutoff`.
+
+The engine also falls back to catch-up series (WHO delayed start) when the routine series
+can no longer start, and applies a 4-week minimum interval between doses that only carry
+age criteria in the source.
+
 ## Open points
 
-- Calendar UI and order cart on top of `ImmunizationScheduleService`.
 - An `Immunization.vaccineCode` outside the catalog (e.g. from a national extension) can
   fall back to subsumption checks against the antigen ECL through `TerminologyService`
   (cached, sequential).

@@ -22,7 +22,8 @@ import type {
   Provenance,
   Procedure,
   QuestionnaireResponse,
-  ServiceRequest
+  ServiceRequest,
+  MedicationRequest
 } from '../../model';
 
 type SupportedResourceType =
@@ -45,6 +46,7 @@ type SupportedResource =
   | Encounter
   | QuestionnaireResponse
   | ServiceRequest
+  | MedicationRequest
   | FhirBundleResource;
 
 interface ResourceListItem {
@@ -498,6 +500,8 @@ export class FhirDataComponent implements OnChanges, OnDestroy {
         return this.toQuestionnaireItem(resource as QuestionnaireResponse);
       case 'ServiceRequest':
         return this.toServiceRequestItem(resource as ServiceRequest);
+      case 'MedicationRequest':
+        return this.toMedicationRequestItem(resource as MedicationRequest);
     }
   }
 
@@ -664,6 +668,17 @@ export class FhirDataComponent implements OnChanges, OnDestroy {
       id: resource.id,
       label,
       subtitle: this.buildDateSubtitle(resource.authoredOn || resource.occurrenceDateTime),
+      resource
+    };
+  }
+
+  private toMedicationRequestItem(resource: MedicationRequest): ResourceListItem {
+    const medication = resource.medicationCodeableConcept;
+    return {
+      resourceType: 'MedicationRequest',
+      id: resource.id,
+      label: medication?.text || medication?.coding?.[0]?.display || resource.id,
+      subtitle: [resource.status, this.buildDateSubtitle(resource.authoredOn)].join(' · '),
       resource
     };
   }

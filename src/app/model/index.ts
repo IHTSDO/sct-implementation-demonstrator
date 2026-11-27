@@ -10,6 +10,7 @@ export type {
   FhirObservation,
   Immunization,
   LaboratoryOrderGroup,
+  MedicationRequest,
   MedicationStatement,
   OpenEHRComposition,
   Patient,

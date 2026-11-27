@@ -17,6 +17,7 @@ import type {
   Provenance,
   Procedure,
   QuestionnaireResponse,
+  MedicationRequest,
   ServiceRequest,
 } from '../model';
 import {
@@ -397,6 +398,11 @@ export class PatientFhirStorageService implements PatientStorageBackend {
   async createServiceRequest(patientId: string, serviceRequest: ServiceRequest): Promise<ServiceRequest> { return await firstValueFrom(this.fhirService.create('ServiceRequest', serviceRequest)); }
   async updateServiceRequest(patientId: string, requestId: string, serviceRequest: ServiceRequest): Promise<ServiceRequest> { return await firstValueFrom(this.fhirService.update('ServiceRequest', requestId, serviceRequest)); }
   async deleteServiceRequest(patientId: string, requestId: string): Promise<void> { await firstValueFrom(this.fhirService.delete('ServiceRequest', requestId)); }
+
+  async getMedicationRequests(patientId: string): Promise<MedicationRequest[]> { return this.fetchPatientResources('MedicationRequest', { subject: this.getPatientReference(patientId), _count: '200' }); }
+  async createMedicationRequest(patientId: string, medicationRequest: MedicationRequest): Promise<MedicationRequest> { return await firstValueFrom(this.fhirService.create('MedicationRequest', medicationRequest)); }
+  async updateMedicationRequest(patientId: string, requestId: string, medicationRequest: MedicationRequest): Promise<MedicationRequest> { return await firstValueFrom(this.fhirService.update('MedicationRequest', requestId, medicationRequest)); }
+  async deleteMedicationRequest(patientId: string, requestId: string): Promise<void> { await firstValueFrom(this.fhirService.delete('MedicationRequest', requestId)); }
 
   async getLabOrders(patientId: string, prefetchedBundles?: any[]): Promise<LaboratoryOrderGroup[]> {
     const bundles = prefetchedBundles ?? await this.fetchPatientBundles(patientId, 'document');

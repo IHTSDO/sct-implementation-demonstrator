@@ -47,7 +47,17 @@
   "series": {
     "IMMZ.D18.S.BCG schedule": { "isDefault": true, "preference": 1 },
 
-    "IMMZ.D18.S.Hepatitis B.Birth dose schedule": { "isDefault": true, "preference": 1, "seriesGroup": "hepb-birth" },
+    "IMMZ.D18.S.Hepatitis B.Birth dose schedule": {
+      "isDefault": true,
+      "preference": 1,
+      "seriesGroup": "hepb-birth",
+      "doses": {
+        "Hepatitis B birth dose": {
+          "age": { "max": { "weeks": 6 } },
+          "curationNote": "Member State expiry set to 6 weeks: after that the infant series, which starts at 6 weeks, covers hepatitis B, so a late birth dose is no longer proposed."
+        }
+      }
+    },
     "IMMZ.D18.S.Hepatitis B.4-dose schedule": {
       "isDefault": true,
       "preference": 1,

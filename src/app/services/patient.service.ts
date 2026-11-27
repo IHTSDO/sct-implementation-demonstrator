@@ -37,7 +37,8 @@ import type {
   Provenance,
   Procedure,
   QuestionnaireResponse,
-  ServiceRequest
+  ServiceRequest,
+  MedicationRequest
 } from '../model';
 
 export interface SnomedCoding {
@@ -139,6 +140,7 @@ export class PatientService {
     medications: new Map<string, MedicationStatement[]>(),
     immunizations: new Map<string, Immunization[]>(),
     serviceRequests: new Map<string, ServiceRequest[]>(),
+    medicationRequests: new Map<string, MedicationRequest[]>(),
     labOrders: new Map<string, LaboratoryOrderGroup[]>(),
     observations: new Map<string, FhirObservation[]>(),
     allergies: new Map<string, AllergyIntolerance[]>(),
@@ -533,6 +535,7 @@ export class PatientService {
     this.fhirCache.medications.delete(patientId);
     this.fhirCache.immunizations.delete(patientId);
     this.fhirCache.serviceRequests.delete(patientId);
+    this.fhirCache.medicationRequests.delete(patientId);
     this.fhirCache.labOrders.delete(patientId);
     this.fhirCache.observations.delete(patientId);
     this.fhirCache.allergies.delete(patientId);
@@ -776,6 +779,8 @@ export class PatientService {
     if (!newCode) return false;
 
     return existingRequests.some(existing => {
+      // A cancelled or erroneous request does not block ordering the same thing again.
+      if (existing.status === 'revoked' || existing.status === 'entered-in-error') return false;
       const existingCode = this.extractSnomedCode(existing);
       if (existingCode !== newCode) return false;
 
@@ -1983,6 +1988,77 @@ export class PatientService {
     }
 
     this.savePatientServiceRequests(patientId, filteredRequests);
+  }
+
+  // -------------------------------------------------------------------------
+  // MedicationRequest (vaccine orders)
+  // -------------------------------------------------------------------------
+
+  getPatientMedicationRequests(patientId: string): MedicationRequest[] {
+    if (this.getCurrentPersistenceMode() === 'fhir') {
+      return this.ensureFhirResourceLoaded(
+        this.fhirCache.medicationRequests,
+        patientId,
+        () => this.patientFhirStorageService.getMedicationRequests(patientId),
+        []
+      );
+    }
+
+    return this.patientLocalStorageService.readStoredArray<MedicationRequest>(`ehr_medication_requests_${patientId}`);
+  }
+
+  /** Adds a request unless the same medication is already requested, and not cancelled, for the same date. */
+  addPatientMedicationRequest(patientId: string, medicationRequest: MedicationRequest): boolean {
+    const requests = this.getPatientMedicationRequests(patientId);
+
+    if (this.isDuplicateMedicationRequest(requests, medicationRequest)) {
+      return false;
+    }
+
+    if (this.getCurrentPersistenceMode() === 'fhir') {
+      this.patientFhirStorageService.createMedicationRequest(patientId, medicationRequest)
+        .then((savedRequest) => {
+          this.setResourceCache(this.fhirCache.medicationRequests, patientId, [...requests, savedRequest]);
+        })
+        .catch((error) => console.error('Error creating medication request in FHIR storage service:', error));
+      return true;
+    }
+
+    this.patientLocalStorageService.writeStoredArray(`ehr_medication_requests_${patientId}`, [...requests, medicationRequest]);
+    return true;
+  }
+
+  updatePatientMedicationRequest(patientId: string, requestId: string, updatedRequest: MedicationRequest): void {
+    const requests = this.getPatientMedicationRequests(patientId);
+    const index = requests.findIndex(request => request.id === requestId);
+    if (index === -1) {
+      return;
+    }
+
+    if (this.getCurrentPersistenceMode() === 'fhir') {
+      this.patientFhirStorageService.updateMedicationRequest(patientId, requestId, updatedRequest)
+        .then((savedRequest) => {
+          const updatedRequests = [...requests];
+          updatedRequests[index] = savedRequest;
+          this.setResourceCache(this.fhirCache.medicationRequests, patientId, updatedRequests);
+        })
+        .catch((error) => console.error('Error updating medication request in FHIR storage service:', error));
+      return;
+    }
+
+    const updatedRequests = [...requests];
+    updatedRequests[index] = updatedRequest;
+    this.patientLocalStorageService.writeStoredArray(`ehr_medication_requests_${patientId}`, updatedRequests);
+  }
+
+  private isDuplicateMedicationRequest(existingRequests: MedicationRequest[], newRequest: MedicationRequest): boolean {
+    const code = (request: MedicationRequest) => request.medicationCodeableConcept?.coding?.[0]?.code ?? '';
+    const when = (request: MedicationRequest) => request.dosageInstruction?.[0]?.timing?.event?.[0] ?? request.authoredOn ?? '';
+    if (!code(newRequest)) return false;
+    return existingRequests.some(existing =>
+      !['cancelled', 'entered-in-error', 'stopped'].includes(existing.status)
+      && code(existing) === code(newRequest)
+      && when(existing) === when(newRequest));
   }
 
   private savePatientServiceRequests(patientId: string, requests: ServiceRequest[]): void {

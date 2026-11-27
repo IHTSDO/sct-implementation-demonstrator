@@ -116,6 +116,14 @@
             <button
               mat-stroked-button
               class="sidebar-item"
+              [class.active]="selectedModule === 'clinical' && selectedClinicalView === 'immunizations'"
+              (click)="selectClinicalView('immunizations')">
+              <mat-icon>vaccines</mat-icon>
+              <span>{{ t('clinicalRecord.nav.immunizations') }}</span>
+            </button>
+            <button
+              mat-stroked-button
+              class="sidebar-item"
               [class.active]="selectedModule === 'clinical' && selectedClinicalView === 'encounters'"
               (click)="selectClinicalView('encounters')">
               <mat-icon>event_note</mat-icon>
@@ -258,6 +266,9 @@
           </button>
           <button mat-icon-button class="sidebar-collapsed-icon-item" [class.active]="selectedModule === 'clinical' && selectedClinicalView === 'orders'" (click)="selectClinicalView('orders')" [matTooltip]="t('clinicalRecord.nav.laboratory')" matTooltipPosition="right">
             <mat-icon>biotech</mat-icon>
+          </button>
+          <button mat-icon-button class="sidebar-collapsed-icon-item" [class.active]="selectedModule === 'clinical' && selectedClinicalView === 'immunizations'" (click)="selectClinicalView('immunizations')" [matTooltip]="t('clinicalRecord.nav.immunizations')" matTooltipPosition="right">
+            <mat-icon>vaccines</mat-icon>
           </button>
           <button mat-icon-button class="sidebar-collapsed-icon-item" [class.active]="selectedModule === 'clinical' && selectedClinicalView === 'encounters'" (click)="selectClinicalView('encounters')" [matTooltip]="t('clinicalRecord.nav.encounters')" matTooltipPosition="right">
             <mat-icon>event_note</mat-icon>
@@ -1075,6 +1086,16 @@
                   (openProblemsList)="selectClinicalView('problems')">
                 </app-problems-list-simplified>
               </aside>
+            </div>
+
+            <div *ngIf="selectedClinicalView === 'immunizations'" class="tab-content">
+              <app-immunizations-record
+                [patient]="patient"
+                [immunizations]="immunizations"
+                (immunizationRecorded)="onImmunizationAdded($event)"
+                (immunizationsRecorded)="onImmunizationsRecorded($event)"
+                (ordersChanged)="onVaccineOrdersChanged()">
+              </app-immunizations-record>
             </div>
 
             <div *ngIf="selectedClinicalView === 'alerts'" class="tab-content with-problems-layout">

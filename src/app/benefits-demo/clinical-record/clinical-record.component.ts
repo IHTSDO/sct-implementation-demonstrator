@@ -60,7 +60,9 @@ interface QuickLabResultOption {
 }
 
 type ClinicalModule = 'clinical' | 'dentistry' | 'nursing' | 'antenatal' | 'data';
-type ClinicalView = 'summary' | 'encounters' | 'ai-entry' | 'problems' | 'orders' | 'forms' | 'alerts';
+type ClinicalView = 'summary' | 'encounters' | 'ai-entry' | 'problems' | 'orders' | 'immunizations' | 'forms' | 'alerts';
+/** Clinical views whose screen is driven by the `section` query parameter (plus their own parameters). */
+const URL_CLINICAL_VIEWS: ClinicalView[] = ['immunizations'];
 type DentalView = 'odontogram';
 type NursingView = 'vitals' | 'nutrition';
 type DataView = 'fhir';
@@ -263,14 +265,19 @@ export class ClinicalRecordComponent implements OnInit, OnDestroy, AfterViewInit
   }
 
   ngOnInit(): void {
-    // The antenatal module is URL-driven (module, contact and form are query parameters),
-    // so a refresh or a shared link lands on the same screen.
+    // The antenatal module (`module`) and the immunizations view (`section`) are URL-driven,
+    // with their own query parameters, so a refresh or a shared link lands on the same screen.
     this.subscriptions.push(
       this.route.queryParamMap.subscribe((params) => {
+        const section = params.get('section') as ClinicalView | null;
         if (params.get('module') === 'antenatal') {
           this.selectedModule = 'antenatal';
           this.expandOnly('antenatal');
-        } else if (this.selectedModule === 'antenatal') {
+        } else if (section && URL_CLINICAL_VIEWS.includes(section)) {
+          this.selectedModule = 'clinical';
+          this.selectedClinicalView = section;
+          this.expandOnly('clinical');
+        } else if (this.selectedModule === 'antenatal' || (this.selectedModule === 'clinical' && URL_CLINICAL_VIEWS.includes(this.selectedClinicalView))) {
           this.selectedModule = 'clinical';
           this.selectedClinicalView = 'summary';
           this.expandOnly('clinical');
@@ -419,17 +426,22 @@ export class ClinicalRecordComponent implements OnInit, OnDestroy, AfterViewInit
     this.expandOnly('antenatal');
     void this.router.navigate([], {
       relativeTo: this.route,
-      queryParams: { module: 'antenatal', contact: null, form: null },
+      queryParams: { module: 'antenatal', contact: null, form: null, section: null, view: null, schedule: null },
       queryParamsHandling: 'merge'
     });
   }
 
-  // Leaving the antenatal module drops its query parameters from the URL.
-  private syncAntenatalUrl(nextModule: ClinicalModule): void {
-    if (nextModule !== 'antenatal' && this.route.snapshot.queryParamMap.get('module') === 'antenatal') {
+  // Leaving a URL-driven screen (the antenatal module, the immunizations view) drops its
+  // query parameters, so the next screen does not inherit them.
+  private syncAntenatalUrl(nextModule: ClinicalModule, nextView?: ClinicalView): void {
+    const params = this.route.snapshot.queryParamMap;
+    const leavingAntenatal = params.get('module') === 'antenatal' && nextModule !== 'antenatal';
+    const section = params.get('section');
+    const leavingSection = !!section && !(nextModule === 'clinical' && nextView === section);
+    if (leavingAntenatal || leavingSection) {
       void this.router.navigate([], {
         relativeTo: this.route,
-        queryParams: { module: null, contact: null, form: null },
+        queryParams: { module: null, contact: null, form: null, section: null, view: null, schedule: null },
         queryParamsHandling: 'merge'
       });
     }
@@ -459,7 +471,18 @@ export class ClinicalRecordComponent implements OnInit, OnDestroy, AfterViewInit
   }
 
   selectClinicalView(view: ClinicalView): void {
-    this.syncAntenatalUrl('clinical');
+    if (URL_CLINICAL_VIEWS.includes(view)) {
+      this.selectedModule = 'clinical';
+      this.selectedClinicalView = view;
+      this.expandOnly('clinical');
+      void this.router.navigate([], {
+        relativeTo: this.route,
+        queryParams: { section: view, module: null, contact: null, form: null },
+        queryParamsHandling: 'merge'
+      });
+      return;
+    }
+    this.syncAntenatalUrl('clinical', view);
     this.selectedModule = 'clinical';
     this.selectedClinicalView = view;
     this.expandOnly('clinical');
@@ -521,6 +544,8 @@ export class ClinicalRecordComponent implements OnInit, OnDestroy, AfterViewInit
         return 'content-theme-forms';
       case 'alerts':
         return 'content-theme-alerts';
+      case 'immunizations':
+        return 'content-theme-immunizations';
       default:
         return 'content-theme-summary';
     }
@@ -1575,6 +1600,22 @@ export class ClinicalRecordComponent implements OnInit, OnDestroy, AfterViewInit
       this.isProcessingNewEvent = false;
       this.savingEntryType = null;
     }
+  }
+
+  /** Past doses marked as already given from the immunizations view, saved together. */
+  onImmunizationsRecorded(list: Immunization[]): void {
+    if (!this.patient) return;
+    const added = list.filter((immunization) => this.patientService.addPatientImmunization(this.patient!.id, immunization));
+    if (!added.length) return;
+    this.immunizations = [...this.immunizations, ...added];
+    this.dispatchCdsEvent({ type: 'immunization-added' });
+    this.touchDataVersion();
+    this.clinicalTimeline?.refreshTimeline?.();
+  }
+
+  /** Vaccine orders are ServiceRequests: refresh views that show the FHIR data. */
+  onVaccineOrdersChanged(): void {
+    this.touchDataVersion();
   }
 
   onLabOrderSaved(labOrder: LaboratoryOrderGroup): void {

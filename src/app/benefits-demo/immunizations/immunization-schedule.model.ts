@@ -42,8 +42,10 @@ export interface VaccineCatalog {
   products: CatalogProduct[];
   /** Default products the order cart proposes, per vaccine group and schedule source. */
   orderables: CatalogOrderable[];
+  /** CDSi vaccine types (CVX) mapped to SNOMED CT products, for CDSi's per-dose vaccine rules. */
+  cvx: CatalogCvx[];
   /** Vaccine products not linked to any schedule antigen (e.g. anthrax, plague). */
-  unassignedProducts: { code: string; display: string }[];
+  unassignedProducts: { code: string; display: string; release?: string }[];
   /** SNOMED CT codes WHO lists for a vaccine type that fall outside our antigen's product set. */
   whoSnomedCrossCheck: { whoVaccineType: string; antigen: AntigenId; snomed: string; display: string }[];
 }
@@ -66,12 +68,28 @@ export interface CatalogProduct {
   code: string;
   display: string;
   antigens: AntigenId[];
+  /** Set when the product comes from a newer International Edition release than the builder's server. */
+  release?: string;
+  /** A grouper ("...antigen-containing vaccine product"): any vaccine with these antigens. */
+  grouper?: boolean;
+}
+
+/** A CDSi vaccine type (CVX) and the SNOMED CT products it corresponds to. */
+export interface CatalogCvx {
+  cvx: string;
+  name: string;
+  /** Number of qualifiers the CVX states (0 for "unspecified formulation" types). */
+  specificity: number;
+  /** Same antigens and no contradicting qualifier; exact when the product carries every CVX qualifier. */
+  products: { code: string; exact: boolean }[];
 }
 
 export interface CatalogOrderable extends CatalogProduct {
   vaccineGroup: string;
   sources: string[];
   note?: string;
+  /** SNOMED CT administration procedure whose direct substance is this product (ServiceRequest.code). */
+  administration: Coding;
 }
 
 /** Shared antigen identifiers used by every source, e.g. 'measles', 'pertussis', 'hepb'. */

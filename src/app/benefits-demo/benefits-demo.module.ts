@@ -3,6 +3,7 @@ import { TRANSLOCO_SCOPE, TranslocoModule } from '@jsverse/transloco';
 import { AiAssistedEntryComponent } from './ai-assisted-entry/ai-assisted-entry.component';
 import { AlertToastHostComponent } from './alert-toast-host/alert-toast-host.component';
 import { AntenatalRecordComponent } from './antenatal-record/antenatal-record.component';
+import { ImmunizationsRecordComponent } from './immunizations/immunizations-record/immunizations-record.component';
 import { SimpleMarkdownPipe } from './antenatal-record/simple-markdown.pipe';
 import { AllergyFormDialogComponent } from './allergy-form-dialog/allergy-form-dialog.component';
 import { BatchPatientDialogComponent } from './batch-patient-dialog/batch-patient-dialog.component';
@@ -51,6 +52,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     AllergyFormDialogComponent,
     AntenatalRecordComponent,
     BatchPatientDialogComponent,
+    ImmunizationsRecordComponent,
     BenefitsDemoComponent,
     CdsPanelComponent,
     ClinicalEntryComponent,

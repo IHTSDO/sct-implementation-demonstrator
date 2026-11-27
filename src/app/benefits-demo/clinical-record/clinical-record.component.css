@@ -601,6 +601,11 @@
   background: linear-gradient(180deg, #ffffff 0%, #faf5fd 100%);
 }
 
+.record-section.content-theme-immunizations {
+  border-left-color: #00796b;
+  background: linear-gradient(180deg, #ffffff 0%, #f3faf9 100%);
+}
+
 .record-section.content-theme-data {
   border-left-color: #1e88e5;
   background: linear-gradient(180deg, #ffffff 0%, #f4f9ff 100%);

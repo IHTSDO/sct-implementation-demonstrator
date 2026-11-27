@@ -4,12 +4,13 @@
   "snomedVersion": "http://snomed.info/sct|http://snomed.info/sct/900000000000207008/version/20260701",
   "terminologyServer": "https://implementation-demo.snomedtools.org/fhir",
   "whoImmunizationsIgVersion": "0.2.0",
-  "builtAt": "2026-11-24T14:56:56.950Z",
+  "builtAt": "2026-11-27T13:16:14.875Z",
   "builder": "scripts/build-vaccine-catalog.js",
   "notes": [
    "Product-to-antigen membership comes from the SNOMED CT concept model (antigen-containing vaccine product groupers), plus the ECL refinements in scripts/data/immunization-antigens.json.",
    "ICD-11 codes and WHO vaccine types come from the WHO SMART Immunizations IG (IMMZ.Z ValueSets).",
-   "30 vaccine products are not linked to any schedule antigen (listed in unassignedProducts)."
+   "33 vaccine products are not linked to any schedule antigen (listed in unassignedProducts).",
+   "8 products come from http://snomed.info/sct/900000000000207008/version/20261101 (newer than the server's release), with antigens verified against that release."
   ]
  },
  "antigens": [
@@ -1080,8 +1081,8 @@
     "code": "836377006",
     "display": "Influenza virus antigen-containing vaccine product"
    },
-   "vaccineEcl": "<<836377006 OR <<1397308007 OR <<1399583005",
-   "eclNote": "mRNA vaccines are not under the antigen-containing grouper; influenza mRNA products are added explicitly.",
+   "vaccineEcl": "<<836377006 OR (<<787859002 : 127489000 = (<<260210008 OR <<1397104002))",
+   "eclNote": "mRNA vaccines are not under the antigen-containing grouper; products whose active ingredient is influenza virus antigen or influenza virus mRNA are added by attribute.",
    "productCount": 15,
    "targetDisease": {
     "system": "http://snomed.info/sct",
@@ -1135,8 +1136,8 @@
     "code": "1119305005",
     "display": "SARS-CoV-2 antigen vaccine"
    },
-   "vaccineEcl": "<<1119305005 OR <<1119349007 OR <<1187593009 OR <<1287964002 OR <<1287595003 OR <<1287596002 OR <<28531000087107 OR <<1399583005",
-   "eclNote": "mRNA, DNA and vector COVID-19 vaccines are not under the SARS-CoV-2 antigen grouper; they are added explicitly.",
+   "vaccineEcl": "<<1119305005 OR <<28531000087107 OR (<<787859002 : 127489000 = (<<840536004 OR <<1119343008 OR <<1187591006 OR <<1157044000))",
+   "eclNote": "mRNA, DNA and vector COVID-19 vaccines are not under the SARS-CoV-2 antigen grouper; products whose active ingredient is SARS-CoV-2 antigen, mRNA, DNA plasmid or viral vector are added by attribute.",
    "productCount": 12,
    "targetDisease": {
     "system": "http://snomed.info/sct",
@@ -1210,8 +1211,8 @@
     "code": "51311000087100",
     "display": "Respiratory syncytial virus only vaccine product"
    },
-   "vaccineEcl": "<<51311000087100 OR <<1397320004",
-   "eclNote": "No antigen-containing grouper exists for RSV; the antigen-only and mRNA products are listed. CDSi's infant RSV dose is nirsevimab, a monoclonal antibody that is not a vaccine product in SNOMED CT.",
+   "vaccineEcl": "<<51311000087100 OR (<<787859002 : 127489000 = (<<121007001 OR <<61731000087103))",
+   "eclNote": "No antigen-containing grouper exists for RSV; products whose active ingredient is Orthopneumovirus hominis antigen or mRNA are added by attribute. CDSi's infant RSV dose is nirsevimab, a monoclonal antibody that is not a vaccine product in SNOMED CT.",
    "productCount": 2,
    "targetDisease": {
     "system": "http://snomed.info/sct",
@@ -1797,7 +1798,8 @@
    "display": "Bacillus Calmette-Guerin antigen-containing vaccine product",
    "antigens": [
     "tuberculosis"
-   ]
+   ],
+   "grouper": true
   },
   {
    "code": "871895005",
@@ -1895,7 +1897,8 @@
    "display": "Bordetella pertussis antigen-containing vaccine product",
    "antigens": [
     "pertussis"
-   ]
+   ],
+   "grouper": true
   },
   {
    "code": "1345202008",
@@ -1909,7 +1912,16 @@
    "display": "Chikungunya virus antigen-containing vaccine product",
    "antigens": [
     "chikungunya"
-   ]
+   ],
+   "grouper": true
+  },
+  {
+   "code": "1401866006",
+   "display": "Chikungunya virus-like particle antigen adsorbed only vaccine product",
+   "antigens": [
+    "chikungunya"
+   ],
+   "release": "http://snomed.info/sct/900000000000207008/version/20261101"
   },
   {
    "code": "871890000",
@@ -1992,7 +2004,8 @@
    "display": "Clostridium tetani antigen-containing vaccine product",
    "antigens": [
     "tetanus"
-   ]
+   ],
+   "grouper": true
   },
   {
    "code": "775641005",
@@ -2021,7 +2034,8 @@
    "display": "Clostridium tetani toxoid antigen-containing vaccine product",
    "antigens": [
     "tetanus"
-   ]
+   ],
+   "grouper": true
   },
   {
    "code": "871729003",
@@ -2035,14 +2049,16 @@
    "display": "Corynebacterium diphtheriae antigen-containing vaccine product",
    "antigens": [
     "diphtheria"
-   ]
+   ],
+   "grouper": true
   },
   {
    "code": "871830002",
    "display": "Corynebacterium diphtheriae toxoid antigen-containing vaccine product",
    "antigens": [
     "diphtheria"
-   ]
+   ],
+   "grouper": true
   },
   {
    "code": "29061000087103",
@@ -2070,7 +2086,8 @@
    "display": "Dengue virus antigen-containing vaccine product",
    "antigens": [
     "dengue"
-   ]
+   ],
+   "grouper": true
   },
   {
    "code": "871721000",
@@ -2084,7 +2101,8 @@
    "display": "Ebolavirus antigen-containing vaccine product",
    "antigens": [
     "ebola"
-   ]
+   ],
+   "grouper": true
   },
   {
    "code": "871806004",
@@ -2122,7 +2140,8 @@
    "display": "Haemophilus influenzae type b antigen-containing vaccine product",
    "antigens": [
     "hib"
-   ]
+   ],
+   "grouper": true
   },
   {
    "code": "2041000221105",
@@ -2180,7 +2199,8 @@
    "display": "Hepatitis A virus antigen-containing vaccine product",
    "antigens": [
     "hepa"
-   ]
+   ],
+   "grouper": true
   },
   {
    "code": "1296677004",
@@ -2222,7 +2242,8 @@
    "display": "Hepatitis B virus antigen-containing vaccine product",
    "antigens": [
     "hepb"
-   ]
+   ],
+   "grouper": true
   },
   {
    "code": "871908002",
@@ -2246,7 +2267,8 @@
    "display": "Human alphaherpesvirus 3 antigen-containing vaccine product",
    "antigens": [
     "varicella"
-   ]
+   ],
+   "grouper": true
   },
   {
    "code": "1156183006",
@@ -2288,7 +2310,8 @@
    "display": "Human papillomavirus antigen-containing vaccine product",
    "antigens": [
     "hpv"
-   ]
+   ],
+   "grouper": true
   },
   {
    "code": "871739009",
@@ -2302,7 +2325,44 @@
    "display": "Human poliovirus antigen-containing vaccine product",
    "antigens": [
     "polio"
-   ]
+   ],
+   "grouper": true
+  },
+  {
+   "code": "1401869004",
+   "display": "Inactivated whole cell Bordetella pertussis and Clostridium tetani and Corynebacterium diphtheriae and Haemophilus influenzae type b and Hepatitis B virus and inactivated whole Human poliovirus antigens only vaccine product",
+   "antigens": [
+    "hepb",
+    "polio",
+    "diphtheria",
+    "tetanus",
+    "pertussis",
+    "hib"
+   ],
+   "release": "http://snomed.info/sct/900000000000207008/version/20261101"
+  },
+  {
+   "code": "1401972007",
+   "display": "Inactivated whole cell Bordetella pertussis and Clostridium tetani and Corynebacterium diphtheriae and Haemophilus influenzae type b and inactivated whole Human poliovirus antigens only vaccine product",
+   "antigens": [
+    "polio",
+    "diphtheria",
+    "tetanus",
+    "pertussis",
+    "hib"
+   ],
+   "release": "http://snomed.info/sct/900000000000207008/version/20261101"
+  },
+  {
+   "code": "1401970004",
+   "display": "Inactivated whole cell Bordetella pertussis and Clostridium tetani and Corynebacterium diphtheriae and Hepatitis B virus antigens only vaccine product",
+   "antigens": [
+    "hepb",
+    "diphtheria",
+    "tetanus",
+    "pertussis"
+   ],
+   "release": "http://snomed.info/sct/900000000000207008/version/20261101"
   },
   {
    "code": "1399530002",
@@ -2479,7 +2539,17 @@
    "display": "Influenza virus antigen-containing vaccine product",
    "antigens": [
     "influenza"
-   ]
+   ],
+   "grouper": true
+  },
+  {
+   "code": "1406759003",
+   "display": "Influenza virus messenger ribonucleic acid and severe acute respiratory syndrome coronavirus 2 messenger ribonucleic acid only vaccine product",
+   "antigens": [
+    "influenza",
+    "covid-19"
+   ],
+   "release": "http://snomed.info/sct/900000000000207008/version/20261101"
   },
   {
    "code": "1397103008",
@@ -2493,7 +2563,8 @@
    "display": "Influenza virus mRNA-containing vaccine product",
    "antigens": [
     "influenza"
-   ]
+   ],
+   "grouper": true
   },
   {
    "code": "871724008",
@@ -2507,7 +2578,8 @@
    "display": "Japanese encephalitis virus antigen-containing vaccine product",
    "antigens": [
     "japanese-encephalitis"
-   ]
+   ],
+   "grouper": true
   },
   {
    "code": "1345036005",
@@ -2701,7 +2773,8 @@
    "display": "Measles morbillivirus antigen-containing vaccine product",
    "antigens": [
     "measles"
-   ]
+   ],
+   "grouper": true
   },
   {
    "code": "1293025000",
@@ -2722,7 +2795,8 @@
    "display": "Mumps orthorubulavirus antigen-containing vaccine product",
    "antigens": [
     "mumps"
-   ]
+   ],
+   "grouper": true
   },
   {
    "code": "921000221108",
@@ -2736,7 +2810,8 @@
    "display": "Neisseria meningitidis antigen-containing vaccine product",
    "antigens": [
     "meningococcal"
-   ]
+   ],
+   "grouper": true
   },
   {
    "code": "1061000221102",
@@ -2874,7 +2949,8 @@
    "display": "Plasmodium falciparum antigen-containing vaccine product",
    "antigens": [
     "malaria"
-   ]
+   ],
+   "grouper": true
   },
   {
    "code": "871726005",
@@ -2888,7 +2964,8 @@
    "display": "Rabies lyssavirus antigen-containing vaccine product",
    "antigens": [
     "rabies"
-   ]
+   ],
+   "grouper": true
   },
   {
    "code": "51311000087100",
@@ -2909,7 +2986,8 @@
    "display": "Rotavirus antigen-containing vaccine product",
    "antigens": [
     "rotavirus"
-   ]
+   ],
+   "grouper": true
   },
   {
    "code": "871732000",
@@ -2923,7 +3001,8 @@
    "display": "Rubella virus antigen-containing vaccine product",
    "antigens": [
     "rubella"
-   ]
+   ],
+   "grouper": true
   },
   {
    "code": "1399557000",
@@ -2944,7 +3023,8 @@
    "display": "Salmonella enterica subspecies enterica serovar Typhi antigen-containing vaccine product",
    "antigens": [
     "typhoid"
-   ]
+   ],
+   "grouper": true
   },
   {
    "code": "2171000221104",
@@ -3007,7 +3087,8 @@
    "display": "Streptococcus pneumoniae antigen-containing vaccine product",
    "antigens": [
     "pneumococcal"
-   ]
+   ],
+   "grouper": true
   },
   {
    "code": "1801000221105",
@@ -3084,7 +3165,8 @@
    "display": "Tick-borne encephalitis virus antigen-containing vaccine product",
    "antigens": [
     "tbe"
-   ]
+   ],
+   "grouper": true
   },
   {
    "code": "1131000221109",
@@ -3112,7 +3194,8 @@
    "display": "Vaccinia virus antigen-containing vaccine product",
    "antigens": [
     "orthopoxvirus"
-   ]
+   ],
+   "grouper": true
   },
   {
    "code": "1290625002",
@@ -3126,7 +3209,8 @@
    "display": "Variola virus antigen-containing vaccine product",
    "antigens": [
     "orthopoxvirus"
-   ]
+   ],
+   "grouper": true
   },
   {
    "code": "991000221105",
@@ -3147,7 +3231,8 @@
    "display": "Vibrio cholerae antigen-containing vaccine product",
    "antigens": [
     "cholera"
-   ]
+   ],
+   "grouper": true
   },
   {
    "code": "774618008",
@@ -3189,7 +3274,8 @@
    "display": "Yellow fever virus antigen-containing vaccine product",
    "antigens": [
     "yellow-fever"
-   ]
+   ],
+   "grouper": true
   }
  ],
  "orderables": [
@@ -3202,7 +3288,12 @@
    ],
    "sources": [
     "who-dak"
-   ]
+   ],
+   "administration": {
+    "system": "http://snomed.info/sct",
+    "code": "42284007",
+    "display": "BCG vaccination"
+   }
   },
   {
    "code": "871822003",
@@ -3214,7 +3305,12 @@
    "sources": [
     "who-dak",
     "cdc-cdsi"
-   ]
+   ],
+   "administration": {
+    "system": "http://snomed.info/sct",
+    "code": "16584000",
+    "display": "Administration of hepatitis B vaccine"
+   }
   },
   {
    "code": "871886002",
@@ -3230,7 +3326,12 @@
    "sources": [
     "who-dak"
    ],
-   "note": "Pentavalent DTwP-HepB-Hib, the usual EPI product for DTP doses 1-3."
+   "note": "Pentavalent DTwP-HepB-Hib, the usual EPI product for DTP doses 1-3.",
+   "administration": {
+    "system": "http://snomed.info/sct",
+    "code": "770608009",
+    "display": "Administration of diphtheria and Haemophilus influenzae type b and hepatitis B and pertussis and tetanus vaccine"
+   }
   },
   {
    "code": "774618008",
@@ -3244,7 +3345,12 @@
    "sources": [
     "who-dak"
    ],
-   "note": "Whole cell DTP for the pertussis-containing booster."
+   "note": "Whole cell DTP for the pertussis-containing booster.",
+   "administration": {
+    "system": "http://snomed.info/sct",
+    "code": "33879002",
+    "display": "Active immunisation"
+   }
   },
   {
    "code": "871827009",
@@ -3258,7 +3364,12 @@
     "who-dak",
     "cdc-cdsi"
    ],
-   "note": "Td for tetanus and diphtheria boosters."
+   "note": "Td for tetanus and diphtheria boosters.",
+   "administration": {
+    "system": "http://snomed.info/sct",
+    "code": "33879002",
+    "display": "Active immunisation"
+   }
   },
   {
    "code": "871876003",
@@ -3272,7 +3383,12 @@
    "sources": [
     "cdc-cdsi"
    ],
-   "note": "DTaP for the childhood series."
+   "note": "DTaP for the childhood series.",
+   "administration": {
+    "system": "http://snomed.info/sct",
+    "code": "571571000119105",
+    "display": "Administration of diphtheria and acellular pertussis and tetanus vaccine"
+   }
   },
   {
    "code": "462321000124107",
@@ -3286,7 +3402,12 @@
    "sources": [
     "cdc-cdsi"
    ],
-   "note": "Tdap for the adolescent booster."
+   "note": "Tdap for the adolescent booster.",
+   "administration": {
+    "system": "http://snomed.info/sct",
+    "code": "33879002",
+    "display": "Active immunisation"
+   }
   },
   {
    "code": "1051000221104",
@@ -3298,7 +3419,12 @@
    "sources": [
     "who-dak"
    ],
-   "note": "bOPV (serotypes 1 and 3)."
+   "note": "bOPV (serotypes 1 and 3).",
+   "administration": {
+    "system": "http://snomed.info/sct",
+    "code": "33879002",
+    "display": "Active immunisation"
+   }
   },
   {
    "code": "871740006",
@@ -3311,7 +3437,12 @@
     "who-dak",
     "cdc-cdsi"
    ],
-   "note": "IPV."
+   "note": "IPV.",
+   "administration": {
+    "system": "http://snomed.info/sct",
+    "code": "16292771000119109",
+    "display": "Administration of inactivated poliomyelitis vaccine"
+   }
   },
   {
    "code": "871764007",
@@ -3323,7 +3454,12 @@
    "sources": [
     "who-dak",
     "cdc-cdsi"
-   ]
+   ],
+   "administration": {
+    "system": "http://snomed.info/sct",
+    "code": "127787002",
+    "display": "Administration of Haemophilus influenzae type b vaccine"
+   }
   },
   {
    "code": "1801000221105",
@@ -3336,7 +3472,12 @@
     "who-dak",
     "cdc-cdsi"
    ],
-   "note": "Pneumococcal conjugate vaccine."
+   "note": "Pneumococcal conjugate vaccine.",
+   "administration": {
+    "system": "http://snomed.info/sct",
+    "code": "33879002",
+    "display": "Active immunisation"
+   }
   },
   {
    "code": "1081000221109",
@@ -3348,7 +3489,12 @@
    "sources": [
     "who-dak",
     "cdc-cdsi"
-   ]
+   ],
+   "administration": {
+    "system": "http://snomed.info/sct",
+    "code": "626061000119109",
+    "display": "Administration of pentavalent live attenuated rotavirus vaccine via oral route"
+   }
   },
   {
    "code": "871817003",
@@ -3361,7 +3507,12 @@
    "sources": [
     "who-dak"
    ],
-   "note": "MR, as used for WHO measles and rubella doses."
+   "note": "MR, as used for WHO measles and rubella doses.",
+   "administration": {
+    "system": "http://snomed.info/sct",
+    "code": "792896000",
+    "display": "Administration of measles and rubella vaccine"
+   }
   },
   {
    "code": "871831003",
@@ -3376,7 +3527,12 @@
     "who-dak",
     "cdc-cdsi"
    ],
-   "note": "MMR."
+   "note": "MMR.",
+   "administration": {
+    "system": "http://snomed.info/sct",
+    "code": "38598009",
+    "display": "Administration of measles and mumps and rubella vaccine"
+   }
   },
   {
    "code": "871919004",
@@ -3388,7 +3544,12 @@
    "sources": [
     "who-dak",
     "cdc-cdsi"
-   ]
+   ],
+   "administration": {
+    "system": "http://snomed.info/sct",
+    "code": "767634004",
+    "display": "Administration of Varicella-zoster vaccine"
+   }
   },
   {
    "code": "871751006",
@@ -3400,7 +3561,12 @@
    "sources": [
     "who-dak",
     "cdc-cdsi"
-   ]
+   ],
+   "administration": {
+    "system": "http://snomed.info/sct",
+    "code": "243789007",
+    "display": "Administration of hepatitis A vaccine"
+   }
   },
   {
    "code": "911000221103",
@@ -3412,7 +3578,12 @@
    "sources": [
     "who-dak",
     "cdc-cdsi"
-   ]
+   ],
+   "administration": {
+    "system": "http://snomed.info/sct",
+    "code": "761841000",
+    "display": "Administration of human papilloma virus vaccine"
+   }
   },
   {
    "code": "871873006",
@@ -3424,7 +3595,12 @@
    "sources": [
     "cdc-cdsi"
    ],
-   "note": "MenACWY."
+   "note": "MenACWY.",
+   "administration": {
+    "system": "http://snomed.info/sct",
+    "code": "871874000",
+    "display": "Administration of meningitis A, C, W135 and Y vaccine"
+   }
   },
   {
    "code": "1252690003",
@@ -3436,7 +3612,12 @@
    "sources": [
     "who-dak"
    ],
-   "note": "MenA conjugate, the WHO default meningococcal schedule."
+   "note": "MenA conjugate, the WHO default meningococcal schedule.",
+   "administration": {
+    "system": "http://snomed.info/sct",
+    "code": "33879002",
+    "display": "Active immunisation"
+   }
   },
   {
    "code": "1981000221108",
@@ -3447,7 +3628,12 @@
    ],
    "sources": [
     "cdc-cdsi"
-   ]
+   ],
+   "administration": {
+    "system": "http://snomed.info/sct",
+    "code": "720537002",
+    "display": "Administration of meningitis B vaccine"
+   }
   },
   {
    "code": "1181000221105",
@@ -3459,7 +3645,12 @@
    "sources": [
     "who-dak",
     "cdc-cdsi"
-   ]
+   ],
+   "administration": {
+    "system": "http://snomed.info/sct",
+    "code": "86198006",
+    "display": "Administration of influenza vaccine"
+   }
   },
   {
    "code": "1119349007",
@@ -3470,7 +3661,12 @@
    ],
    "sources": [
     "cdc-cdsi"
-   ]
+   ],
+   "administration": {
+    "system": "http://snomed.info/sct",
+    "code": "1119350007",
+    "display": "Administration of SARS-CoV-2 mRNA vaccine"
+   }
   },
   {
    "code": "51311000087100",
@@ -3481,7 +3677,12 @@
    ],
    "sources": [
     "cdc-cdsi"
-   ]
+   ],
+   "administration": {
+    "system": "http://snomed.info/sct",
+    "code": "1303503001",
+    "display": "Administration of respiratory syncytial virus vaccine"
+   }
   },
   {
    "code": "1156183006",
@@ -3492,7 +3693,12 @@
    ],
    "sources": [
     "cdc-cdsi"
-   ]
+   ],
+   "administration": {
+    "system": "http://snomed.info/sct",
+    "code": "1389147007",
+    "display": "Administration of vaccine product containing only Human alphaherpesvirus 3 recombinant surface glycoprotein E antigen for shingles"
+   }
   },
   {
    "code": "1121000221106",
@@ -3504,7 +3710,12 @@
    "sources": [
     "who-dak",
     "cdc-cdsi"
-   ]
+   ],
+   "administration": {
+    "system": "http://snomed.info/sct",
+    "code": "33879002",
+    "display": "Active immunisation"
+   }
   },
   {
    "code": "871724008",
@@ -3516,7 +3727,12 @@
    "sources": [
     "who-dak",
     "cdc-cdsi"
-   ]
+   ],
+   "administration": {
+    "system": "http://snomed.info/sct",
+    "code": "314759000",
+    "display": "Administration of Japanese encephalitis vaccine"
+   }
   },
   {
    "code": "871719005",
@@ -3528,7 +3744,12 @@
    "sources": [
     "who-dak",
     "cdc-cdsi"
-   ]
+   ],
+   "administration": {
+    "system": "http://snomed.info/sct",
+    "code": "281658005",
+    "display": "Administration of tick-borne encephalitis vaccine"
+   }
   },
   {
    "code": "961000221100",
@@ -3540,7 +3761,12 @@
    "sources": [
     "who-dak",
     "cdc-cdsi"
-   ]
+   ],
+   "administration": {
+    "system": "http://snomed.info/sct",
+    "code": "15483003",
+    "display": "Administration of typhoid vaccine"
+   }
   },
   {
    "code": "1001000221103",
@@ -3552,7 +3778,12 @@
    "sources": [
     "who-dak",
     "cdc-cdsi"
-   ]
+   ],
+   "administration": {
+    "system": "http://snomed.info/sct",
+    "code": "33879002",
+    "display": "Active immunisation"
+   }
   },
   {
    "code": "871726005",
@@ -3564,7 +3795,12 @@
    "sources": [
     "who-dak",
     "cdc-cdsi"
-   ]
+   ],
+   "administration": {
+    "system": "http://snomed.info/sct",
+    "code": "34631000",
+    "display": "Administration of rabies vaccine"
+   }
   },
   {
    "code": "871720004",
@@ -3576,7 +3812,12 @@
    "sources": [
     "who-dak",
     "cdc-cdsi"
-   ]
+   ],
+   "administration": {
+    "system": "http://snomed.info/sct",
+    "code": "827179001",
+    "display": "Administration of dengue vaccine"
+   }
   },
   {
    "code": "45861000087106",
@@ -3588,7 +3829,7000 @@
    "sources": [
     "who-dak"
    ],
-   "note": "No antigen-only malaria product exists yet; the grouper is used."
+   "note": "No antigen-only malaria product exists yet; the grouper is used.",
+   "administration": {
+    "system": "http://snomed.info/sct",
+    "code": "33879002",
+    "display": "Active immunisation"
+   }
+  }
+ ],
+ "cvx": [
+  {
+   "cvx": "01",
+   "name": "DTP",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "2061000221109",
+     "exact": true
+    },
+    {
+     "code": "871875004",
+     "exact": false
+    },
+    {
+     "code": "774618008",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "02",
+   "name": "OPV",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1397313006",
+     "exact": true
+    },
+    {
+     "code": "871739009",
+     "exact": false
+    },
+    {
+     "code": "1031000221108",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "03",
+   "name": "MMR",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "2241000221103",
+     "exact": true
+    },
+    {
+     "code": "871831003",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "04",
+   "name": "M/R",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "2231000221105",
+     "exact": true
+    },
+    {
+     "code": "871817003",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "05",
+   "name": "measles",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "871766009",
+     "exact": true
+    },
+    {
+     "code": "871765008",
+     "exact": false
+    },
+    {
+     "code": "836382004",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "06",
+   "name": "rubella",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "1297215000",
+     "exact": true
+    },
+    {
+     "code": "871732000",
+     "exact": false
+    },
+    {
+     "code": "836388000",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "07",
+   "name": "mumps",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "871738001",
+     "exact": true
+    },
+    {
+     "code": "871737006",
+     "exact": false
+    },
+    {
+     "code": "836498007",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "08",
+   "name": "Hep B, adolescent or pediatric",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1296864005",
+     "exact": true
+    },
+    {
+     "code": "1296676008",
+     "exact": false
+    },
+    {
+     "code": "1304283008",
+     "exact": false
+    },
+    {
+     "code": "871925000",
+     "exact": false
+    },
+    {
+     "code": "871822003",
+     "exact": false
+    },
+    {
+     "code": "836374004",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "09",
+   "name": "Td (adult), adsorbed",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "2031000221103",
+     "exact": true
+    },
+    {
+     "code": "871827009",
+     "exact": true
+    },
+    {
+     "code": "871826000",
+     "exact": false
+    },
+    {
+     "code": "775641005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "10",
+   "name": "IPV",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "871740006",
+     "exact": true
+    },
+    {
+     "code": "871739009",
+     "exact": false
+    },
+    {
+     "code": "1031000221108",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "11",
+   "name": "pertussis",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "871759008",
+     "exact": true
+    },
+    {
+     "code": "871758000",
+     "exact": true
+    },
+    {
+     "code": "601000221108",
+     "exact": true
+    },
+    {
+     "code": "1399530002",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "15",
+   "name": "influenza, split (incl. purified surface antigen)",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "1119279002",
+     "exact": true
+    },
+    {
+     "code": "1397103008",
+     "exact": true
+    },
+    {
+     "code": "1397308007",
+     "exact": true
+    },
+    {
+     "code": "1157356006",
+     "exact": false
+    },
+    {
+     "code": "1162629006",
+     "exact": false
+    },
+    {
+     "code": "871772009",
+     "exact": false
+    },
+    {
+     "code": "1003499009",
+     "exact": false
+    },
+    {
+     "code": "30041000234101",
+     "exact": false
+    },
+    {
+     "code": "2261000221104",
+     "exact": false
+    },
+    {
+     "code": "2211000221102",
+     "exact": false
+    },
+    {
+     "code": "1181000221105",
+     "exact": false
+    },
+    {
+     "code": "871768005",
+     "exact": false
+    },
+    {
+     "code": "836377006",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "16",
+   "name": "influenza, whole",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1119279002",
+     "exact": true
+    },
+    {
+     "code": "1157356006",
+     "exact": true
+    },
+    {
+     "code": "1162629006",
+     "exact": true
+    },
+    {
+     "code": "871772009",
+     "exact": true
+    },
+    {
+     "code": "1003499009",
+     "exact": true
+    },
+    {
+     "code": "30041000234101",
+     "exact": true
+    },
+    {
+     "code": "2261000221104",
+     "exact": true
+    },
+    {
+     "code": "2211000221102",
+     "exact": true
+    },
+    {
+     "code": "1181000221105",
+     "exact": true
+    },
+    {
+     "code": "871768005",
+     "exact": true
+    },
+    {
+     "code": "836377006",
+     "exact": true
+    },
+    {
+     "code": "1397103008",
+     "exact": true
+    },
+    {
+     "code": "1397308007",
+     "exact": true
+    },
+    {
+     "code": "1010313002",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "17",
+   "name": "Hib, unspecified formulation",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "871764007",
+     "exact": true
+    },
+    {
+     "code": "836380007",
+     "exact": true
+    },
+    {
+     "code": "2041000221105",
+     "exact": true
+    },
+    {
+     "code": "1010689004",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "18",
+   "name": "Rabies, intramuscular injection",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "2201000221100",
+     "exact": true
+    },
+    {
+     "code": "2191000221103",
+     "exact": true
+    },
+    {
+     "code": "871726005",
+     "exact": true
+    },
+    {
+     "code": "836393002",
+     "exact": true
+    },
+    {
+     "code": "1131000221109",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "20",
+   "name": "DTaP",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1297217008",
+     "exact": true
+    },
+    {
+     "code": "871876003",
+     "exact": false
+    },
+    {
+     "code": "871875004",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "21",
+   "name": "varicella",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "1010322001",
+     "exact": true
+    },
+    {
+     "code": "1010310004",
+     "exact": true
+    },
+    {
+     "code": "2221000221107",
+     "exact": true
+    },
+    {
+     "code": "871919004",
+     "exact": false
+    },
+    {
+     "code": "836495005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "22",
+   "name": "DTP-Hib",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "2071000221100",
+     "exact": true
+    },
+    {
+     "code": "871839001",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "25",
+   "name": "Typhoid oral, live, attenuated",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "971000221109",
+     "exact": true
+    },
+    {
+     "code": "1399557000",
+     "exact": false
+    },
+    {
+     "code": "961000221100",
+     "exact": false
+    },
+    {
+     "code": "836390004",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "26",
+   "name": "cholera, unspecified formulation",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1362134008",
+     "exact": true
+    },
+    {
+     "code": "1001000221103",
+     "exact": true
+    },
+    {
+     "code": "1011000221100",
+     "exact": true
+    },
+    {
+     "code": "991000221105",
+     "exact": true
+    },
+    {
+     "code": "2181000221101",
+     "exact": true
+    },
+    {
+     "code": "836383009",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "28",
+   "name": "DT (pediatric)",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "871826000",
+     "exact": false
+    },
+    {
+     "code": "775641005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "31",
+   "name": "Hep A, pediatric, unspecified formulation",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "91000221102",
+     "exact": true
+    },
+    {
+     "code": "1010318006",
+     "exact": true
+    },
+    {
+     "code": "1010308001",
+     "exact": true
+    },
+    {
+     "code": "865997008",
+     "exact": false
+    },
+    {
+     "code": "871750007",
+     "exact": false
+    },
+    {
+     "code": "871751006",
+     "exact": false
+    },
+    {
+     "code": "836375003",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "32",
+   "name": "meningococcal MPSV4",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "921000221108",
+     "exact": true
+    },
+    {
+     "code": "836401009",
+     "exact": true
+    },
+    {
+     "code": "1061000221102",
+     "exact": true
+    },
+    {
+     "code": "871871008",
+     "exact": true
+    },
+    {
+     "code": "1252690003",
+     "exact": true
+    },
+    {
+     "code": "52821000087108",
+     "exact": true
+    },
+    {
+     "code": "1382083004",
+     "exact": true
+    },
+    {
+     "code": "871916006",
+     "exact": true
+    },
+    {
+     "code": "1971000221105",
+     "exact": true
+    },
+    {
+     "code": "871873006",
+     "exact": true
+    },
+    {
+     "code": "951000221102",
+     "exact": true
+    },
+    {
+     "code": "871866001",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "33",
+   "name": "pneumococcal polysaccharide PPV23",
+   "specificity": 3,
+   "products": [
+    {
+     "code": "981000221107",
+     "exact": false
+    },
+    {
+     "code": "836398006",
+     "exact": false
+    },
+    {
+     "code": "1119220001",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "35",
+   "name": "tetanus toxoid, adsorbed",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "777725002",
+     "exact": true
+    },
+    {
+     "code": "2021000221101",
+     "exact": true
+    },
+    {
+     "code": "1101000221104",
+     "exact": true
+    },
+    {
+     "code": "871742003",
+     "exact": false
+    },
+    {
+     "code": "863911006",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "37",
+   "name": "Yellow Fever",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1121000221106",
+     "exact": true
+    },
+    {
+     "code": "871717007",
+     "exact": true
+    },
+    {
+     "code": "836385002",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "38",
+   "name": "rubella/mumps",
+   "specificity": 1,
+   "products": []
+  },
+  {
+   "cvx": "39",
+   "name": "Japanese encephalitis SC",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "871825001",
+     "exact": true
+    },
+    {
+     "code": "871725009",
+     "exact": true
+    },
+    {
+     "code": "871724008",
+     "exact": true
+    },
+    {
+     "code": "836378001",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "40",
+   "name": "rabies, intradermal injection",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "2201000221100",
+     "exact": true
+    },
+    {
+     "code": "2191000221103",
+     "exact": true
+    },
+    {
+     "code": "871726005",
+     "exact": true
+    },
+    {
+     "code": "836393002",
+     "exact": true
+    },
+    {
+     "code": "1131000221109",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "41",
+   "name": "typhoid, parenteral",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "971000221109",
+     "exact": true
+    },
+    {
+     "code": "1399557000",
+     "exact": true
+    },
+    {
+     "code": "961000221100",
+     "exact": true
+    },
+    {
+     "code": "836390004",
+     "exact": true
+    },
+    {
+     "code": "2171000221104",
+     "exact": true
+    },
+    {
+     "code": "871755002",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "42",
+   "name": "Hep B, adolescent/high risk infant",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1296864005",
+     "exact": true
+    },
+    {
+     "code": "1296676008",
+     "exact": false
+    },
+    {
+     "code": "1304283008",
+     "exact": false
+    },
+    {
+     "code": "871925000",
+     "exact": false
+    },
+    {
+     "code": "871822003",
+     "exact": false
+    },
+    {
+     "code": "836374004",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "43",
+   "name": "Hep B, adult",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1296677004",
+     "exact": true
+    },
+    {
+     "code": "1296676008",
+     "exact": false
+    },
+    {
+     "code": "1304283008",
+     "exact": false
+    },
+    {
+     "code": "871925000",
+     "exact": false
+    },
+    {
+     "code": "871822003",
+     "exact": false
+    },
+    {
+     "code": "836374004",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "44",
+   "name": "Hep B, dialysis",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1296677004",
+     "exact": true
+    },
+    {
+     "code": "1296676008",
+     "exact": false
+    },
+    {
+     "code": "1304283008",
+     "exact": false
+    },
+    {
+     "code": "871925000",
+     "exact": false
+    },
+    {
+     "code": "871822003",
+     "exact": false
+    },
+    {
+     "code": "836374004",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "45",
+   "name": "Hep B, unspecified formulation",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "1296678009",
+     "exact": true
+    },
+    {
+     "code": "1296677004",
+     "exact": true
+    },
+    {
+     "code": "1296676008",
+     "exact": true
+    },
+    {
+     "code": "1304283008",
+     "exact": true
+    },
+    {
+     "code": "871925000",
+     "exact": true
+    },
+    {
+     "code": "1296864005",
+     "exact": true
+    },
+    {
+     "code": "871822003",
+     "exact": false
+    },
+    {
+     "code": "836374004",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "46",
+   "name": "Hib (PRP-D)",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "871764007",
+     "exact": true
+    },
+    {
+     "code": "836380007",
+     "exact": true
+    },
+    {
+     "code": "2041000221105",
+     "exact": true
+    },
+    {
+     "code": "1010689004",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "47",
+   "name": "Hib (HbOC)",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "871764007",
+     "exact": true
+    },
+    {
+     "code": "836380007",
+     "exact": true
+    },
+    {
+     "code": "2041000221105",
+     "exact": true
+    },
+    {
+     "code": "1010689004",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "48",
+   "name": "Hib (PRP-T)",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "871764007",
+     "exact": true
+    },
+    {
+     "code": "836380007",
+     "exact": true
+    },
+    {
+     "code": "2041000221105",
+     "exact": true
+    },
+    {
+     "code": "1010689004",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "49",
+   "name": "Hib (PRP-OMP)",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "871764007",
+     "exact": true
+    },
+    {
+     "code": "836380007",
+     "exact": true
+    },
+    {
+     "code": "2041000221105",
+     "exact": true
+    },
+    {
+     "code": "1010689004",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "50",
+   "name": "DTaP-Hib",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "318341000221109",
+     "exact": true
+    },
+    {
+     "code": "871839001",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "51",
+   "name": "Hib-Hep B",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "871806004",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "52",
+   "name": "Hep A, adult",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "91000221102",
+     "exact": true
+    },
+    {
+     "code": "1010318006",
+     "exact": true
+    },
+    {
+     "code": "1010308001",
+     "exact": true
+    },
+    {
+     "code": "865997008",
+     "exact": false
+    },
+    {
+     "code": "871750007",
+     "exact": false
+    },
+    {
+     "code": "871751006",
+     "exact": false
+    },
+    {
+     "code": "836375003",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "53",
+   "name": "typhoid, parenteral, AKD (U.S. military)",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "971000221109",
+     "exact": true
+    },
+    {
+     "code": "1399557000",
+     "exact": true
+    },
+    {
+     "code": "961000221100",
+     "exact": true
+    },
+    {
+     "code": "836390004",
+     "exact": true
+    },
+    {
+     "code": "2171000221104",
+     "exact": true
+    },
+    {
+     "code": "871755002",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "56",
+   "name": "Dengue Fever",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "871720004",
+     "exact": true
+    },
+    {
+     "code": "840563003",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "62",
+   "name": "HPV, quadrivalent",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "2001000221108",
+     "exact": true
+    },
+    {
+     "code": "911000221103",
+     "exact": false
+    },
+    {
+     "code": "836379009",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "74",
+   "name": "rotavirus, tetravalent",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "1081000221109",
+     "exact": true
+    },
+    {
+     "code": "1290764006",
+     "exact": true
+    },
+    {
+     "code": "871761004",
+     "exact": false
+    },
+    {
+     "code": "836387005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "75",
+   "name": "vaccinia - smallpox",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1269346004",
+     "exact": true
+    },
+    {
+     "code": "1293025000",
+     "exact": true
+    },
+    {
+     "code": "871727001",
+     "exact": true
+    },
+    {
+     "code": "836389008",
+     "exact": true
+    },
+    {
+     "code": "1290625002",
+     "exact": true
+    },
+    {
+     "code": "1290624003",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "77",
+   "name": "Tick-borne encephalitis vaccine (non-US)",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1287338003",
+     "exact": true
+    },
+    {
+     "code": "871719005",
+     "exact": true
+    },
+    {
+     "code": "836403007",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "83",
+   "name": "Hep A, ped/adol, 2 dose",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "91000221102",
+     "exact": true
+    },
+    {
+     "code": "1010318006",
+     "exact": true
+    },
+    {
+     "code": "1010308001",
+     "exact": true
+    },
+    {
+     "code": "865997008",
+     "exact": false
+    },
+    {
+     "code": "871750007",
+     "exact": false
+    },
+    {
+     "code": "871751006",
+     "exact": false
+    },
+    {
+     "code": "836375003",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "84",
+   "name": "Hep A, ped/adol, 3 dose",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "91000221102",
+     "exact": true
+    },
+    {
+     "code": "1010318006",
+     "exact": true
+    },
+    {
+     "code": "1010308001",
+     "exact": true
+    },
+    {
+     "code": "865997008",
+     "exact": false
+    },
+    {
+     "code": "871750007",
+     "exact": false
+    },
+    {
+     "code": "871751006",
+     "exact": false
+    },
+    {
+     "code": "836375003",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "85",
+   "name": "Hep A, unspecified formulation",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "91000221102",
+     "exact": true
+    },
+    {
+     "code": "1010318006",
+     "exact": true
+    },
+    {
+     "code": "1010308001",
+     "exact": true
+    },
+    {
+     "code": "865997008",
+     "exact": false
+    },
+    {
+     "code": "871750007",
+     "exact": false
+    },
+    {
+     "code": "871751006",
+     "exact": false
+    },
+    {
+     "code": "836375003",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "88",
+   "name": "influenza, unspecified formulation",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1119279002",
+     "exact": true
+    },
+    {
+     "code": "1157356006",
+     "exact": true
+    },
+    {
+     "code": "1162629006",
+     "exact": true
+    },
+    {
+     "code": "871772009",
+     "exact": true
+    },
+    {
+     "code": "1003499009",
+     "exact": true
+    },
+    {
+     "code": "30041000234101",
+     "exact": true
+    },
+    {
+     "code": "2261000221104",
+     "exact": true
+    },
+    {
+     "code": "2211000221102",
+     "exact": true
+    },
+    {
+     "code": "1181000221105",
+     "exact": true
+    },
+    {
+     "code": "871768005",
+     "exact": true
+    },
+    {
+     "code": "836377006",
+     "exact": true
+    },
+    {
+     "code": "1397103008",
+     "exact": true
+    },
+    {
+     "code": "1397308007",
+     "exact": true
+    },
+    {
+     "code": "1010313002",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "89",
+   "name": "polio, unspecified formulation",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "871739009",
+     "exact": true
+    },
+    {
+     "code": "1031000221108",
+     "exact": true
+    },
+    {
+     "code": "871740006",
+     "exact": true
+    },
+    {
+     "code": "1397313006",
+     "exact": true
+    },
+    {
+     "code": "1051000221104",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "90",
+   "name": "Rabies, unspecified formulation",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "2201000221100",
+     "exact": true
+    },
+    {
+     "code": "2191000221103",
+     "exact": true
+    },
+    {
+     "code": "871726005",
+     "exact": true
+    },
+    {
+     "code": "836393002",
+     "exact": true
+    },
+    {
+     "code": "1131000221109",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "91",
+   "name": "typhoid, unspecified formulation",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "971000221109",
+     "exact": true
+    },
+    {
+     "code": "1399557000",
+     "exact": true
+    },
+    {
+     "code": "961000221100",
+     "exact": true
+    },
+    {
+     "code": "836390004",
+     "exact": true
+    },
+    {
+     "code": "2171000221104",
+     "exact": true
+    },
+    {
+     "code": "871755002",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "94",
+   "name": "MMRV",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "2251000221101",
+     "exact": true
+    },
+    {
+     "code": "871908002",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "100",
+   "name": "pneumococcal conjugate PCV 7",
+   "specificity": 3,
+   "products": [
+    {
+     "code": "1052328007",
+     "exact": true
+    },
+    {
+     "code": "981000221107",
+     "exact": false
+    },
+    {
+     "code": "836398006",
+     "exact": false
+    },
+    {
+     "code": "1801000221105",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "101",
+   "name": "Typhoid capsular polysaccharide",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "2171000221104",
+     "exact": true
+    },
+    {
+     "code": "871755002",
+     "exact": true
+    },
+    {
+     "code": "1399557000",
+     "exact": false
+    },
+    {
+     "code": "961000221100",
+     "exact": false
+    },
+    {
+     "code": "836390004",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "102",
+   "name": "DTP-Hib-Hep B",
+   "specificity": 3,
+   "products": [
+    {
+     "code": "871886002",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "103",
+   "name": "meningococcal C conjugate",
+   "specificity": 3,
+   "products": [
+    {
+     "code": "951000221102",
+     "exact": true
+    },
+    {
+     "code": "921000221108",
+     "exact": false
+    },
+    {
+     "code": "836401009",
+     "exact": false
+    },
+    {
+     "code": "1061000221102",
+     "exact": false
+    },
+    {
+     "code": "871871008",
+     "exact": false
+    },
+    {
+     "code": "871866001",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "104",
+   "name": "Hep A-Hep B",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "121000221105",
+     "exact": true
+    },
+    {
+     "code": "1296753004",
+     "exact": true
+    },
+    {
+     "code": "871803007",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "105",
+   "name": "vaccinia - smallpox diluted",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1269346004",
+     "exact": true
+    },
+    {
+     "code": "1293025000",
+     "exact": true
+    },
+    {
+     "code": "871727001",
+     "exact": true
+    },
+    {
+     "code": "836389008",
+     "exact": true
+    },
+    {
+     "code": "1290625002",
+     "exact": true
+    },
+    {
+     "code": "1290624003",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "106",
+   "name": "DTaP, 5 pertussis antigens",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1297217008",
+     "exact": true
+    },
+    {
+     "code": "871876003",
+     "exact": false
+    },
+    {
+     "code": "871875004",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "107",
+   "name": "DTaP, unspecified formulation",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1297217008",
+     "exact": true
+    },
+    {
+     "code": "871876003",
+     "exact": false
+    },
+    {
+     "code": "871875004",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "108",
+   "name": "meningococcal, unspecified formulation",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "921000221108",
+     "exact": true
+    },
+    {
+     "code": "836401009",
+     "exact": true
+    },
+    {
+     "code": "1061000221102",
+     "exact": true
+    },
+    {
+     "code": "871871008",
+     "exact": true
+    },
+    {
+     "code": "1252690003",
+     "exact": true
+    },
+    {
+     "code": "52821000087108",
+     "exact": true
+    },
+    {
+     "code": "1382083004",
+     "exact": true
+    },
+    {
+     "code": "871916006",
+     "exact": true
+    },
+    {
+     "code": "1971000221105",
+     "exact": true
+    },
+    {
+     "code": "871873006",
+     "exact": true
+    },
+    {
+     "code": "951000221102",
+     "exact": true
+    },
+    {
+     "code": "871866001",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "109",
+   "name": "pneumococcal, unspecified formulation",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "981000221107",
+     "exact": true
+    },
+    {
+     "code": "836398006",
+     "exact": true
+    },
+    {
+     "code": "1801000221105",
+     "exact": true
+    },
+    {
+     "code": "1119220001",
+     "exact": true
+    },
+    {
+     "code": "1252709000",
+     "exact": true
+    },
+    {
+     "code": "1252708008",
+     "exact": true
+    },
+    {
+     "code": "51451000087105",
+     "exact": true
+    },
+    {
+     "code": "1052330009",
+     "exact": true
+    },
+    {
+     "code": "1360050007",
+     "exact": true
+    },
+    {
+     "code": "1052328007",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "110",
+   "name": "DTaP-Hep B-IPV",
+   "specificity": 3,
+   "products": [
+    {
+     "code": "871891001",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "111",
+   "name": "influenza, live, trivalent, intranasal",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "1010313002",
+     "exact": true
+    },
+    {
+     "code": "1157356006",
+     "exact": false
+    },
+    {
+     "code": "1162629006",
+     "exact": false
+    },
+    {
+     "code": "871772009",
+     "exact": false
+    },
+    {
+     "code": "1003499009",
+     "exact": false
+    },
+    {
+     "code": "30041000234101",
+     "exact": false
+    },
+    {
+     "code": "2261000221104",
+     "exact": false
+    },
+    {
+     "code": "2211000221102",
+     "exact": false
+    },
+    {
+     "code": "1181000221105",
+     "exact": false
+    },
+    {
+     "code": "871768005",
+     "exact": false
+    },
+    {
+     "code": "836377006",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "112",
+   "name": "tetanus toxoid, unspecified formulation",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "777725002",
+     "exact": true
+    },
+    {
+     "code": "2021000221101",
+     "exact": true
+    },
+    {
+     "code": "1101000221104",
+     "exact": true
+    },
+    {
+     "code": "871742003",
+     "exact": false
+    },
+    {
+     "code": "863911006",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "113",
+   "name": "Td (adult) preservative free",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "2031000221103",
+     "exact": true
+    },
+    {
+     "code": "871827009",
+     "exact": true
+    },
+    {
+     "code": "871826000",
+     "exact": false
+    },
+    {
+     "code": "775641005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "114",
+   "name": "meningococcal MCV4P",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "871916006",
+     "exact": true
+    },
+    {
+     "code": "1971000221105",
+     "exact": true
+    },
+    {
+     "code": "871873006",
+     "exact": true
+    },
+    {
+     "code": "921000221108",
+     "exact": false
+    },
+    {
+     "code": "836401009",
+     "exact": false
+    },
+    {
+     "code": "1061000221102",
+     "exact": false
+    },
+    {
+     "code": "871871008",
+     "exact": false
+    },
+    {
+     "code": "1382083004",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "115",
+   "name": "Tdap",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "2051000221107",
+     "exact": true
+    },
+    {
+     "code": "462321000124107",
+     "exact": true
+    },
+    {
+     "code": "871876003",
+     "exact": false
+    },
+    {
+     "code": "871875004",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "116",
+   "name": "rotavirus, pentavalent",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1290764006",
+     "exact": true
+    },
+    {
+     "code": "1081000221109",
+     "exact": false
+    },
+    {
+     "code": "871761004",
+     "exact": false
+    },
+    {
+     "code": "836387005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "118",
+   "name": "HPV, bivalent",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "1991000221106",
+     "exact": true
+    },
+    {
+     "code": "911000221103",
+     "exact": false
+    },
+    {
+     "code": "836379009",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "119",
+   "name": "rotavirus, monovalent",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1081000221109",
+     "exact": false
+    },
+    {
+     "code": "871761004",
+     "exact": false
+    },
+    {
+     "code": "836387005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "120",
+   "name": "DTaP-Hib-IPV",
+   "specificity": 3,
+   "products": [
+    {
+     "code": "2091000221104",
+     "exact": false
+    },
+    {
+     "code": "871888001",
+     "exact": false
+    },
+    {
+     "code": "871887006",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "121",
+   "name": "Zoster live",
+   "specificity": 1,
+   "products": []
+  },
+  {
+   "cvx": "122",
+   "name": "rotavirus, unspecified formulation",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "1081000221109",
+     "exact": true
+    },
+    {
+     "code": "1290764006",
+     "exact": true
+    },
+    {
+     "code": "871761004",
+     "exact": false
+    },
+    {
+     "code": "836387005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "129",
+   "name": "Japanese Encephalitis, unspecified formulation",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "871825001",
+     "exact": true
+    },
+    {
+     "code": "871725009",
+     "exact": true
+    },
+    {
+     "code": "871724008",
+     "exact": true
+    },
+    {
+     "code": "836378001",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "130",
+   "name": "DTaP-IPV",
+   "specificity": 3,
+   "products": [
+    {
+     "code": "318351000221106",
+     "exact": true
+    },
+    {
+     "code": "871883005",
+     "exact": false
+    },
+    {
+     "code": "1381704004",
+     "exact": false
+    },
+    {
+     "code": "871893003",
+     "exact": false
+    },
+    {
+     "code": "871878002",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "132",
+   "name": "DTaP-IPV-HIB-HEP B, historical",
+   "specificity": 3,
+   "products": [
+    {
+     "code": "1162634005",
+     "exact": true
+    },
+    {
+     "code": "2101000221107",
+     "exact": false
+    },
+    {
+     "code": "1162637003",
+     "exact": false
+    },
+    {
+     "code": "871895005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "133",
+   "name": "Pneumococcal conjugate PCV 13",
+   "specificity": 3,
+   "products": [
+    {
+     "code": "51451000087105",
+     "exact": true
+    },
+    {
+     "code": "981000221107",
+     "exact": false
+    },
+    {
+     "code": "836398006",
+     "exact": false
+    },
+    {
+     "code": "1801000221105",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "134",
+   "name": "Japanese Encephalitis, VC",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "871825001",
+     "exact": true
+    },
+    {
+     "code": "871725009",
+     "exact": true
+    },
+    {
+     "code": "871724008",
+     "exact": true
+    },
+    {
+     "code": "836378001",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "135",
+   "name": "Influenza, high dose, trivalent, PF",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1119279002",
+     "exact": true
+    },
+    {
+     "code": "1157356006",
+     "exact": true
+    },
+    {
+     "code": "1162629006",
+     "exact": true
+    },
+    {
+     "code": "871772009",
+     "exact": true
+    },
+    {
+     "code": "1003499009",
+     "exact": true
+    },
+    {
+     "code": "30041000234101",
+     "exact": true
+    },
+    {
+     "code": "2261000221104",
+     "exact": true
+    },
+    {
+     "code": "2211000221102",
+     "exact": true
+    },
+    {
+     "code": "1181000221105",
+     "exact": true
+    },
+    {
+     "code": "871768005",
+     "exact": true
+    },
+    {
+     "code": "836377006",
+     "exact": true
+    },
+    {
+     "code": "1397103008",
+     "exact": true
+    },
+    {
+     "code": "1397308007",
+     "exact": true
+    },
+    {
+     "code": "1010313002",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "136",
+   "name": "Meningococcal MCV4O",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "871916006",
+     "exact": true
+    },
+    {
+     "code": "1971000221105",
+     "exact": true
+    },
+    {
+     "code": "871873006",
+     "exact": true
+    },
+    {
+     "code": "921000221108",
+     "exact": false
+    },
+    {
+     "code": "836401009",
+     "exact": false
+    },
+    {
+     "code": "1061000221102",
+     "exact": false
+    },
+    {
+     "code": "871871008",
+     "exact": false
+    },
+    {
+     "code": "1382083004",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "137",
+   "name": "HPV, unspecified formulation",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1991000221106",
+     "exact": true
+    },
+    {
+     "code": "2001000221108",
+     "exact": true
+    },
+    {
+     "code": "1209197008",
+     "exact": true
+    },
+    {
+     "code": "911000221103",
+     "exact": true
+    },
+    {
+     "code": "836379009",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "138",
+   "name": "Td (adult)",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "2031000221103",
+     "exact": true
+    },
+    {
+     "code": "871827009",
+     "exact": true
+    },
+    {
+     "code": "871826000",
+     "exact": false
+    },
+    {
+     "code": "775641005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "139",
+   "name": "Td(adult) unspecified formulation",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "2031000221103",
+     "exact": true
+    },
+    {
+     "code": "871827009",
+     "exact": true
+    },
+    {
+     "code": "871826000",
+     "exact": false
+    },
+    {
+     "code": "775641005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "140",
+   "name": "Influenza, split virus, trivalent, PF",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "1119279002",
+     "exact": true
+    },
+    {
+     "code": "1397103008",
+     "exact": true
+    },
+    {
+     "code": "1397308007",
+     "exact": true
+    },
+    {
+     "code": "1157356006",
+     "exact": false
+    },
+    {
+     "code": "1162629006",
+     "exact": false
+    },
+    {
+     "code": "871772009",
+     "exact": false
+    },
+    {
+     "code": "1003499009",
+     "exact": false
+    },
+    {
+     "code": "30041000234101",
+     "exact": false
+    },
+    {
+     "code": "2261000221104",
+     "exact": false
+    },
+    {
+     "code": "2211000221102",
+     "exact": false
+    },
+    {
+     "code": "1181000221105",
+     "exact": false
+    },
+    {
+     "code": "871768005",
+     "exact": false
+    },
+    {
+     "code": "836377006",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "141",
+   "name": "Influenza, split virus, trivalent, preservative",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "1119279002",
+     "exact": true
+    },
+    {
+     "code": "1397103008",
+     "exact": true
+    },
+    {
+     "code": "1397308007",
+     "exact": true
+    },
+    {
+     "code": "1157356006",
+     "exact": false
+    },
+    {
+     "code": "1162629006",
+     "exact": false
+    },
+    {
+     "code": "871772009",
+     "exact": false
+    },
+    {
+     "code": "1003499009",
+     "exact": false
+    },
+    {
+     "code": "30041000234101",
+     "exact": false
+    },
+    {
+     "code": "2261000221104",
+     "exact": false
+    },
+    {
+     "code": "2211000221102",
+     "exact": false
+    },
+    {
+     "code": "1181000221105",
+     "exact": false
+    },
+    {
+     "code": "871768005",
+     "exact": false
+    },
+    {
+     "code": "836377006",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "142",
+   "name": "tetanus toxoid, not adsorbed",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "777725002",
+     "exact": true
+    },
+    {
+     "code": "2021000221101",
+     "exact": true
+    },
+    {
+     "code": "1101000221104",
+     "exact": true
+    },
+    {
+     "code": "871742003",
+     "exact": false
+    },
+    {
+     "code": "863911006",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "144",
+   "name": "influenza, seasonal, intradermal, preservative free",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1119279002",
+     "exact": true
+    },
+    {
+     "code": "1157356006",
+     "exact": true
+    },
+    {
+     "code": "1162629006",
+     "exact": true
+    },
+    {
+     "code": "871772009",
+     "exact": true
+    },
+    {
+     "code": "1003499009",
+     "exact": true
+    },
+    {
+     "code": "30041000234101",
+     "exact": true
+    },
+    {
+     "code": "2261000221104",
+     "exact": true
+    },
+    {
+     "code": "2211000221102",
+     "exact": true
+    },
+    {
+     "code": "1181000221105",
+     "exact": true
+    },
+    {
+     "code": "871768005",
+     "exact": true
+    },
+    {
+     "code": "836377006",
+     "exact": true
+    },
+    {
+     "code": "1397103008",
+     "exact": true
+    },
+    {
+     "code": "1397308007",
+     "exact": true
+    },
+    {
+     "code": "1010313002",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "146",
+   "name": "DTaP, IPV, Hib, HepB",
+   "specificity": 3,
+   "products": [
+    {
+     "code": "1162634005",
+     "exact": true
+    },
+    {
+     "code": "2101000221107",
+     "exact": false
+    },
+    {
+     "code": "1162637003",
+     "exact": false
+    },
+    {
+     "code": "871895005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "147",
+   "name": "meningococcal MCV4, unspecified formulation",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "871916006",
+     "exact": true
+    },
+    {
+     "code": "1971000221105",
+     "exact": true
+    },
+    {
+     "code": "871873006",
+     "exact": true
+    },
+    {
+     "code": "921000221108",
+     "exact": false
+    },
+    {
+     "code": "836401009",
+     "exact": false
+    },
+    {
+     "code": "1061000221102",
+     "exact": false
+    },
+    {
+     "code": "871871008",
+     "exact": false
+    },
+    {
+     "code": "1382083004",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "148",
+   "name": "Meningococcal C/Y-HIB PRP",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1119351006",
+     "exact": true
+    },
+    {
+     "code": "836500008",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "149",
+   "name": "Influenza, live, quadrivalent, intranasal",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "1010313002",
+     "exact": true
+    },
+    {
+     "code": "1157356006",
+     "exact": false
+    },
+    {
+     "code": "1162629006",
+     "exact": false
+    },
+    {
+     "code": "871772009",
+     "exact": false
+    },
+    {
+     "code": "1003499009",
+     "exact": false
+    },
+    {
+     "code": "30041000234101",
+     "exact": false
+    },
+    {
+     "code": "2261000221104",
+     "exact": false
+    },
+    {
+     "code": "2211000221102",
+     "exact": false
+    },
+    {
+     "code": "1181000221105",
+     "exact": false
+    },
+    {
+     "code": "871768005",
+     "exact": false
+    },
+    {
+     "code": "836377006",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "150",
+   "name": "Influenza, split virus, quadrivalent, PF",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "1119279002",
+     "exact": true
+    },
+    {
+     "code": "1397103008",
+     "exact": true
+    },
+    {
+     "code": "1397308007",
+     "exact": true
+    },
+    {
+     "code": "1157356006",
+     "exact": false
+    },
+    {
+     "code": "1162629006",
+     "exact": false
+    },
+    {
+     "code": "871772009",
+     "exact": false
+    },
+    {
+     "code": "1003499009",
+     "exact": false
+    },
+    {
+     "code": "30041000234101",
+     "exact": false
+    },
+    {
+     "code": "2261000221104",
+     "exact": false
+    },
+    {
+     "code": "2211000221102",
+     "exact": false
+    },
+    {
+     "code": "1181000221105",
+     "exact": false
+    },
+    {
+     "code": "871768005",
+     "exact": false
+    },
+    {
+     "code": "836377006",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "151",
+   "name": "influenza, nasal, unspecified formulation",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "1010313002",
+     "exact": true
+    },
+    {
+     "code": "1157356006",
+     "exact": false
+    },
+    {
+     "code": "1162629006",
+     "exact": false
+    },
+    {
+     "code": "871772009",
+     "exact": false
+    },
+    {
+     "code": "1003499009",
+     "exact": false
+    },
+    {
+     "code": "30041000234101",
+     "exact": false
+    },
+    {
+     "code": "2261000221104",
+     "exact": false
+    },
+    {
+     "code": "2211000221102",
+     "exact": false
+    },
+    {
+     "code": "1181000221105",
+     "exact": false
+    },
+    {
+     "code": "871768005",
+     "exact": false
+    },
+    {
+     "code": "836377006",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "152",
+   "name": "Pneumococcal Conjugate, unspecified formulation",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1801000221105",
+     "exact": true
+    },
+    {
+     "code": "1252709000",
+     "exact": true
+    },
+    {
+     "code": "1252708008",
+     "exact": true
+    },
+    {
+     "code": "51451000087105",
+     "exact": true
+    },
+    {
+     "code": "1052330009",
+     "exact": true
+    },
+    {
+     "code": "1360050007",
+     "exact": true
+    },
+    {
+     "code": "1052328007",
+     "exact": true
+    },
+    {
+     "code": "981000221107",
+     "exact": false
+    },
+    {
+     "code": "836398006",
+     "exact": false
+    },
+    {
+     "code": "1119220001",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "153",
+   "name": "Influenza, MDCK, trivalent, PF",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1119279002",
+     "exact": true
+    },
+    {
+     "code": "1157356006",
+     "exact": true
+    },
+    {
+     "code": "1162629006",
+     "exact": true
+    },
+    {
+     "code": "871772009",
+     "exact": true
+    },
+    {
+     "code": "1003499009",
+     "exact": true
+    },
+    {
+     "code": "30041000234101",
+     "exact": true
+    },
+    {
+     "code": "2261000221104",
+     "exact": true
+    },
+    {
+     "code": "2211000221102",
+     "exact": true
+    },
+    {
+     "code": "1181000221105",
+     "exact": true
+    },
+    {
+     "code": "871768005",
+     "exact": true
+    },
+    {
+     "code": "836377006",
+     "exact": true
+    },
+    {
+     "code": "1397103008",
+     "exact": true
+    },
+    {
+     "code": "1397308007",
+     "exact": true
+    },
+    {
+     "code": "1010313002",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "155",
+   "name": "Influenza, recombinant, trivalent, PF",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1119279002",
+     "exact": false
+    },
+    {
+     "code": "1157356006",
+     "exact": false
+    },
+    {
+     "code": "1162629006",
+     "exact": false
+    },
+    {
+     "code": "871772009",
+     "exact": false
+    },
+    {
+     "code": "1003499009",
+     "exact": false
+    },
+    {
+     "code": "30041000234101",
+     "exact": false
+    },
+    {
+     "code": "2261000221104",
+     "exact": false
+    },
+    {
+     "code": "2211000221102",
+     "exact": false
+    },
+    {
+     "code": "1181000221105",
+     "exact": false
+    },
+    {
+     "code": "871768005",
+     "exact": false
+    },
+    {
+     "code": "836377006",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "158",
+   "name": "Influenza, split virus, quadrivalent, preservative",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "1119279002",
+     "exact": true
+    },
+    {
+     "code": "1397103008",
+     "exact": true
+    },
+    {
+     "code": "1397308007",
+     "exact": true
+    },
+    {
+     "code": "1157356006",
+     "exact": false
+    },
+    {
+     "code": "1162629006",
+     "exact": false
+    },
+    {
+     "code": "871772009",
+     "exact": false
+    },
+    {
+     "code": "1003499009",
+     "exact": false
+    },
+    {
+     "code": "30041000234101",
+     "exact": false
+    },
+    {
+     "code": "2261000221104",
+     "exact": false
+    },
+    {
+     "code": "2211000221102",
+     "exact": false
+    },
+    {
+     "code": "1181000221105",
+     "exact": false
+    },
+    {
+     "code": "871768005",
+     "exact": false
+    },
+    {
+     "code": "836377006",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "161",
+   "name": "Influenza, injectable, quadrivalent, preservative free, pediatric",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1119279002",
+     "exact": true
+    },
+    {
+     "code": "1157356006",
+     "exact": true
+    },
+    {
+     "code": "1162629006",
+     "exact": true
+    },
+    {
+     "code": "871772009",
+     "exact": true
+    },
+    {
+     "code": "1003499009",
+     "exact": true
+    },
+    {
+     "code": "30041000234101",
+     "exact": true
+    },
+    {
+     "code": "2261000221104",
+     "exact": true
+    },
+    {
+     "code": "2211000221102",
+     "exact": true
+    },
+    {
+     "code": "1181000221105",
+     "exact": true
+    },
+    {
+     "code": "871768005",
+     "exact": true
+    },
+    {
+     "code": "836377006",
+     "exact": true
+    },
+    {
+     "code": "1397103008",
+     "exact": true
+    },
+    {
+     "code": "1397308007",
+     "exact": true
+    },
+    {
+     "code": "1010313002",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "162",
+   "name": "Meningococcal B, recombinant",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1981000221108",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "163",
+   "name": "Meningococcal B, OMV",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1981000221108",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "164",
+   "name": "meningococcal B, unspecified",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1981000221108",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "165",
+   "name": "HPV9",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "1209197008",
+     "exact": true
+    },
+    {
+     "code": "911000221103",
+     "exact": false
+    },
+    {
+     "code": "836379009",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "166",
+   "name": "influenza, intradermal, quadrivalent, preservative free",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1119279002",
+     "exact": true
+    },
+    {
+     "code": "1157356006",
+     "exact": true
+    },
+    {
+     "code": "1162629006",
+     "exact": true
+    },
+    {
+     "code": "871772009",
+     "exact": true
+    },
+    {
+     "code": "1003499009",
+     "exact": true
+    },
+    {
+     "code": "30041000234101",
+     "exact": true
+    },
+    {
+     "code": "2261000221104",
+     "exact": true
+    },
+    {
+     "code": "2211000221102",
+     "exact": true
+    },
+    {
+     "code": "1181000221105",
+     "exact": true
+    },
+    {
+     "code": "871768005",
+     "exact": true
+    },
+    {
+     "code": "836377006",
+     "exact": true
+    },
+    {
+     "code": "1397103008",
+     "exact": true
+    },
+    {
+     "code": "1397308007",
+     "exact": true
+    },
+    {
+     "code": "1010313002",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "167",
+   "name": "meningococcal, unknown serogroups",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1397266006",
+     "exact": true
+    },
+    {
+     "code": "1396376000",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "168",
+   "name": "Influenza, adjuvanted, trivalent, PF",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1119279002",
+     "exact": true
+    },
+    {
+     "code": "1157356006",
+     "exact": true
+    },
+    {
+     "code": "1162629006",
+     "exact": true
+    },
+    {
+     "code": "871772009",
+     "exact": true
+    },
+    {
+     "code": "1003499009",
+     "exact": true
+    },
+    {
+     "code": "30041000234101",
+     "exact": true
+    },
+    {
+     "code": "2261000221104",
+     "exact": true
+    },
+    {
+     "code": "2211000221102",
+     "exact": true
+    },
+    {
+     "code": "1181000221105",
+     "exact": true
+    },
+    {
+     "code": "871768005",
+     "exact": true
+    },
+    {
+     "code": "836377006",
+     "exact": true
+    },
+    {
+     "code": "1397103008",
+     "exact": true
+    },
+    {
+     "code": "1397308007",
+     "exact": true
+    },
+    {
+     "code": "1010313002",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "169",
+   "name": "Hep A, live attenuated",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "865997008",
+     "exact": false
+    },
+    {
+     "code": "871750007",
+     "exact": false
+    },
+    {
+     "code": "871751006",
+     "exact": false
+    },
+    {
+     "code": "836375003",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "170",
+   "name": "DTAP/IPV/HIB - non-US",
+   "specificity": 3,
+   "products": [
+    {
+     "code": "2091000221104",
+     "exact": false
+    },
+    {
+     "code": "871888001",
+     "exact": false
+    },
+    {
+     "code": "871887006",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "171",
+   "name": "Influenza, MDCK, quadrivalent, PF",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1119279002",
+     "exact": true
+    },
+    {
+     "code": "1157356006",
+     "exact": true
+    },
+    {
+     "code": "1162629006",
+     "exact": true
+    },
+    {
+     "code": "871772009",
+     "exact": true
+    },
+    {
+     "code": "1003499009",
+     "exact": true
+    },
+    {
+     "code": "30041000234101",
+     "exact": true
+    },
+    {
+     "code": "2261000221104",
+     "exact": true
+    },
+    {
+     "code": "2211000221102",
+     "exact": true
+    },
+    {
+     "code": "1181000221105",
+     "exact": true
+    },
+    {
+     "code": "871768005",
+     "exact": true
+    },
+    {
+     "code": "836377006",
+     "exact": true
+    },
+    {
+     "code": "1397103008",
+     "exact": true
+    },
+    {
+     "code": "1397308007",
+     "exact": true
+    },
+    {
+     "code": "1010313002",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "172",
+   "name": "cholera, WC-rBS",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1362134008",
+     "exact": true
+    },
+    {
+     "code": "1001000221103",
+     "exact": true
+    },
+    {
+     "code": "1011000221100",
+     "exact": true
+    },
+    {
+     "code": "991000221105",
+     "exact": true
+    },
+    {
+     "code": "2181000221101",
+     "exact": true
+    },
+    {
+     "code": "836383009",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "173",
+   "name": "cholera, BivWC",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1362134008",
+     "exact": true
+    },
+    {
+     "code": "1001000221103",
+     "exact": true
+    },
+    {
+     "code": "1011000221100",
+     "exact": true
+    },
+    {
+     "code": "991000221105",
+     "exact": true
+    },
+    {
+     "code": "2181000221101",
+     "exact": true
+    },
+    {
+     "code": "836383009",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "174",
+   "name": "cholera, live attenuated",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "1011000221100",
+     "exact": true
+    },
+    {
+     "code": "991000221105",
+     "exact": false
+    },
+    {
+     "code": "2181000221101",
+     "exact": false
+    },
+    {
+     "code": "836383009",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "175",
+   "name": "Rabies - IM Diploid cell culture",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "2201000221100",
+     "exact": true
+    },
+    {
+     "code": "2191000221103",
+     "exact": true
+    },
+    {
+     "code": "871726005",
+     "exact": true
+    },
+    {
+     "code": "836393002",
+     "exact": true
+    },
+    {
+     "code": "1131000221109",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "176",
+   "name": "Rabies - IM fibroblast culture",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "2201000221100",
+     "exact": true
+    },
+    {
+     "code": "2191000221103",
+     "exact": true
+    },
+    {
+     "code": "871726005",
+     "exact": true
+    },
+    {
+     "code": "836393002",
+     "exact": true
+    },
+    {
+     "code": "1131000221109",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "177",
+   "name": "pneumococcal conjugate PCV10",
+   "specificity": 3,
+   "products": [
+    {
+     "code": "1052330009",
+     "exact": true
+    },
+    {
+     "code": "981000221107",
+     "exact": false
+    },
+    {
+     "code": "836398006",
+     "exact": false
+    },
+    {
+     "code": "1801000221105",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "178",
+   "name": "OPV bivalent",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1051000221104",
+     "exact": true
+    },
+    {
+     "code": "871739009",
+     "exact": false
+    },
+    {
+     "code": "1031000221108",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "179",
+   "name": "OPV ,monovalent, unspecified",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "1397313006",
+     "exact": true
+    },
+    {
+     "code": "1051000221104",
+     "exact": true
+    },
+    {
+     "code": "871739009",
+     "exact": false
+    },
+    {
+     "code": "1031000221108",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "182",
+   "name": "OPV, Unspecified",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "1397313006",
+     "exact": true
+    },
+    {
+     "code": "1051000221104",
+     "exact": true
+    },
+    {
+     "code": "871739009",
+     "exact": false
+    },
+    {
+     "code": "1031000221108",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "183",
+   "name": "Yellow fever vaccine - alt",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1121000221106",
+     "exact": true
+    },
+    {
+     "code": "871717007",
+     "exact": true
+    },
+    {
+     "code": "836385002",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "184",
+   "name": "Yellow fever, unspecified formulation",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1121000221106",
+     "exact": true
+    },
+    {
+     "code": "871717007",
+     "exact": true
+    },
+    {
+     "code": "836385002",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "185",
+   "name": "Influenza, recombinant, quadrivalent, PF",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1119279002",
+     "exact": false
+    },
+    {
+     "code": "1157356006",
+     "exact": false
+    },
+    {
+     "code": "1162629006",
+     "exact": false
+    },
+    {
+     "code": "871772009",
+     "exact": false
+    },
+    {
+     "code": "1003499009",
+     "exact": false
+    },
+    {
+     "code": "30041000234101",
+     "exact": false
+    },
+    {
+     "code": "2261000221104",
+     "exact": false
+    },
+    {
+     "code": "2211000221102",
+     "exact": false
+    },
+    {
+     "code": "1181000221105",
+     "exact": false
+    },
+    {
+     "code": "871768005",
+     "exact": false
+    },
+    {
+     "code": "836377006",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "186",
+   "name": "Influenza, MDCK, quadrivalent, preservative",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1119279002",
+     "exact": true
+    },
+    {
+     "code": "1157356006",
+     "exact": true
+    },
+    {
+     "code": "1162629006",
+     "exact": true
+    },
+    {
+     "code": "871772009",
+     "exact": true
+    },
+    {
+     "code": "1003499009",
+     "exact": true
+    },
+    {
+     "code": "30041000234101",
+     "exact": true
+    },
+    {
+     "code": "2261000221104",
+     "exact": true
+    },
+    {
+     "code": "2211000221102",
+     "exact": true
+    },
+    {
+     "code": "1181000221105",
+     "exact": true
+    },
+    {
+     "code": "871768005",
+     "exact": true
+    },
+    {
+     "code": "836377006",
+     "exact": true
+    },
+    {
+     "code": "1397103008",
+     "exact": true
+    },
+    {
+     "code": "1397308007",
+     "exact": true
+    },
+    {
+     "code": "1010313002",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "187",
+   "name": "zoster recombinant",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1156183006",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "188",
+   "name": "zoster, unspecified formulation",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1156183006",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "189",
+   "name": "Hep B, adjuvanted",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "1296678009",
+     "exact": true
+    },
+    {
+     "code": "1296677004",
+     "exact": true
+    },
+    {
+     "code": "1296676008",
+     "exact": true
+    },
+    {
+     "code": "1304283008",
+     "exact": true
+    },
+    {
+     "code": "871925000",
+     "exact": true
+    },
+    {
+     "code": "1296864005",
+     "exact": true
+    },
+    {
+     "code": "871822003",
+     "exact": false
+    },
+    {
+     "code": "836374004",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "190",
+   "name": "Typhoid conjugate vaccine (TCV)",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1399557000",
+     "exact": false
+    },
+    {
+     "code": "961000221100",
+     "exact": false
+    },
+    {
+     "code": "836390004",
+     "exact": false
+    },
+    {
+     "code": "871755002",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "191",
+   "name": "meningococcal A polysaccharide",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "1061000221102",
+     "exact": true
+    },
+    {
+     "code": "52821000087108",
+     "exact": true
+    },
+    {
+     "code": "1382083004",
+     "exact": true
+    },
+    {
+     "code": "871916006",
+     "exact": true
+    },
+    {
+     "code": "1971000221105",
+     "exact": true
+    },
+    {
+     "code": "951000221102",
+     "exact": true
+    },
+    {
+     "code": "921000221108",
+     "exact": false
+    },
+    {
+     "code": "836401009",
+     "exact": false
+    },
+    {
+     "code": "871871008",
+     "exact": false
+    },
+    {
+     "code": "1252690003",
+     "exact": false
+    },
+    {
+     "code": "871873006",
+     "exact": false
+    },
+    {
+     "code": "871866001",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "192",
+   "name": "meningococcal AC polysaccharide",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "1061000221102",
+     "exact": true
+    },
+    {
+     "code": "52821000087108",
+     "exact": true
+    },
+    {
+     "code": "1382083004",
+     "exact": true
+    },
+    {
+     "code": "871916006",
+     "exact": true
+    },
+    {
+     "code": "1971000221105",
+     "exact": true
+    },
+    {
+     "code": "951000221102",
+     "exact": true
+    },
+    {
+     "code": "921000221108",
+     "exact": false
+    },
+    {
+     "code": "836401009",
+     "exact": false
+    },
+    {
+     "code": "871871008",
+     "exact": false
+    },
+    {
+     "code": "1252690003",
+     "exact": false
+    },
+    {
+     "code": "871873006",
+     "exact": false
+    },
+    {
+     "code": "871866001",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "193",
+   "name": "Hep A-Hep B, pediatric/adolescent",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "121000221105",
+     "exact": true
+    },
+    {
+     "code": "1296753004",
+     "exact": true
+    },
+    {
+     "code": "871803007",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "194",
+   "name": "Influenza, Southern Hemisphere, unspecified formulation",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1119279002",
+     "exact": true
+    },
+    {
+     "code": "1157356006",
+     "exact": true
+    },
+    {
+     "code": "1162629006",
+     "exact": true
+    },
+    {
+     "code": "871772009",
+     "exact": true
+    },
+    {
+     "code": "1003499009",
+     "exact": true
+    },
+    {
+     "code": "30041000234101",
+     "exact": true
+    },
+    {
+     "code": "2261000221104",
+     "exact": true
+    },
+    {
+     "code": "2211000221102",
+     "exact": true
+    },
+    {
+     "code": "1181000221105",
+     "exact": true
+    },
+    {
+     "code": "871768005",
+     "exact": true
+    },
+    {
+     "code": "836377006",
+     "exact": true
+    },
+    {
+     "code": "1397103008",
+     "exact": true
+    },
+    {
+     "code": "1397308007",
+     "exact": true
+    },
+    {
+     "code": "1010313002",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "195",
+   "name": "DT, IPV adsorbed",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "871837004",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "196",
+   "name": "Td, adsorbed, preservative free, adult use, Lf unspecified",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "2031000221103",
+     "exact": true
+    },
+    {
+     "code": "871827009",
+     "exact": true
+    },
+    {
+     "code": "871826000",
+     "exact": false
+    },
+    {
+     "code": "775641005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "197",
+   "name": "Influenza, high-dose, quadrivalent, PF",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1119279002",
+     "exact": true
+    },
+    {
+     "code": "1157356006",
+     "exact": true
+    },
+    {
+     "code": "1162629006",
+     "exact": true
+    },
+    {
+     "code": "871772009",
+     "exact": true
+    },
+    {
+     "code": "1003499009",
+     "exact": true
+    },
+    {
+     "code": "30041000234101",
+     "exact": true
+    },
+    {
+     "code": "2261000221104",
+     "exact": true
+    },
+    {
+     "code": "2211000221102",
+     "exact": true
+    },
+    {
+     "code": "1181000221105",
+     "exact": true
+    },
+    {
+     "code": "871768005",
+     "exact": true
+    },
+    {
+     "code": "836377006",
+     "exact": true
+    },
+    {
+     "code": "1397103008",
+     "exact": true
+    },
+    {
+     "code": "1397308007",
+     "exact": true
+    },
+    {
+     "code": "1010313002",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "198",
+   "name": "DTP-HepB-Hib Pentavalent Non-US",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "871886002",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "200",
+   "name": "Influenza, Southern Hemisphere, pediatric, preservative free",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1119279002",
+     "exact": true
+    },
+    {
+     "code": "1157356006",
+     "exact": true
+    },
+    {
+     "code": "1162629006",
+     "exact": true
+    },
+    {
+     "code": "871772009",
+     "exact": true
+    },
+    {
+     "code": "1003499009",
+     "exact": true
+    },
+    {
+     "code": "30041000234101",
+     "exact": true
+    },
+    {
+     "code": "2261000221104",
+     "exact": true
+    },
+    {
+     "code": "2211000221102",
+     "exact": true
+    },
+    {
+     "code": "1181000221105",
+     "exact": true
+    },
+    {
+     "code": "871768005",
+     "exact": true
+    },
+    {
+     "code": "836377006",
+     "exact": true
+    },
+    {
+     "code": "1397103008",
+     "exact": true
+    },
+    {
+     "code": "1397308007",
+     "exact": true
+    },
+    {
+     "code": "1010313002",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "201",
+   "name": "Influenza, Southern Hemisphere, preservative free",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1119279002",
+     "exact": true
+    },
+    {
+     "code": "1157356006",
+     "exact": true
+    },
+    {
+     "code": "1162629006",
+     "exact": true
+    },
+    {
+     "code": "871772009",
+     "exact": true
+    },
+    {
+     "code": "1003499009",
+     "exact": true
+    },
+    {
+     "code": "30041000234101",
+     "exact": true
+    },
+    {
+     "code": "2261000221104",
+     "exact": true
+    },
+    {
+     "code": "2211000221102",
+     "exact": true
+    },
+    {
+     "code": "1181000221105",
+     "exact": true
+    },
+    {
+     "code": "871768005",
+     "exact": true
+    },
+    {
+     "code": "836377006",
+     "exact": true
+    },
+    {
+     "code": "1397103008",
+     "exact": true
+    },
+    {
+     "code": "1397308007",
+     "exact": true
+    },
+    {
+     "code": "1010313002",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "202",
+   "name": "Influenza, Southern Hemisphere, quadrivalent, with preservative",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1119279002",
+     "exact": true
+    },
+    {
+     "code": "1157356006",
+     "exact": true
+    },
+    {
+     "code": "1162629006",
+     "exact": true
+    },
+    {
+     "code": "871772009",
+     "exact": true
+    },
+    {
+     "code": "1003499009",
+     "exact": true
+    },
+    {
+     "code": "30041000234101",
+     "exact": true
+    },
+    {
+     "code": "2261000221104",
+     "exact": true
+    },
+    {
+     "code": "2211000221102",
+     "exact": true
+    },
+    {
+     "code": "1181000221105",
+     "exact": true
+    },
+    {
+     "code": "871768005",
+     "exact": true
+    },
+    {
+     "code": "836377006",
+     "exact": true
+    },
+    {
+     "code": "1397103008",
+     "exact": true
+    },
+    {
+     "code": "1397308007",
+     "exact": true
+    },
+    {
+     "code": "1010313002",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "203",
+   "name": "Meningococcal Polysaccharide groups A, C, Y, W-135 TT Conjugate",
+   "specificity": 3,
+   "products": [
+    {
+     "code": "871916006",
+     "exact": true
+    },
+    {
+     "code": "1971000221105",
+     "exact": true
+    },
+    {
+     "code": "921000221108",
+     "exact": false
+    },
+    {
+     "code": "836401009",
+     "exact": false
+    },
+    {
+     "code": "1061000221102",
+     "exact": false
+    },
+    {
+     "code": "871871008",
+     "exact": false
+    },
+    {
+     "code": "871873006",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "204",
+   "name": "Ebola Zaire Vaccine, Live",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "45891000087103",
+     "exact": true
+    },
+    {
+     "code": "871721000",
+     "exact": false
+    },
+    {
+     "code": "836421005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "205",
+   "name": "Influenza, adjuvanted, quadrivalent, PF",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1119279002",
+     "exact": true
+    },
+    {
+     "code": "1157356006",
+     "exact": true
+    },
+    {
+     "code": "1162629006",
+     "exact": true
+    },
+    {
+     "code": "871772009",
+     "exact": true
+    },
+    {
+     "code": "1003499009",
+     "exact": true
+    },
+    {
+     "code": "30041000234101",
+     "exact": true
+    },
+    {
+     "code": "2261000221104",
+     "exact": true
+    },
+    {
+     "code": "2211000221102",
+     "exact": true
+    },
+    {
+     "code": "1181000221105",
+     "exact": true
+    },
+    {
+     "code": "871768005",
+     "exact": true
+    },
+    {
+     "code": "836377006",
+     "exact": true
+    },
+    {
+     "code": "1397103008",
+     "exact": true
+    },
+    {
+     "code": "1397308007",
+     "exact": true
+    },
+    {
+     "code": "1010313002",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "206",
+   "name": "vaccinia - smallpox mpox vaccine live, PF",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "1269346004",
+     "exact": true
+    },
+    {
+     "code": "1293025000",
+     "exact": false
+    },
+    {
+     "code": "871727001",
+     "exact": false
+    },
+    {
+     "code": "836389008",
+     "exact": false
+    },
+    {
+     "code": "1290625002",
+     "exact": false
+    },
+    {
+     "code": "1290624003",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "207",
+   "name": "COVID-19, mRNA, LNP-S, PF, 100 mcg/0.5 mL dose",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": false
+    },
+    {
+     "code": "1119305005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "208",
+   "name": "COVID-19, mRNA, LNP-S, PF, 30 mcg/0.3 mL dose",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": false
+    },
+    {
+     "code": "1119305005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "210",
+   "name": "COVID-19 vaccine, vector-nr, rS-ChAdOx1, PF, 0.5 mL",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "29061000087103",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": false
+    },
+    {
+     "code": "1119305005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "211",
+   "name": "COVID-19 vaccine, Subunit, rS-nanoparticle+Matrix-M1 Adjuvant, PF, 0.5 mL",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1162643001",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": false
+    },
+    {
+     "code": "1119305005",
+     "exact": false
+    },
+    {
+     "code": "30141000087107",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "212",
+   "name": "SARS-COV-2 (COVID-19) vaccine, vector non-replicating, recombinant spike protein-Ad26, preservative free, 0.5 mL",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "29061000087103",
+     "exact": false
+    },
+    {
+     "code": "28531000087107",
+     "exact": false
+    },
+    {
+     "code": "1119305005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "213",
+   "name": "SARS-COV-2 (COVID-19), vaccine Unspecified Formulation",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "29061000087103",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": true
+    },
+    {
+     "code": "1157024006",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119305005",
+     "exact": true
+    },
+    {
+     "code": "1187593009",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "1162643001",
+     "exact": true
+    },
+    {
+     "code": "30141000087107",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "214",
+   "name": "Ebola, Unspecified",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "871721000",
+     "exact": true
+    },
+    {
+     "code": "836421005",
+     "exact": true
+    },
+    {
+     "code": "45891000087103",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "215",
+   "name": "Pneumococcal conjugate PCV 15",
+   "specificity": 3,
+   "products": [
+    {
+     "code": "1252708008",
+     "exact": true
+    },
+    {
+     "code": "981000221107",
+     "exact": false
+    },
+    {
+     "code": "836398006",
+     "exact": false
+    },
+    {
+     "code": "1801000221105",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "216",
+   "name": "Pneumococcal conjugate PCV 20",
+   "specificity": 3,
+   "products": [
+    {
+     "code": "1252709000",
+     "exact": true
+    },
+    {
+     "code": "981000221107",
+     "exact": false
+    },
+    {
+     "code": "836398006",
+     "exact": false
+    },
+    {
+     "code": "1801000221105",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "217",
+   "name": "COVID-19, mRNA, LNP-S, PF, 30 mcg/0.3 mL dose, tris-sucrose",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": false
+    },
+    {
+     "code": "1119305005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "218",
+   "name": "COVID-19, mRNA, LNP-S, PF, 10 mcg/0.2 mL dose, tris-sucrose",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": false
+    },
+    {
+     "code": "1119305005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "219",
+   "name": "COVID-19, mRNA, LNP-S, PF, 3 mcg/0.2 mL dose, tris-sucrose",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": false
+    },
+    {
+     "code": "1119305005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "220",
+   "name": "HepB recombinant, 3-antigen, Al(OH)3",
+   "specificity": 3,
+   "products": [
+    {
+     "code": "1296678009",
+     "exact": true
+    },
+    {
+     "code": "1296676008",
+     "exact": false
+    },
+    {
+     "code": "1304283008",
+     "exact": false
+    },
+    {
+     "code": "871925000",
+     "exact": false
+    },
+    {
+     "code": "871822003",
+     "exact": false
+    },
+    {
+     "code": "836374004",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "221",
+   "name": "COVID-19, mRNA, LNP-S, PF, 50 mcg/0.5 mL dose",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": false
+    },
+    {
+     "code": "1119305005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "222",
+   "name": "Tick-borne encephalitis, unspecified",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1287338003",
+     "exact": true
+    },
+    {
+     "code": "871719005",
+     "exact": true
+    },
+    {
+     "code": "836403007",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "223",
+   "name": "Tick-borne encephalitis, inactivated, PF, 0.25mL",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "1287338003",
+     "exact": false
+    },
+    {
+     "code": "871719005",
+     "exact": false
+    },
+    {
+     "code": "836403007",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "224",
+   "name": "Tick-borne encephalitis, inactivated, PF, 0.5mL",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "1287338003",
+     "exact": false
+    },
+    {
+     "code": "871719005",
+     "exact": false
+    },
+    {
+     "code": "836403007",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "227",
+   "name": "COVID-19, mRNA, LNP-S, PF, pediatric 50 mcg/0.5 mL dose",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": false
+    },
+    {
+     "code": "1119305005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "228",
+   "name": "COVID-19, mRNA, LNP-S, PF, pediatric 25 mcg/0.25 mL dose",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": false
+    },
+    {
+     "code": "1119305005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "229",
+   "name": "COVID-19, mRNA, LNP-S, bivalent, PF, 50 mcg/0.5 mL or 25 mcg/0.25 mL dose",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": false
+    },
+    {
+     "code": "1119305005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "230",
+   "name": "COVID-19, mRNA, LNP-S, bivalent, PF, 10 mcg/0.2 mL",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": false
+    },
+    {
+     "code": "1119305005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "231",
+   "name": "influenza, Southern Hemisphere, high-dose, quadrivalent",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1119279002",
+     "exact": true
+    },
+    {
+     "code": "1157356006",
+     "exact": true
+    },
+    {
+     "code": "1162629006",
+     "exact": true
+    },
+    {
+     "code": "871772009",
+     "exact": true
+    },
+    {
+     "code": "1003499009",
+     "exact": true
+    },
+    {
+     "code": "30041000234101",
+     "exact": true
+    },
+    {
+     "code": "2261000221104",
+     "exact": true
+    },
+    {
+     "code": "2211000221102",
+     "exact": true
+    },
+    {
+     "code": "1181000221105",
+     "exact": true
+    },
+    {
+     "code": "871768005",
+     "exact": true
+    },
+    {
+     "code": "836377006",
+     "exact": true
+    },
+    {
+     "code": "1397103008",
+     "exact": true
+    },
+    {
+     "code": "1397308007",
+     "exact": true
+    },
+    {
+     "code": "1010313002",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "300",
+   "name": "COVID-19, mRNA, LNP-S, bivalent, PF, 30 mcg/0.3 mL dose",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": false
+    },
+    {
+     "code": "1119305005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "301",
+   "name": "COVID-19, mRNA, LNP-S, bivalent, PF, 10 mcg/0.2 mL dose",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": false
+    },
+    {
+     "code": "1119305005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "302",
+   "name": "COVID-19, mRNA, LNP-S, bivalent, PF, 3 mcg/0.2 mL dose",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": false
+    },
+    {
+     "code": "1119305005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "303",
+   "name": "RSV, recombinant, protein subunit RSVpreF, adjuvant reconstituted, 0.5 mL, PF",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "51311000087100",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "304",
+   "name": "Respiratory syncytial virus (RSV), unspecified",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1397320004",
+     "exact": true
+    },
+    {
+     "code": "51311000087100",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "305",
+   "name": "RSV, bivalent, protein subunit RSVpreF, diluent reconstituted, 0.5 mL, PF",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "51311000087100",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "306",
+   "name": "RSV, mAb, nirsevimab-alip, 0.5 mL, neonate to 24 months",
+   "specificity": 1,
+   "products": []
+  },
+  {
+   "cvx": "307",
+   "name": "RSV, mAb, nirsevimab-alip, 1.0 mL, neonate to 24 months",
+   "specificity": 1,
+   "products": []
+  },
+  {
+   "cvx": "308",
+   "name": "COVID-19, mRNA, LNP-S, PF, tris-sucrose, 3 mcg/0.3 mL",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": false
+    },
+    {
+     "code": "1119305005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "309",
+   "name": "COVID-19, mRNA, LNP-S, PF, tris-sucrose, 30 mcg/0.3 mL",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": false
+    },
+    {
+     "code": "1119305005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "310",
+   "name": "COVID-19, mRNA, LNP-S, PF, tris-sucrose, 10 mcg/0.3 mL",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": false
+    },
+    {
+     "code": "1119305005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "311",
+   "name": "COVID-19, mRNA, LNP-S, PF, 25 mcg/0.25 mL",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": false
+    },
+    {
+     "code": "1119305005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "312",
+   "name": "COVID-19, mRNA, LNP-S, PF, 50 mcg/0.5 mL",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": false
+    },
+    {
+     "code": "1119305005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "313",
+   "name": "COVID-19, subunit, rS-nanoparticle, adjuvanted, PF, 5 mcg/0.5 mL",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1162643001",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": false
+    },
+    {
+     "code": "1119305005",
+     "exact": false
+    },
+    {
+     "code": "30141000087107",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "314",
+   "name": "Respiratory syncytial virus (RSV) vaccine, unspecified",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1397320004",
+     "exact": true
+    },
+    {
+     "code": "51311000087100",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "315",
+   "name": "Respiratory syncytial virus (RSV) monoclonal antibody (MAB), unspecified",
+   "specificity": 1,
+   "products": []
+  },
+  {
+   "cvx": "316",
+   "name": "meningococcal polysaccharide (MenACWY-TT conjugate), (MenB), PF",
+   "specificity": 3,
+   "products": [
+    {
+     "code": "1397266006",
+     "exact": false
+    },
+    {
+     "code": "1396376000",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "317",
+   "name": "Chikungunya live attenuated vaccine, 0.5 mL, PF",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "1345036005",
+     "exact": true
+    },
+    {
+     "code": "1345202008",
+     "exact": false
+    },
+    {
+     "code": "1345042009",
+     "exact": false
+    },
+    {
+     "code": "1401866006",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "320",
+   "name": "Influenza, MDCK, trivalent, preservative",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1119279002",
+     "exact": true
+    },
+    {
+     "code": "1157356006",
+     "exact": true
+    },
+    {
+     "code": "1162629006",
+     "exact": true
+    },
+    {
+     "code": "871772009",
+     "exact": true
+    },
+    {
+     "code": "1003499009",
+     "exact": true
+    },
+    {
+     "code": "30041000234101",
+     "exact": true
+    },
+    {
+     "code": "2261000221104",
+     "exact": true
+    },
+    {
+     "code": "2211000221102",
+     "exact": true
+    },
+    {
+     "code": "1181000221105",
+     "exact": true
+    },
+    {
+     "code": "871768005",
+     "exact": true
+    },
+    {
+     "code": "836377006",
+     "exact": true
+    },
+    {
+     "code": "1397103008",
+     "exact": true
+    },
+    {
+     "code": "1397308007",
+     "exact": true
+    },
+    {
+     "code": "1010313002",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "324",
+   "name": "Poliovirus, inactivated, fractional-dose (fIPV)",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "871740006",
+     "exact": true
+    },
+    {
+     "code": "871739009",
+     "exact": false
+    },
+    {
+     "code": "1031000221108",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "325",
+   "name": "Vaccinia (smallpox, mpox), unspecified",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1269346004",
+     "exact": true
+    },
+    {
+     "code": "1293025000",
+     "exact": true
+    },
+    {
+     "code": "871727001",
+     "exact": true
+    },
+    {
+     "code": "836389008",
+     "exact": true
+    },
+    {
+     "code": "1290625002",
+     "exact": true
+    },
+    {
+     "code": "1290624003",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "326",
+   "name": "RSV, mRNA, injectable, PF",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1397320004",
+     "exact": true
+    },
+    {
+     "code": "51311000087100",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "327",
+   "name": "Pneumococcal conjugate PCV 21",
+   "specificity": 3,
+   "products": [
+    {
+     "code": "1360050007",
+     "exact": true
+    },
+    {
+     "code": "981000221107",
+     "exact": false
+    },
+    {
+     "code": "836398006",
+     "exact": false
+    },
+    {
+     "code": "1801000221105",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "328",
+   "name": "Meningococcal oligosaccharide (MenACWY), (MenB), PF",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "1397266006",
+     "exact": false
+    },
+    {
+     "code": "1396376000",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "329",
+   "name": "Chikungunya, VLP, recombinant, 0.8 mL, PF",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1345202008",
+     "exact": false
+    },
+    {
+     "code": "1345042009",
+     "exact": false
+    },
+    {
+     "code": "1401866006",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "330",
+   "name": "Dengue Fever, Unspecified",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "871720004",
+     "exact": true
+    },
+    {
+     "code": "840563003",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "331",
+   "name": "Influenza, Southern Hemisphere, trivalent, PF",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1119279002",
+     "exact": true
+    },
+    {
+     "code": "1157356006",
+     "exact": true
+    },
+    {
+     "code": "1162629006",
+     "exact": true
+    },
+    {
+     "code": "871772009",
+     "exact": true
+    },
+    {
+     "code": "1003499009",
+     "exact": true
+    },
+    {
+     "code": "30041000234101",
+     "exact": true
+    },
+    {
+     "code": "2261000221104",
+     "exact": true
+    },
+    {
+     "code": "2211000221102",
+     "exact": true
+    },
+    {
+     "code": "1181000221105",
+     "exact": true
+    },
+    {
+     "code": "871768005",
+     "exact": true
+    },
+    {
+     "code": "836377006",
+     "exact": true
+    },
+    {
+     "code": "1397103008",
+     "exact": true
+    },
+    {
+     "code": "1397308007",
+     "exact": true
+    },
+    {
+     "code": "1010313002",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "332",
+   "name": "RSV, mAb, clesrovimab-cfor, 0.7 mL, neonate and infant, PF",
+   "specificity": 1,
+   "products": []
+  },
+  {
+   "cvx": "333",
+   "name": "Influenza, live, trivalent, intranasal, self/caregiver admin, PF",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "1010313002",
+     "exact": true
+    },
+    {
+     "code": "1157356006",
+     "exact": false
+    },
+    {
+     "code": "1162629006",
+     "exact": false
+    },
+    {
+     "code": "871772009",
+     "exact": false
+    },
+    {
+     "code": "1003499009",
+     "exact": false
+    },
+    {
+     "code": "30041000234101",
+     "exact": false
+    },
+    {
+     "code": "2261000221104",
+     "exact": false
+    },
+    {
+     "code": "2211000221102",
+     "exact": false
+    },
+    {
+     "code": "1181000221105",
+     "exact": false
+    },
+    {
+     "code": "871768005",
+     "exact": false
+    },
+    {
+     "code": "836377006",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "334",
+   "name": "COVID-19, mRNA, LNP-S, PF, 10 mcg/0.2 mL",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": false
+    },
+    {
+     "code": "1119305005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "337",
+   "name": "Influenza, Southern Hemisphere, high-dose, trivalent, PF",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1119279002",
+     "exact": true
+    },
+    {
+     "code": "1157356006",
+     "exact": true
+    },
+    {
+     "code": "1162629006",
+     "exact": true
+    },
+    {
+     "code": "871772009",
+     "exact": true
+    },
+    {
+     "code": "1003499009",
+     "exact": true
+    },
+    {
+     "code": "30041000234101",
+     "exact": true
+    },
+    {
+     "code": "2261000221104",
+     "exact": true
+    },
+    {
+     "code": "2211000221102",
+     "exact": true
+    },
+    {
+     "code": "1181000221105",
+     "exact": true
+    },
+    {
+     "code": "871768005",
+     "exact": true
+    },
+    {
+     "code": "836377006",
+     "exact": true
+    },
+    {
+     "code": "1397103008",
+     "exact": true
+    },
+    {
+     "code": "1397308007",
+     "exact": true
+    },
+    {
+     "code": "1010313002",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "338",
+   "name": "Influenza, mRNA, trivalent, PF",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1397103008",
+     "exact": true
+    },
+    {
+     "code": "1397308007",
+     "exact": true
+    },
+    {
+     "code": "1119279002",
+     "exact": false
+    },
+    {
+     "code": "1157356006",
+     "exact": false
+    },
+    {
+     "code": "1162629006",
+     "exact": false
+    },
+    {
+     "code": "871772009",
+     "exact": false
+    },
+    {
+     "code": "1003499009",
+     "exact": false
+    },
+    {
+     "code": "30041000234101",
+     "exact": false
+    },
+    {
+     "code": "2261000221104",
+     "exact": false
+    },
+    {
+     "code": "2211000221102",
+     "exact": false
+    },
+    {
+     "code": "1181000221105",
+     "exact": false
+    },
+    {
+     "code": "871768005",
+     "exact": false
+    },
+    {
+     "code": "836377006",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "500",
+   "name": "COVID-19 Non-US Vaccine, Product Unknown",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "29061000087103",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": true
+    },
+    {
+     "code": "1157024006",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119305005",
+     "exact": true
+    },
+    {
+     "code": "1187593009",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "1162643001",
+     "exact": true
+    },
+    {
+     "code": "30141000087107",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "501",
+   "name": "COVID-19 IV Non-US Vaccine (QAZCOVID-IN)",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "29061000087103",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": true
+    },
+    {
+     "code": "1157024006",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119305005",
+     "exact": true
+    },
+    {
+     "code": "1187593009",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "1162643001",
+     "exact": true
+    },
+    {
+     "code": "30141000087107",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "502",
+   "name": "COVID-19 IV Non-US Vaccine (COVAXIN)",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "29061000087103",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": true
+    },
+    {
+     "code": "1157024006",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119305005",
+     "exact": true
+    },
+    {
+     "code": "1187593009",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "1162643001",
+     "exact": true
+    },
+    {
+     "code": "30141000087107",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "503",
+   "name": "COVID-19 LAV Non-US Vaccine (COVIVAC)",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "29061000087103",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": true
+    },
+    {
+     "code": "1157024006",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119305005",
+     "exact": true
+    },
+    {
+     "code": "1187593009",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "1162643001",
+     "exact": true
+    },
+    {
+     "code": "30141000087107",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "504",
+   "name": "COVID-19 VVnr Non-US Vaccine (Sputnik Light)",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "29061000087103",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": true
+    },
+    {
+     "code": "1157024006",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119305005",
+     "exact": true
+    },
+    {
+     "code": "1187593009",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "1162643001",
+     "exact": true
+    },
+    {
+     "code": "30141000087107",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "505",
+   "name": "COVID-19 VVnr Non-US Vaccine (Sputnik V)",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "29061000087103",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": true
+    },
+    {
+     "code": "1157024006",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119305005",
+     "exact": true
+    },
+    {
+     "code": "1187593009",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "1162643001",
+     "exact": true
+    },
+    {
+     "code": "30141000087107",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "506",
+   "name": "COVID-19 VVnr Non-US Vaccine (CanSino Biological Inc./Beijing Institute of Biotechnology)",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "29061000087103",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": true
+    },
+    {
+     "code": "1157024006",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119305005",
+     "exact": true
+    },
+    {
+     "code": "1187593009",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "1162643001",
+     "exact": true
+    },
+    {
+     "code": "30141000087107",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "507",
+   "name": "COVID-19 PS Non-US Vaccine (Anhui Zhifei Longcom Biopharmaceutical + Institute of Microbiology Chinese academy of Sciences)",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "29061000087103",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": true
+    },
+    {
+     "code": "1157024006",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119305005",
+     "exact": true
+    },
+    {
+     "code": "1187593009",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "1162643001",
+     "exact": true
+    },
+    {
+     "code": "30141000087107",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "508",
+   "name": "COVID-19 PS Non-US Vaccine (Jiangsu Province Centers for Disease Control and Prevention)",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "29061000087103",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": true
+    },
+    {
+     "code": "1157024006",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119305005",
+     "exact": true
+    },
+    {
+     "code": "1187593009",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "1162643001",
+     "exact": true
+    },
+    {
+     "code": "30141000087107",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "509",
+   "name": "COVID-19 PS Non-US Vaccine (EpiVacCorona)",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "29061000087103",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": true
+    },
+    {
+     "code": "1157024006",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119305005",
+     "exact": true
+    },
+    {
+     "code": "1187593009",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "1162643001",
+     "exact": true
+    },
+    {
+     "code": "30141000087107",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "510",
+   "name": "COVID-19 IV Non-US Vaccine (BIBP, Sinopharm)",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "29061000087103",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": true
+    },
+    {
+     "code": "1157024006",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119305005",
+     "exact": true
+    },
+    {
+     "code": "1187593009",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "1162643001",
+     "exact": true
+    },
+    {
+     "code": "30141000087107",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "511",
+   "name": "COVID-19 IV Non-US Vaccine (CoronaVac, Sinovac)",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "29061000087103",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": true
+    },
+    {
+     "code": "1157024006",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119305005",
+     "exact": true
+    },
+    {
+     "code": "1187593009",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "1162643001",
+     "exact": true
+    },
+    {
+     "code": "30141000087107",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "512",
+   "name": "COVID-19 VLP Non-US Vaccine (Medicago, Covifenz)",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "29061000087103",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": true
+    },
+    {
+     "code": "1157024006",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119305005",
+     "exact": true
+    },
+    {
+     "code": "1187593009",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "1162643001",
+     "exact": true
+    },
+    {
+     "code": "30141000087107",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "513",
+   "name": "COVID-19 PS Non-US Vaccine (Anhui Zhifei Longcom, Zifivax)",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "29061000087103",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": true
+    },
+    {
+     "code": "1157024006",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119305005",
+     "exact": true
+    },
+    {
+     "code": "1187593009",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "1162643001",
+     "exact": true
+    },
+    {
+     "code": "30141000087107",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "514",
+   "name": "COVID-19 DNA Non-US Vaccine (Zydus Cadila, ZyCoV-D)",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "29061000087103",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": true
+    },
+    {
+     "code": "1157024006",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119305005",
+     "exact": true
+    },
+    {
+     "code": "1187593009",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "1162643001",
+     "exact": true
+    },
+    {
+     "code": "30141000087107",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "515",
+   "name": "COVID-19 PS Non-US Vaccine (Medigen, MVC-COV1901)",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "29061000087103",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": true
+    },
+    {
+     "code": "1157024006",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119305005",
+     "exact": true
+    },
+    {
+     "code": "1187593009",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "1162643001",
+     "exact": true
+    },
+    {
+     "code": "30141000087107",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "516",
+   "name": "COVID-19 Inactivated Non-US Vaccine (Minhai Biotechnology Co, KCONVAC)",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "1157024006",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "1162643001",
+     "exact": true
+    },
+    {
+     "code": "29061000087103",
+     "exact": false
+    },
+    {
+     "code": "28531000087107",
+     "exact": false
+    },
+    {
+     "code": "1119305005",
+     "exact": false
+    },
+    {
+     "code": "1187593009",
+     "exact": false
+    },
+    {
+     "code": "30141000087107",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "517",
+   "name": "COVID-19 PS Non-US Vaccine (Biological E Limited, Corbevax)",
+   "specificity": 0,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "29061000087103",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": true
+    },
+    {
+     "code": "1157024006",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119305005",
+     "exact": true
+    },
+    {
+     "code": "1187593009",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "1162643001",
+     "exact": true
+    },
+    {
+     "code": "30141000087107",
+     "exact": true
+    }
+   ]
+  },
+  {
+   "cvx": "518",
+   "name": "COVID-19 Inactivated Non-US Vaccine (VLA2001, Valneva)",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "1157024006",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "1162643001",
+     "exact": true
+    },
+    {
+     "code": "29061000087103",
+     "exact": false
+    },
+    {
+     "code": "28531000087107",
+     "exact": false
+    },
+    {
+     "code": "1119305005",
+     "exact": false
+    },
+    {
+     "code": "1187593009",
+     "exact": false
+    },
+    {
+     "code": "30141000087107",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "519",
+   "name": "COVID-19 mRNA, bivalent, original/Omicron BA.1 Non-US Vaccine Product (Spikevax Bivalent), Moderna",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": false
+    },
+    {
+     "code": "1119305005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "520",
+   "name": "COVID-19 mRNA, bivalent, original/Omicron BA.1 Non-US Vaccine Product (Comirnaty Bivalent), Pfizer-BioNTech",
+   "specificity": 2,
+   "products": [
+    {
+     "code": "1287596002",
+     "exact": true
+    },
+    {
+     "code": "1287964002",
+     "exact": true
+    },
+    {
+     "code": "1287595003",
+     "exact": true
+    },
+    {
+     "code": "1119349007",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": false
+    },
+    {
+     "code": "1119305005",
+     "exact": false
+    }
+   ]
+  },
+  {
+   "cvx": "521",
+   "name": "COVID-19 SP, protein-based, adjuvanted (VidPrevtyn Beta), Sanofi-GSK",
+   "specificity": 1,
+   "products": [
+    {
+     "code": "1162643001",
+     "exact": true
+    },
+    {
+     "code": "30141000087107",
+     "exact": true
+    },
+    {
+     "code": "28531000087107",
+     "exact": false
+    },
+    {
+     "code": "1119305005",
+     "exact": false
+    }
+   ]
   }
  ],
  "unassignedProducts": [
@@ -3615,6 +10849,11 @@
   {
    "code": "836368004",
    "display": "Bacteria antigen-containing vaccine product"
+  },
+  {
+   "code": "1401553000",
+   "display": "Borrelia afzelii serotype 2 and Borrelia bavariensis serotype 4 and Borrelia burgdorferi serotype 1 and Borrelia garinii serotype 3, 5, and 6 outer surface protein A antigens only vaccine product",
+   "release": "http://snomed.info/sct/900000000000207008/version/20261101"
   },
   {
    "code": "871911001",
@@ -3675,6 +10914,16 @@
   {
    "code": "871897002",
    "display": "Rocky Mountain spotted fever vaccine"
+  },
+  {
+   "code": "1399581007",
+   "display": "Salmonella enterica subspecies enterica serovar Paratyphi A antigen-containing product",
+   "release": "http://snomed.info/sct/900000000000207008/version/20261101"
+  },
+  {
+   "code": "1399580008",
+   "display": "Salmonella enterica subspecies enterica serovar Paratyphi B antigen-containing product",
+   "release": "http://snomed.info/sct/900000000000207008/version/20261101"
   },
   {
    "code": "871921009",

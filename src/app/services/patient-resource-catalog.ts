@@ -3,6 +3,7 @@ export type FlatPatientResourceType =
   | 'Condition'
   | 'Procedure'
   | 'MedicationStatement'
+  | 'MedicationRequest'
   | 'Immunization'
   | 'AllergyIntolerance'
   | 'Provenance'
@@ -56,6 +57,14 @@ export const FLAT_PATIENT_RESOURCE_CATALOG: FlatPatientResourceCatalogEntry[] = 
     patientServiceGetter: 'getPatientMedications',
     fhirStorageGetter: 'getMedications',
     exportFullUrlPrefix: 'medication'
+  },
+  {
+    resourceType: 'MedicationRequest',
+    title: 'MedicationRequest',
+    icon: 'prescriptions',
+    patientServiceGetter: 'getPatientMedicationRequests',
+    fhirStorageGetter: 'getMedicationRequests',
+    exportFullUrlPrefix: 'medication-request'
   },
   {
     resourceType: 'Immunization',

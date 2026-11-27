@@ -1,0 +1,304 @@
+<ng-container *transloco="let t; prefix: 'benefitsDemo'">
+  <div class="imm">
+    <header class="imm-header">
+      <div class="imm-title">
+        <h2>{{ t('immunizationsRecord.title') }}</h2>
+        <p class="imm-subtitle" *ngIf="result">
+          {{ t('immunizationsRecord.labels.summary', { now: now.length, upcoming: upcoming.length, given: given.length }) }}
+        </p>
+      </div>
+
+      <div class="imm-controls">
+        <mat-button-toggle-group
+          [value]="source"
+          (change)="setSource($event.value)"
+          [attr.aria-label]="t('immunizationsRecord.labels.schedule')"
+          hideSingleSelectionIndicator>
+          <mat-button-toggle *ngFor="let s of sources" [value]="s">{{ t('immunizationsRecord.schedules.' + s) }}</mat-button-toggle>
+        </mat-button-toggle-group>
+
+        <mat-button-toggle-group
+          [value]="view"
+          (change)="setView($event.value)"
+          [attr.aria-label]="t('immunizationsRecord.labels.view')"
+          hideSingleSelectionIndicator>
+          <mat-button-toggle value="calendar">
+            <mat-icon>calendar_view_week</mat-icon>
+            {{ t('immunizationsRecord.views.calendar') }}
+          </mat-button-toggle>
+          <mat-button-toggle value="list">
+            <mat-icon>view_list</mat-icon>
+            {{ t('immunizationsRecord.views.list') }}
+          </mat-button-toggle>
+        </mat-button-toggle-group>
+
+        <button
+          mat-flat-button
+          color="primary"
+          (click)="addIndicated()"
+          [disabled]="!indicatedNotOrdered">
+          <mat-icon>add_shopping_cart</mat-icon>
+          {{ t('immunizationsRecord.actions.addIndicated', { count: indicatedNotOrdered }) }}
+        </button>
+      </div>
+    </header>
+
+    <div class="imm-state" *ngIf="!birthDate">
+      <mat-icon>event_busy</mat-icon>
+      <span>{{ t('immunizationsRecord.labels.noBirthDate') }}</span>
+    </div>
+    <div class="imm-state" *ngIf="birthDate && loading">
+      <mat-spinner diameter="32"></mat-spinner>
+    </div>
+    <div class="imm-state imm-error" *ngIf="error">
+      <mat-icon>error_outline</mat-icon>
+      <span>{{ t('immunizationsRecord.labels.loadError') }}</span>
+    </div>
+
+    <!-- Order in preparation -->
+    <mat-card class="imm-cart" appearance="outlined" *ngIf="cart.length">
+      <mat-card-header>
+        <mat-icon mat-card-avatar class="imm-cart-icon">shopping_cart</mat-icon>
+        <mat-card-title>{{ t('immunizationsRecord.labels.cartTitle') }}</mat-card-title>
+        <mat-card-subtitle>{{ t('immunizationsRecord.labels.cartSubtitle', { vaccines: cart.length, doses: selected.size }) }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="imm-cart-line" *ngFor="let line of cart">
+          <div class="imm-cart-product">
+            <ng-container *ngIf="line.options.length > 1; else singleProduct">
+              <mat-form-field appearance="outline" subscriptSizing="dynamic" class="imm-product-field">
+                <mat-label>{{ t('immunizationsRecord.labels.product', { count: line.options.length }) }}</mat-label>
+                <mat-select [id]="'imm-line-' + line.key" [value]="line.product?.code" (selectionChange)="chooseProduct(line, $event.value)">
+                  <mat-option *ngFor="let option of line.options" [value]="option.code">{{ option.display }}</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </ng-container>
+            <ng-template #singleProduct>
+              <strong>{{ line.product?.display || t('immunizationsRecord.labels.noProduct') }}</strong>
+            </ng-template>
+            <span class="imm-code" *ngIf="line.product">SNOMED CT {{ line.product.code }}</span>
+            <span class="imm-chip imm-chip-combined" *ngIf="line.rows.length > 1">{{ t('immunizationsRecord.labels.combined') }}</span>
+          </div>
+          <div class="imm-cart-doses">
+            <span *ngFor="let row of line.rows" class="imm-cart-dose">
+              {{ groupName(row.groupId) }} · {{ doseText(row) }}
+            </span>
+          </div>
+          <button mat-icon-button (click)="removeLine(line)" [attr.aria-label]="t('immunizationsRecord.actions.remove')" [matTooltip]="t('immunizationsRecord.actions.remove')">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+      </mat-card-content>
+      <mat-card-content *ngIf="historyMode" class="imm-history">
+        <h4>{{ t('immunizationsRecord.labels.historyTitle') }}</h4>
+        <p class="imm-history-hint">{{ t('immunizationsRecord.labels.historyHint') }}</p>
+        <div class="imm-history-row" *ngFor="let item of historyRows">
+          <div class="imm-row-main">
+            <span class="imm-row-name">{{ groupName(item.row.groupId) }} · {{ doseText(item.row) }}</span>
+            <span class="imm-row-detail">{{ item.row.date | date: 'dd/MM/yyyy' }}</span>
+          </div>
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="imm-product-field">
+            <mat-label>{{ t('immunizationsRecord.labels.historyProduct') }}</mat-label>
+            <mat-select [id]="'imm-hist-' + item.row.key" [value]="historyChoices.get(item.row.key)" (selectionChange)="historyChoices.set(item.row.key, $event.value)">
+              <mat-option value="">{{ t('immunizationsRecord.labels.unknownProduct') }}</mat-option>
+              <mat-option *ngFor="let option of item.options" [value]="option.code">{{ option.display }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="imm-history-actions">
+          <button mat-button (click)="cancelHistory()">{{ t('immunizationsRecord.actions.cancelHistory') }}</button>
+          <button mat-flat-button color="primary" (click)="recordSelectedAsGiven()">
+            <mat-icon>history</mat-icon>
+            {{ t('immunizationsRecord.actions.confirmHistory', { count: historyRows.length }) }}
+          </button>
+        </div>
+      </mat-card-content>
+      <mat-card-actions class="imm-cart-actions" *ngIf="!historyMode">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic" class="imm-date-field">
+          <mat-label>{{ t('immunizationsRecord.labels.orderDate') }}</mat-label>
+          <input matInput type="date" id="imm-order-date" [(ngModel)]="orderDate" [min]="today">
+        </mat-form-field>
+        <span class="imm-spacer"></span>
+        <button mat-button (click)="clearCart()">{{ t('immunizationsRecord.actions.clearOrder') }}</button>
+        <button
+          mat-stroked-button
+          color="primary"
+          *ngIf="selectedPast.length && !historyMode"
+          (click)="startHistory()"
+          [matTooltip]="t('immunizationsRecord.tooltips.recordAsGiven')">
+          <mat-icon>history</mat-icon>
+          {{ t('immunizationsRecord.actions.recordAsGiven', { count: selectedPast.length }) }}
+        </button>
+        <button mat-flat-button color="primary" (click)="createOrder()">
+          <mat-icon>send</mat-icon>
+          {{ t('immunizationsRecord.actions.createOrder') }}
+        </button>
+      </mat-card-actions>
+    </mat-card>
+
+    <ng-container *ngIf="result && !loading">
+      <!-- List view -->
+      <div class="imm-list" *ngIf="view === 'list'">
+        <ng-container *ngFor="let section of [
+          { key: 'now', rows: now, icon: 'priority_high' },
+          { key: 'upcoming', rows: upcoming, icon: 'schedule' },
+          { key: 'later', rows: later, icon: 'update' },
+          { key: 'given', rows: given, icon: 'task_alt' },
+          { key: 'closed', rows: closed, icon: 'block' }
+        ]">
+          <section class="imm-section" *ngIf="section.rows.length || section.key === 'now'" [ngClass]="'imm-section-' + section.key">
+            <h3>
+              <mat-icon>{{ section.icon }}</mat-icon>
+              {{ t('immunizationsRecord.sections.' + section.key) }}
+              <span class="imm-count">{{ section.rows.length }}</span>
+            </h3>
+            <p class="imm-empty" *ngIf="!section.rows.length">{{ t('immunizationsRecord.labels.nothingDue') }}</p>
+            <div class="imm-row" *ngFor="let row of section.rows; trackBy: trackRow" [class.imm-row-selected]="selected.has(row.key)">
+              <div class="imm-row-check">
+                <mat-checkbox
+                  *ngIf="isPending(row)"
+                  [checked]="selected.has(row.key)"
+                  (change)="toggle(row)"
+                  [attr.aria-label]="t('immunizationsRecord.actions.add')"></mat-checkbox>
+                <mat-icon *ngIf="row.status === 'given'" class="imm-given-icon">check_circle</mat-icon>
+                <mat-icon *ngIf="row.status === 'invalid'" class="imm-invalid-icon">report</mat-icon>
+              </div>
+              <div class="imm-row-main">
+                <span class="imm-row-name">{{ groupName(row.groupId) }}</span>
+                <span class="imm-row-detail" [matTooltip]="row.seriesName">{{ doseText(row) }} · {{ antigenNames(row) }}</span>
+                <span class="imm-row-detail" *ngIf="row.administered?.display">{{ row.administered?.display }}</span>
+              </div>
+              <div class="imm-row-date">
+                <small *ngIf="row.status === 'due' || row.status === 'overdue'">{{ t('immunizationsRecord.labels.dueSince') }}</small>
+                <span>{{ row.date | date: 'dd/MM/yyyy' }}</span>
+                <small *ngIf="row.status === 'upcoming' && row.earliest && row.earliest !== row.date">
+                  {{ t('immunizationsRecord.labels.earliest', { date: (row.earliest | date: 'dd/MM/yyyy') }) }}
+                </small>
+                <small *ngIf="(row.status === 'due' || row.status === 'overdue') && row.expires">
+                  {{ t('immunizationsRecord.labels.until', { date: (row.expires | date: 'dd/MM/yyyy') }) }}
+                </small>
+              </div>
+              <div class="imm-row-status">
+                <span class="imm-chip" [ngClass]="'imm-chip-' + row.status">{{ t('immunizationsRecord.status.' + row.status) }}</span>
+                <span class="imm-chip imm-chip-ordered" *ngIf="row.ordered">{{ t('immunizationsRecord.status.ordered') }}</span>
+                <span class="imm-chip imm-chip-invalid" *ngIf="row.invalidReason">{{ t('immunizationsRecord.invalid.' + row.invalidReason) }}</span>
+              </div>
+            </div>
+          </section>
+        </ng-container>
+
+        <section class="imm-section" *ngIf="unmatched.length">
+          <h3><mat-icon>help_outline</mat-icon>{{ t('immunizationsRecord.sections.unmatched') }}<span class="imm-count">{{ unmatched.length }}</span></h3>
+          <div class="imm-row" *ngFor="let dose of unmatched">
+            <div class="imm-row-check"><mat-icon class="imm-invalid-icon">help</mat-icon></div>
+            <div class="imm-row-main">
+              <span class="imm-row-name">{{ dose.display || dose.snomedCode }}</span>
+              <span class="imm-row-detail">{{ t('immunizationsRecord.labels.unmatched') }}</span>
+            </div>
+            <div class="imm-row-date"><span>{{ dose.date | date: 'dd/MM/yyyy' }}</span></div>
+            <div class="imm-row-status"></div>
+          </div>
+        </section>
+      </div>
+
+      <p class="imm-note" *ngIf="pastChildhood">
+        <mat-icon>info</mat-icon>
+        {{ t('immunizationsRecord.labels.adultNote') }}
+      </p>
+
+      <!-- Calendar view -->
+      <div class="imm-calendar" *ngIf="view === 'calendar'">
+        <div class="imm-zoom">
+          <mat-button-toggle-group
+            [value]="zoom"
+            (change)="setZoom($event.value)"
+            [attr.aria-label]="t('immunizationsRecord.labels.zoom')"
+            hideSingleSelectionIndicator>
+            <mat-button-toggle *ngFor="let z of zooms" [value]="z">{{ t('immunizationsRecord.zooms.' + z) }}</mat-button-toggle>
+          </mat-button-toggle-group>
+          <span class="imm-legend-hint" *ngIf="hiddenByZoom">{{ t('immunizationsRecord.labels.hiddenByZoom', { count: hiddenByZoom }) }}</span>
+        </div>
+        <p class="imm-empty" *ngIf="!calendarRows.length">{{ t('immunizationsRecord.labels.nothingInRange') }}</p>
+        <div class="imm-legend">
+          <span *ngFor="let s of ['given', 'due', 'overdue', 'upcoming', 'expired']" class="imm-legend-item">
+            <span class="imm-dot imm-dot-legend" [ngClass]="'imm-dot-' + s"></span>
+            {{ t('immunizationsRecord.status.' + s) }}
+          </span>
+          <span class="imm-legend-item">
+            <span class="imm-dot imm-dot-legend imm-dot-overdue imm-dot-ordered"></span>
+            {{ t('immunizationsRecord.status.ordered') }}
+          </span>
+          <span class="imm-legend-hint">{{ t('immunizationsRecord.labels.calendarHint') }}</span>
+        </div>
+        <div class="imm-cal-scroll">
+          <div class="imm-cal" *ngIf="calendarRows.length">
+            <div class="imm-cal-axis">
+              <div class="imm-cal-label"></div>
+              <div class="imm-cal-track">
+                <span class="imm-tick" *ngFor="let tick of ticks" [style.left.%]="tick.x">
+                  {{ tick.years ? t('immunizationsRecord.labels.ageYears', { n: tick.years }) : tick.months ? t('immunizationsRecord.labels.ageMonths', { n: tick.months }) : t('immunizationsRecord.labels.birth') }}
+                </span>
+              </div>
+            </div>
+            <div class="imm-cal-row" *ngFor="let row of calendarRows">
+              <div class="imm-cal-label">{{ groupName(row.groupId) }}</div>
+              <div class="imm-cal-track" [style.height.px]="row.height">
+                <span class="imm-gridline" *ngFor="let tick of ticks" [style.left.%]="tick.x"></span>
+                <span class="imm-today" *ngIf="todayX !== null" [style.left.%]="todayX"></span>
+                <button
+                  type="button"
+                  *ngFor="let dot of row.dots"
+                  class="imm-dot"
+                  [ngClass]="'imm-dot-' + dot.row.status"
+                  [class.imm-dot-selected]="selected.has(dot.row.key)"
+                  [class.imm-dot-ordered]="dot.row.ordered"
+                  [style.left.%]="dot.x"
+                  [style.top.px]="11 + dot.lane * 24"
+                  [matTooltip]="dotTooltip(dot.row)"
+                  [attr.aria-label]="dotTooltip(dot.row)"
+                  (click)="toggle(dot.row)">
+                  {{ dot.row.recurring ? '↻' : dot.row.doseNumber }}
+                </button>
+              </div>
+            </div>
+            <div class="imm-cal-row imm-cal-today-row" *ngIf="todayX !== null">
+              <div class="imm-cal-label"></div>
+              <div class="imm-cal-track">
+                <span class="imm-today-label" [style.left.%]="todayX">{{ t('immunizationsRecord.labels.today') }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vaccine orders -->
+      <section class="imm-section imm-orders" *ngIf="orders.length">
+        <h3><mat-icon>assignment</mat-icon>{{ t('immunizationsRecord.sections.orders') }}<span class="imm-count">{{ orders.length }}</span></h3>
+        <div class="imm-order" *ngFor="let order of orders">
+          <div class="imm-order-head">
+            <strong>{{ order.id }}</strong>
+            <span>{{ order.date | date: 'dd/MM/yyyy' }}</span>
+          </div>
+          <div class="imm-order-line" *ngFor="let request of order.requests">
+            <div class="imm-row-main">
+              <span class="imm-row-name">{{ requestProduct(request) }}</span>
+              <span class="imm-row-detail">MedicationRequest · SNOMED CT {{ requestCode(request) }}<span *ngIf="request.dosageInstruction?.[0]?.text"> · {{ request.dosageInstruction?.[0]?.text }}</span></span>
+            </div>
+            <span class="imm-chip" [ngClass]="'imm-chip-order-' + request.status">{{ t('immunizationsRecord.orderStatus.' + request.status) }}</span>
+            <ng-container *ngIf="request.status === 'active'">
+              <button mat-stroked-button color="primary" (click)="recordAdministration(request)">
+                <mat-icon>vaccines</mat-icon>
+                {{ t('immunizationsRecord.actions.recordAdministration') }}
+              </button>
+              <button mat-icon-button (click)="cancelRequest(request)" [matTooltip]="t('immunizationsRecord.actions.cancel')" [attr.aria-label]="t('immunizationsRecord.actions.cancel')">
+                <mat-icon>cancel</mat-icon>
+              </button>
+            </ng-container>
+          </div>
+        </div>
+      </section>
+
+      <p class="imm-source" *ngIf="result">{{ t('immunizationsRecord.labels.sourceNote', { source: sourceName(source) }) }}</p>
+    </ng-container>
+  </div>
+</ng-container>

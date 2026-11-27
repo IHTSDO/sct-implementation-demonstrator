@@ -7,7 +7,7 @@
   "sourceUrl": "https://smart.who.int/dak-immz/",
   "license": "CC BY-NC-SA 3.0 IGO",
   "attribution": "Source: World Health Organization. Digital adaptation kit for immunizations: operational requirements for implementing WHO recommendations in digital systems. Decision-support logic workbook, scheduling-logic tables (IMMZ.D18.S). Licence: CC BY-NC-SA 3.0 IGO. Adapted for demonstration purposes; WHO does not endorse this adaptation.",
-  "importedAt": "2026-11-24T15:53:35.835Z",
+  "importedAt": "2026-11-24T16:35:40.911Z",
   "importer": "scripts/import-who-dak-schedules.js",
   "notes": [
    "Only scheduling-logic tables (IMMZ.D18.S) are imported; decision and contraindication tables are not.",
@@ -407,6 +407,9 @@
       },
       "latestRec": {
        "hours": 24
+      },
+      "max": {
+       "weeks": 6
       }
      },
      "intervals": [],
@@ -415,7 +418,8 @@
      "skipRules": [],
      "recurring": false,
      "forecast": true,
-     "guidance": "All infants should receive a first dose of the hepatitis B-containing vaccine as soon as possible after birth, ideally within 24 hours"
+     "guidance": "All infants should receive a first dose of the hepatitis B-containing vaccine as soon as possible after birth, ideally within 24 hours",
+     "curationNote": "Member State expiry set to 6 weeks: after that the infant series, which starts at 6 weeks, covers hepatitis B, so a late birth dose is no longer proposed."
     }
    ],
    "sourceRef": "IMMZ.D18.S.Hepatitis B.Birth dose schedule"

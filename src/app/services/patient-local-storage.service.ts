@@ -15,6 +15,7 @@ import type {
   Provenance,
   Procedure,
   QuestionnaireResponse,
+  MedicationRequest,
   ServiceRequest,
 } from '../model';
 import {
@@ -191,6 +192,7 @@ export class PatientLocalStorageService implements PatientStorageBackend {
       'ehr_medications_',
       'ehr_immunizations_',
       'ehr_service_requests_',
+      'ehr_medication_requests_',
       'ehr_lab_orders_',
       'ehr_observations_',
       'ehr_body_structures_',
@@ -264,6 +266,11 @@ export class PatientLocalStorageService implements PatientStorageBackend {
   async updateServiceRequest(patientId: string, requestId: string, serviceRequest: ServiceRequest): Promise<ServiceRequest> { return this.replaceItem(`ehr_service_requests_${patientId}`, requestId, serviceRequest); }
   async deleteServiceRequest(patientId: string, requestId: string): Promise<void> { this.removeItem(`ehr_service_requests_${patientId}`, requestId); }
 
+  async getMedicationRequests(patientId: string): Promise<MedicationRequest[]> { return this.readArray(`ehr_medication_requests_${patientId}`); }
+  async createMedicationRequest(patientId: string, medicationRequest: MedicationRequest): Promise<MedicationRequest> { return this.pushItem(`ehr_medication_requests_${patientId}`, medicationRequest); }
+  async updateMedicationRequest(patientId: string, requestId: string, medicationRequest: MedicationRequest): Promise<MedicationRequest> { return this.replaceItem(`ehr_medication_requests_${patientId}`, requestId, medicationRequest); }
+  async deleteMedicationRequest(patientId: string, requestId: string): Promise<void> { this.removeItem(`ehr_medication_requests_${patientId}`, requestId); }
+
   async getLabOrders(patientId: string): Promise<LaboratoryOrderGroup[]> { return this.readArray(`ehr_lab_orders_${patientId}`); }
   async createLabOrder(patientId: string, labOrder: LaboratoryOrderGroup): Promise<LaboratoryOrderGroup> { return this.pushItem(`ehr_lab_orders_${patientId}`, labOrder); }
   async deleteLabOrder(patientId: string, labOrderId: string): Promise<void> { this.removeItem(`ehr_lab_orders_${patientId}`, labOrderId); }
@@ -318,6 +325,7 @@ export class PatientLocalStorageService implements PatientStorageBackend {
       `ehr_medications_${patientId}`,
       `ehr_immunizations_${patientId}`,
       `ehr_service_requests_${patientId}`,
+      `ehr_medication_requests_${patientId}`,
       `ehr_lab_orders_${patientId}`,
       `ehr_observations_${patientId}`,
       `ehr_body_structures_${patientId}`,

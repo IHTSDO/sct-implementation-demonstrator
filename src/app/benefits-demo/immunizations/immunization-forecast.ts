@@ -1,6 +1,7 @@
 import { addOffset, compareDates, IsoDate, maxDate, reached } from './immunization-dates';
 import {
   AgeWindow,
+  Offset,
   AntigenId,
   DoseInterval,
   Series,
@@ -54,10 +55,18 @@ export interface ForecastOptions {
   kinds?: SeriesKind[];
   /** WHO recommendation scopes to include. Default: ['all']. */
   scopes?: NonNullable<VaccineGroupDef['recommendationScope']>[];
+  /**
+   * Childhood cut-off (e.g. { years: 19 }). Once the patient is past it, pending doses whose
+   * recommended date falls before it are not evaluated: an adult is not asked for BCG or
+   * infant series, and nothing is assumed about them. Recorded doses are still evaluated,
+   * and repeating doses (influenza, COVID-19, Td boosters) are always forecast.
+   */
+  childhoodCutoff?: Offset;
 }
 
 export type DoseStatus =
   | 'given'          // administered and valid
+  | 'ignored'        // childhood dose of a patient past the childhood cut-off: not evaluated
   | 'skipped'        // not needed for this patient (conditional skip)
   | 'due'            // can and should be given now
   | 'overdue'        // past the overdue date
@@ -75,12 +84,17 @@ export interface DoseResult {
   /** Dates computed assuming the earlier forecast doses are given on their due date. */
   projected: boolean;
   skipReason?: string;
+  /**
+   * SNOMED CT products that fit this pending dose: CDSi's preferable vaccine types valid at the
+   * dose's date, mapped to products (exact matches first). Empty when the schedule names none.
+   */
+  products?: string[];
 }
 
 export interface InvalidDose {
   administered: AdministeredDose;
   targetDose: number;
-  reason: 'too-young' | 'too-soon' | 'too-old';
+  reason: 'too-young' | 'too-soon' | 'too-old' | 'vaccine-not-allowed';
 }
 
 export interface SeriesForecast {
@@ -88,6 +102,8 @@ export interface SeriesForecast {
   doses: DoseResult[];
   complete: boolean;
   validCount: number;
+  /** Childhood doses not evaluated (see ForecastOptions.childhoodCutoff). */
+  ignoredCount: number;
   invalid: InvalidDose[];
   /** The first dose still to give, if any. */
   next?: DoseResult;
@@ -105,6 +121,76 @@ export interface ForecastResult {
   groups: GroupForecast[];
   /** Administered doses the catalog could not link to any antigen. */
   unmatched: AdministeredDose[];
+}
+
+const DEFAULT_INTERVAL = { weeks: 4 };
+
+/**
+ * CDSi's per-dose vaccine rules work on vaccine types (CVX). These indexes connect them to
+ * SNOMED CT products through the catalog's CVX map.
+ */
+export interface ProductRules {
+  /** Product -> CVX types it can be. Groupers are absent: they only say which antigens. */
+  productToCvx: Map<string, Set<string>>;
+  /** CVX -> products, exact matches first, without groupers. */
+  cvxToProducts: Map<string, string[]>;
+}
+
+export function productRules(catalog: VaccineCatalog): ProductRules {
+  const groupers = new Set(catalog.products.filter((p) => p.grouper).map((p) => p.code));
+  const cvxToProducts = new Map<string, string[]>();
+  // Per product, the CVX types it matches exactly, keeping only the most specific ones:
+  // bOPV is "OPV bivalent", not "polio, unspecified"; a generic polio product is "unspecified".
+  const best = new Map<string, { specificity: number; cvx: Set<string> }>();
+  const broader = new Map<string, Set<string>>();
+  for (const entry of catalog.cvx ?? []) {
+    const codes = entry.products.filter((p) => !groupers.has(p.code));
+    const exact = codes.filter((p) => p.exact).map((p) => p.code);
+    cvxToProducts.set(entry.cvx, exact.length ? exact : codes.map((p) => p.code));
+    for (const { code, exact: isExact } of codes) {
+      if (!isExact) {
+        // The product says less than the CVX (generic MMR, hexavalent without "acellular"):
+        // it could be that vaccine type, so the type counts as a candidate.
+        broader.set(code, (broader.get(code) ?? new Set<string>()).add(entry.cvx));
+        continue;
+      }
+      const current = best.get(code);
+      if (!current || entry.specificity > current.specificity) best.set(code, { specificity: entry.specificity, cvx: new Set([entry.cvx]) });
+      else if (entry.specificity === current.specificity) current.cvx.add(entry.cvx);
+    }
+  }
+  const productToCvx = new Map<string, Set<string>>();
+  for (const code of new Set([...best.keys(), ...broader.keys()])) {
+    productToCvx.set(code, new Set([...(best.get(code)?.cvx ?? []), ...(broader.get(code) ?? [])]));
+  }
+  return { productToCvx, cvxToProducts };
+}
+
+/** Vaccine types of a dose that apply at a given date (CDSi begin and end ages). */
+function vaccinesAt(refs: SeriesDose['preferableVaccines'], date: IsoDate, birth: IsoDate): string[] {
+  return refs
+    .filter((v) => (!v.beginAge || reached(date, birth, v.beginAge)) && !(v.endAge && reached(date, birth, v.endAge)))
+    .map((v) => v.vaccineId);
+}
+
+/**
+ * Whether a given vaccine may count for a dose under the schedule's vaccine lists. A dose
+ * with no lists (WHO), or a product the CVX map cannot place (a grouper, an unmapped code),
+ * is judged by antigens only.
+ */
+function vaccineAllowed(dose: SeriesDose, given: MatchedDose, birth: IsoDate, rules?: ProductRules): boolean {
+  const refs = [...dose.preferableVaccines, ...dose.allowableVaccines];
+  if (!refs.length || !rules) return true;
+  const types = given.cvx ? new Set([given.cvx]) : given.snomedCode ? rules.productToCvx.get(given.snomedCode) : undefined;
+  if (!types?.size) return true;
+  return vaccinesAt(refs, given.date, birth).some((cvx) => types.has(cvx));
+}
+
+/** Products for a pending dose: the preferable vaccine types valid on that date, as SNOMED CT products. */
+function productsFor(dose: SeriesDose, date: IsoDate, birth: IsoDate, rules?: ProductRules): string[] {
+  if (!rules || !dose.preferableVaccines.length) return [];
+  const codes = vaccinesAt(dose.preferableVaccines, date, birth).flatMap((cvx) => rules.cvxToProducts.get(cvx) ?? []);
+  return [...new Set(codes)];
 }
 
 interface MatchedDose extends AdministeredDose {
@@ -233,7 +319,7 @@ function doseWindow(dose: SeriesDose, birthDate: IsoDate, previous: IsoDate | un
 // One series
 // ---------------------------------------------------------------------------
 
-export function evaluateSeries(series: Series, doses: MatchedDose[], patient: ForecastPatient, asOf: IsoDate): SeriesForecast {
+export function evaluateSeries(series: Series, doses: MatchedDose[], patient: ForecastPatient, asOf: IsoDate, childhoodEnds?: IsoDate, rules?: ProductRules): SeriesForecast {
   const birth = patient.birthDate;
   const pool = doses
     .filter((d) => series.antigens.some((a) => d.antigens.has(a)) && compareDates(d.date, asOf) <= 0)
@@ -267,6 +353,8 @@ export function evaluateSeries(series: Series, doses: MatchedDose[], patient: Fo
       reason = ageMin && compareDates(candidate.date, addOffset(birth, ageMin)) < 0 ? 'too-young' : 'too-soon';
     } else if (w.expires && compareDates(candidate.date, w.expires) >= 0) {
       reason = 'too-old';
+    } else if (!vaccineAllowed(dose, candidate, birth, rules)) {
+      reason = 'vaccine-not-allowed';
     }
     cursor = candidateIndex + 1;
     timeline.push({ date: candidate.date, valid: !reason, projected: false, cvx: candidate.cvx });
@@ -284,11 +372,32 @@ export function evaluateSeries(series: Series, doses: MatchedDose[], patient: Fo
   // today, so each projected dose is assumed on max(due date, today); doses that depend on
   // different earlier doses (e.g. bOPV and IPV lines) can be due at the same time.
   let first = true;
-  const started = results.some((r) => r.status === 'given');
   for (; target < series.doses.length; target++) {
     const dose = series.doses[target];
     if (!dose.forecast) continue;
+    const started = results.some((r) => r.status === 'given' || r.status === 'ignored');
     const w = doseWindow(dose, birth, previous, dated, previous);
+    // A dose with age criteria only (common in the WHO tables) still follows the previous
+    // dose of its series by the general minimum interval of 4 weeks.
+    if (!dose.intervals.length && previous && target > 0) {
+      const gap = addOffset(previous, DEFAULT_INTERVAL);
+      w.earliest = maxDate(w.earliest, gap);
+      w.due = maxDate(w.due, gap);
+    }
+    // Past the childhood cut-off, a pending dose recommended in childhood is not evaluated.
+    // It does not count as given, so later doses are computed from the age criteria alone.
+    const onTime = w.due ?? w.earliest ?? birth;
+    if (childhoodEnds && !dose.recurring && compareDates(onTime, childhoodEnds) < 0) {
+      results.push({ dose, status: 'ignored', projected: true });
+      continue;
+    }
+    // A repeating dose (yearly influenza, COVID-19) whose cycle started in childhood is due now.
+    if (childhoodEnds && dose.recurring && w.due && compareDates(w.due, childhoodEnds) < 0) {
+      w.due = asOf;
+      w.overdue = undefined;
+    }
+    // "As soon as possible" (no age or interval constraint): due now.
+    w.due ??= w.earliest ?? asOf;
     const assumed = maxDate(w.due ?? w.earliest ?? asOf, asOf) as IsoDate;
     const skip = shouldSkip(dose.skipRules, 'forecast', assumed, birth, timeline);
     if (skip) {
@@ -308,7 +417,7 @@ export function evaluateSeries(series: Series, doses: MatchedDose[], patient: Fo
     if (w.due && compareDates(asOf, w.due) >= 0) {
       status = w.overdue && compareDates(asOf, w.overdue) >= 0 ? 'overdue' : 'due';
     }
-    results.push({ dose, status, projected: !first, ...w });
+    results.push({ dose, status, projected: !first, ...w, products: productsFor(dose, assumed, birth, rules) });
     dated.set(dose.doseNumber, assumed);
     previous = assumed;
     timeline.push({ date: assumed, valid: true, projected: true });
@@ -322,6 +431,7 @@ export function evaluateSeries(series: Series, doses: MatchedDose[], patient: Fo
     doses: results,
     complete: pending.length === 0 && results.some((r) => r.status === 'given'),
     validCount: results.filter((r) => r.status === 'given').length,
+    ignoredCount: results.filter((r) => r.status === 'ignored').length,
     invalid,
     next: pending[0],
   };
@@ -331,8 +441,9 @@ export function evaluateSeries(series: Series, doses: MatchedDose[], patient: Fo
 // Series selection and the whole forecast
 // ---------------------------------------------------------------------------
 
-function eligible(series: Series, doc: ScheduleDocument, patient: ForecastPatient, options: ForecastOptions, firstDoseDate: IsoDate | undefined): boolean {
-  const kinds = options.kinds ?? ['standard'];
+function eligible(series: Series, doc: ScheduleDocument, patient: ForecastPatient, options: ForecastOptions, firstDoseDate: IsoDate | undefined, pastChildhood = false): boolean {
+  // Catch-up series compete too: they win only when the routine series can no longer run.
+  const kinds = options.kinds ?? ['standard', 'catch-up'];
   if (!kinds.includes(series.kind)) return false;
   const sel = series.selection;
   if (sel.gender && patient.gender && patient.gender !== sel.gender && (patient.gender === 'male' || patient.gender === 'female')) return false;
@@ -343,15 +454,28 @@ function eligible(series: Series, doc: ScheduleDocument, patient: ForecastPatien
   }
   const start = firstDoseDate ?? options.asOf;
   if (sel.minAgeToStart && !reached(start, patient.birthDate, sel.minAgeToStart)) return false;
-  if (sel.maxAgeToStart && reached(start, patient.birthDate, sel.maxAgeToStart)) return false;
+  // Past childhood, the routine series stays the reference (its childhood doses are simply
+  // not evaluated) instead of switching to a late-start catch-up series.
+  if (sel.maxAgeToStart && !(pastChildhood && !firstDoseDate) && reached(start, patient.birthDate, sel.maxAgeToStart)) return false;
   return true;
 }
 
 const remaining = (s: SeriesForecast) => s.doses.filter((d) => d.status === 'due' || d.status === 'overdue' || d.status === 'upcoming').length;
 
-/** CDSi-like best series: complete, then most valid doses, then the default, then fewest doses left, then preference. */
+/**
+ * CDSi-like best series: one that can still run (started or with doses left), then complete,
+ * most valid doses, routine over catch-up, the default, fewest doses left and preference.
+ */
 function better(a: SeriesForecast, b: SeriesForecast): SeriesForecast {
-  const score = (s: SeriesForecast) => [s.complete ? 1 : 0, s.validCount, s.series.isDefault ? 1 : 0, -remaining(s), -s.series.preference];
+  const score = (s: SeriesForecast) => [
+    s.validCount > 0 || s.ignoredCount > 0 || remaining(s) > 0 ? 1 : 0,
+    s.complete ? 1 : 0,
+    s.validCount,
+    s.series.kind === 'standard' ? 1 : 0,
+    s.series.isDefault ? 1 : 0,
+    -remaining(s),
+    -s.series.preference,
+  ];
   const sa = score(a), sb = score(b);
   for (let i = 0; i < sa.length; i++) {
     if (sa[i] !== sb[i]) return sa[i] > sb[i] ? a : b;
@@ -369,6 +493,7 @@ export function forecast(
   const scopes = options.scopes ?? ['all'];
   const groups = doc.vaccineGroups.filter((g) => scopes.includes(g.recommendationScope ?? 'all'));
   const matched: MatchedDose[] = administered.map((d) => ({ ...d, antigens: antigensForDose(d, doc, catalog, patient.birthDate) }));
+  const rules = productRules(catalog);
   const unmatched = matched.filter((d) => !d.antigens.size).map(({ antigens, ...rest }) => rest);
 
   const byKey = new Map<string, Series[]>();
@@ -378,6 +503,10 @@ export function forecast(
     byKey.set(key, [...(byKey.get(key) ?? []), series]);
   }
 
+  // The childhood cut-off applies only once the patient is past it.
+  const cutoff = options.childhoodCutoff ? addOffset(patient.birthDate, options.childhoodCutoff) : undefined;
+  const childhoodEnds = cutoff && compareDates(options.asOf, cutoff) >= 0 ? cutoff : undefined;
+
   const chosen: SeriesForecast[] = [];
   for (const candidates of byKey.values()) {
     const antigens = candidates[0].antigens;
@@ -386,13 +515,15 @@ export function forecast(
       .map((d) => d.date)
       .sort()[0];
     const results = candidates
-      .filter((s) => eligible(s, doc, patient, options, firstDose))
-      .map((s) => evaluateSeries(s, matched, patient, options.asOf));
+      .filter((s) => eligible(s, doc, patient, options, firstDose, !!childhoodEnds))
+      .map((s) => evaluateSeries(s, matched, patient, options.asOf, childhoodEnds, rules));
     if (!results.length) continue;
     const best = results.reduce(better);
     // Optional series (no default in the group, e.g. WHO polio birth dose, CDC MenB) show
     // only once the patient has started them.
     if (!best.series.isDefault && !best.validCount && !candidates.some((s) => s.isDefault)) continue;
+    // A series made only of childhood doses that are not evaluated does not appear at all.
+    if (!best.validCount && best.doses.every((d) => d.status === 'ignored' || d.status === 'skipped')) continue;
     chosen.push(best);
   }
 
@@ -472,7 +603,10 @@ export function toImmunizationRecommendation(result: ForecastResult, catalog: Va
       for (const antigenId of needed) {
         const antigen = catalog.antigens.find((a) => a.id === antigenId);
         recommendation.push({
-          vaccineCode: orderable ? [{ coding: [{ system: SNOMED, code: orderable.code, display: orderable.display }] }] : undefined,
+          // Every product that fits the dose (CDSi preferable vaccines), else the default orderable.
+          vaccineCode: next?.products?.length
+            ? next.products.slice(0, 12).map((code) => ({ coding: [{ system: SNOMED, code, display: catalog.products.find((p) => p.code === code)?.display }] }))
+            : orderable ? [{ coding: [{ system: SNOMED, code: orderable.code, display: orderable.display }] }] : undefined,
           targetDisease: antigen ? { coding: [{ system: SNOMED, code: antigen.targetDisease.code, display: antigen.targetDisease.display }] } : undefined,
           forecastStatus: forecastStatus(series),
           dateCriterion: next

@@ -48,16 +48,22 @@ export class ImmunizationScheduleService {
 
   /** Completed immunizations with a date, as the engine's administered doses. */
   toAdministeredDoses(immunizations: Immunization[]): AdministeredDose[] {
-    return immunizations
-      .filter((imm) => imm.status === 'completed')
-      .map((imm) => {
-        const date = toIsoDate(imm.occurrenceDateTime) ?? toIsoDate(imm.occurrenceString);
-        const codings = imm.vaccineCode?.coding ?? [];
-        const snomed = codings.find((c) => c.system === SNOMED)?.code;
-        const cvx = codings.find((c) => c.system === CVX)?.code;
-        return date ? { id: imm.id, date, snomedCode: snomed, cvx, display: imm.vaccineCode?.text ?? codings[0]?.display } : undefined;
-      })
-      .filter((dose): dose is AdministeredDose => !!dose);
+    const doses: AdministeredDose[] = [];
+    for (const imm of immunizations) {
+      if (imm.status !== 'completed') continue;
+      const date = toIsoDate(imm.occurrenceDateTime) ?? toIsoDate(imm.occurrenceString);
+      if (!date) continue;
+      const codings = imm.vaccineCode?.coding ?? [];
+      const dose: AdministeredDose = { id: imm.id, date };
+      const snomed = codings.find((c) => c.system === SNOMED)?.code;
+      const cvx = codings.find((c) => c.system === CVX)?.code;
+      const display = imm.vaccineCode?.text ?? codings[0]?.display;
+      if (snomed) dose.snomedCode = snomed;
+      if (cvx) dose.cvx = cvx;
+      if (display) dose.display = display;
+      doses.push(dose);
+    }
+    return doses;
   }
 
   forecastFor(

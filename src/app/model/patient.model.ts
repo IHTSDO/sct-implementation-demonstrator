@@ -921,6 +921,47 @@ export interface ServiceRequest {
   }>;
 }
 
+/**
+ * FHIR R4 MedicationRequest (subset). Used for vaccine orders: the vaccine product is the
+ * medication, as HL7 guidance and the WHO SMART Immunizations IG model immunization orders.
+ */
+export interface MedicationRequest {
+  resourceType: 'MedicationRequest';
+  id: string;
+  status: 'active' | 'on-hold' | 'cancelled' | 'completed' | 'entered-in-error' | 'stopped' | 'draft' | 'unknown';
+  intent: 'proposal' | 'plan' | 'order' | 'original-order' | 'reflex-order' | 'filler-order' | 'instance-order' | 'option';
+  medicationCodeableConcept?: {
+    coding?: Array<{ system?: string; code?: string; display?: string }>;
+    text?: string;
+  };
+  subject: {
+    reference: string;
+    display?: string;
+  };
+  authoredOn?: string;
+  /** Shared by the requests placed together (one order with several vaccines). */
+  groupIdentifier?: {
+    system?: string;
+    value?: string;
+  };
+  basedOn?: Array<{
+    reference?: string;
+    display?: string;
+  }>;
+  reasonCode?: Array<{
+    coding?: Array<{ system?: string; code?: string; display?: string }>;
+    text?: string;
+  }>;
+  dosageInstruction?: Array<{
+    text?: string;
+    timing?: { event?: string[] };
+  }>;
+  note?: Array<{
+    text: string;
+    time?: string;
+  }>;
+}
+
 export interface LaboratoryOrderGroup {
   id: string;
   patientId: string;

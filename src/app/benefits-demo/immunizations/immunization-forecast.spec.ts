@@ -26,7 +26,12 @@ const measles: Series = {
   seriesGroup: '1',
   selection: {},
   doses: [
-    dose(1, { age: { absMin: { months: 12, days: -4 }, min: { months: 12 }, earliestRec: { months: 12 }, latestRec: { months: 16 } } }),
+    dose(1, {
+      age: { absMin: { months: 12, days: -4 }, min: { months: 12 }, earliestRec: { months: 12 }, latestRec: { months: 16 } },
+      // CDSi-style vaccine list: MMR preferred, measles-only not accepted.
+      preferableVaccines: [{ vaccineId: '03' }],
+      allowableVaccines: [{ vaccineId: '03' }],
+    }),
     dose(2, {
       age: { min: { months: 13 }, earliestRec: { years: 4 } },
       intervals: [{ from: 'previous', absMin: { weeks: 4, days: -4 }, min: { weeks: 4 }, earliestRec: { years: 3 } }],
@@ -73,8 +78,17 @@ const catalog: VaccineCatalog = {
   products: [
     { code: '871831003', display: 'MMR', antigens: ['measles', 'mumps', 'rubella'] },
     { code: '1081000221109', display: 'Rotavirus', antigens: ['rotavirus'] },
+    { code: '871765008', display: 'Measles only', antigens: ['measles'] },
+    { code: '836382004', display: 'Measles antigen-containing vaccine product', antigens: ['measles'], grouper: true },
   ],
-  orderables: [{ code: '871831003', display: 'MMR', antigens: ['measles', 'mumps', 'rubella'], vaccineGroup: 'mmr', sources: ['test'] }],
+  cvx: [
+    { cvx: '03', name: 'MMR', specificity: 1, products: [{ code: '871831003', exact: true }] },
+    { cvx: '05', name: 'measles', specificity: 1, products: [{ code: '871765008', exact: true }, { code: '836382004', exact: true }] },
+  ],
+  orderables: [{
+    code: '871831003', display: 'MMR', antigens: ['measles', 'mumps', 'rubella'], vaccineGroup: 'mmr', sources: ['test'],
+    administration: { system: 'http://snomed.info/sct', code: '38598009', display: 'Administration of measles and mumps and rubella vaccine' },
+  }],
   unassignedProducts: [],
   whoSnomedCrossCheck: [],
 };
@@ -113,6 +127,32 @@ describe('immunization forecast', () => {
     const series = result.groups.find((g) => g.vaccineGroup.id === 'rotavirus')!.series[0];
     expect(series.doses.map((d) => d.status)).toEqual(['expired', 'expired']);
     expect(series.next).toBeUndefined();
+  });
+
+  it('does not evaluate childhood doses once the patient is past the childhood cut-off', () => {
+    const adult = { birthDate: '1980-03-10' };
+    const options = { asOf: '2026-01-01', childhoodCutoff: { years: 19 } };
+    const result = forecast(doc, catalog, adult, [], options);
+    expect(result.groups.length).toBe(0);
+    // A recorded dose is still evaluated.
+    const recorded = forecast(doc, catalog, adult, [{ id: 'i1', date: '1981-04-01', snomedCode: '871831003' }], options);
+    const series = recorded.groups.find((g) => g.vaccineGroup.id === 'mmr')!.series[0];
+    expect(series.doses.map((d) => d.status)).toEqual(['given', 'ignored']);
+  });
+
+  it('applies the schedule vaccine list: a product of a type the dose does not accept is not valid', () => {
+    const measlesOnly = forecast(doc, catalog, patient, [{ id: 'i1', date: '2025-01-20', snomedCode: '871765008' }], { asOf: '2026-01-01' });
+    const series = measlesOnly.groups.find((g) => g.vaccineGroup.id === 'mmr')!.series[0];
+    expect(series.invalid[0].reason).toBe('vaccine-not-allowed');
+    // A grouper only says which antigens: judged by antigens, so it counts.
+    const grouper = forecast(doc, catalog, patient, [{ id: 'i2', date: '2025-01-20', snomedCode: '836382004' }], { asOf: '2026-01-01' });
+    expect(grouper.groups.find((g) => g.vaccineGroup.id === 'mmr')!.series[0].doses[0].status).toBe('given');
+  });
+
+  it('lists the products that fit a pending dose and puts them in the recommendation', () => {
+    const result = forecast(doc, catalog, patient, [], { asOf: '2025-02-01' });
+    const series = result.groups.find((g) => g.vaccineGroup.id === 'mmr')!.series[0];
+    expect(series.next?.products).toEqual(['871831003']);
   });
 
   it('builds a FHIR ImmunizationRecommendation with SNOMED CT vaccine and disease', () => {
