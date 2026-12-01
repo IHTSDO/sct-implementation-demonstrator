@@ -10,7 +10,50 @@
       "type": "Autocomplete",
       "ecl": "^ 1303957004 |Nutrition Care Process Terminology reference set|   AND (<  404684003 |Clinical finding|  OR <  413350009 |Finding with explicit context (situation)| )",
       "value": null,
-      "note": "Needs to be repeatable"
+      "note": "Nutrition diagnosis (members of the NCPT reference set)"
+    },
+    {
+      "title": "Etiology category",
+      "code": {
+        "code": "405534009",
+        "display": "Adverse incident contributing factor"
+      },
+      "type": "Select (Multiple)",
+      "ecl": null,
+      "options": [
+        {
+          "display": "Access"
+        },
+        {
+          "display": "Behavior"
+        },
+        {
+          "display": "Beliefs-attitudes"
+        },
+        {
+          "display": "Cultural"
+        },
+        {
+          "display": "Knowledge"
+        },
+        {
+          "display": "Physical function"
+        },
+        {
+          "display": "Physiologic-metabolic"
+        },
+        {
+          "display": "Psychological"
+        },
+        {
+          "display": "Social-personal"
+        },
+        {
+          "display": "Treatment"
+        }
+      ],
+      "value": null,
+      "note": "NCP etiology categories"
     },
     {
       "title": "Etiology",
@@ -18,21 +61,23 @@
         "code": "405534009",
         "display": "Adverse incident contributing factor"
       },
-      "type": "Select (Multiple)",
-      "ecl": "118196009 |Value belief finding (finding)|  OR 870752006 |Finding related to health literacy (finding)| OR 284465006 |Finding relating to psychosocial functioning (finding)| OR 271437004 |Problem situation relating to social and personal history| OR 445281000124101 |Nutrition impaired due to limited access to healthful foods (finding)|",
+      "type": "Text box",
+      "ecl": null,
       "value": null,
-      "note": "Showing that SNOMED concepts may be used to represent the NCP etiologies"
+      "note": "Describe the root cause, e.g. food- and nutrition-related knowledge deficit concerning appropriate amount of carbohydrate intake"
     },
     {
       "title": "Signs & Symptoms",
       "code": {
-        "code": "60621009",
-        "display": "Body mass index"
+        "code": "72670004",
+        "display": "Sign"
       },
       "type": "Autocomplete",
       "ecl": "<  404684003 |Clinical finding|  ",
       "value": null,
-      "note": null
+      "note": "Use + to add more signs and symptoms",
+      "count": 1,
+      "repeatable": true
     }
   ]
 }

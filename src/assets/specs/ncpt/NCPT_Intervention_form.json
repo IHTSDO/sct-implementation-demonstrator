@@ -10,7 +10,9 @@
       "type": "Autocomplete",
       "ecl": "^  1303957004 |Nutrition Care Process Terminology reference set| AND (< 71388002 |Procedure (procedure)| )",
       "value": null,
-      "note": "Should be repeatable - The category of intervention (members of the NCPT reference set)."
+      "note": "Members of the NCPT reference set. Use + to add more interventions.",
+      "count": 1,
+      "repeatable": true
     },
     {
       "title": "Comments",
@@ -27,9 +29,9 @@
       "title": "Frequency",
       "code": null,
       "type": "Select (Single)",
-      "ecl": "< 307444008 |Frequency per week (qualifier value)|",
+      "ecl": "< 307438009 |Frequency per day (qualifier value)| OR < 307444008 |Frequency per week (qualifier value)|",
       "value": null,
-      "note": "How often the intervention is administered.\t"
+      "note": "How often the intervention is administered, e.g. Twice a day"
     }
   ]
 }
