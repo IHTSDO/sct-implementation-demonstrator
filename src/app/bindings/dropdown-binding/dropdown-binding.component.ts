@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, OnInit, Output, OnDestroy } from '@angu
 import { TerminologyService } from '../../services/terminology.service';
 import { FormControl } from '@angular/forms';
 import { MatFormFieldAppearance } from '@angular/material/form-field';
-import { Subject, takeUntil, startWith, map, switchMap } from 'rxjs';
+import { Subject, takeUntil, startWith, map, switchMap, of } from 'rxjs';
 
 @Component({
   selector: 'app-dropdown-binding',
@@ -29,13 +29,19 @@ export class DropdownBindingComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     // Re-expand when the edition or language changes so displays follow the selection.
+    // A binding may instead carry a fixed `options` list (e.g. non-SNOMED categories).
     let firstLoad = true;
-    this.terminologyService.editionAndLanguageNow$()
-      .pipe(
-        switchMap(() => this.terminologyService.expandBindingAnswerValueSet(this.binding, '', 0, 1500)),
-        takeUntil(this.destroy$)
-      )
-      .subscribe(res => {
+    const staticOptions: any[] | null = Array.isArray(this.binding?.options) && this.binding.options.length
+      ? this.binding.options
+      : null;
+    const options$ = staticOptions
+      ? of({ expansion: { contains: staticOptions } })
+      : this.terminologyService.editionAndLanguageNow$().pipe(
+          switchMap(() => this.terminologyService.expandBindingAnswerValueSet(this.binding, '', 0, 1500))
+        );
+    options$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((res: any) => {
         this.options = res?.expansion?.contains ?? [];
         if (firstLoad) {
           this.applyInitialValue();

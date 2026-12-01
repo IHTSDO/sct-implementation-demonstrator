@@ -134,3 +134,33 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 ::ng-deep .bindings-data-dialog-mobile .mat-mdc-dialog-surface {
   border-radius: 0 !important;
 }
+
+/* Binding info menu (bindings viewer): let long ECL / URLs wrap instead of overflowing */
+.mat-mdc-menu-panel.binding-info-menu {
+  max-width: min(640px, calc(100vw - 32px));
+}
+
+.binding-info-menu .mat-mdc-menu-item {
+  height: auto;
+  min-height: 48px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  align-items: flex-start;
+}
+
+.binding-info-menu .mat-mdc-menu-item .mat-mdc-menu-item-text {
+  white-space: normal;
+  min-width: 0;
+}
+
+.binding-info-menu h4 {
+  margin: 0 0 4px;
+}
+
+.binding-info-menu pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.45;
+}

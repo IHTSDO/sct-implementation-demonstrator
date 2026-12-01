@@ -56,7 +56,7 @@
         }
         <div class="actions">
           @if (getBindingType(binding) != 'Section header') {
-            <button mat-icon-button color="primary" [matMenuTriggerFor]="substancePopoverMenu" [disabled]="!binding.code && !binding.ecl && !binding.valueSetUrl && !binding.eclTemplate">
+            <button mat-icon-button color="primary" [matMenuTriggerFor]="substancePopoverMenu" [disabled]="!binding.code && !binding.ecl && !binding.valueSetUrl && !binding.eclTemplate && !binding.options?.length">
               <mat-icon>info</mat-icon>
             </button>
           }
@@ -70,7 +70,7 @@
               <mat-icon>remove</mat-icon>
             </button>
           }
-          <mat-menu #substancePopoverMenu="matMenu" xPosition="before">
+          <mat-menu #substancePopoverMenu="matMenu" xPosition="before" class="binding-info-menu">
             @if (binding.code) {
               <span mat-menu-item [disableRipple]="true" (click)="$event.stopPropagation()"
                 (click)="copyToClipboard(binding.code?.code + ' |' + binding.code?.display + '|')">
@@ -93,6 +93,13 @@
                 (click)="copyToClipboard(binding.ecl)">
                 <h4 class="mb-0">Answer terminology binding (ECL)</h4>
                 <pre>{{ binding.ecl }}</pre>
+              </span>
+            }
+            @if (binding.options?.length) {
+              <span mat-menu-item [disableRipple]="true" (click)="$event.stopPropagation()"
+                (click)="copyToClipboard(optionsAsText(binding))">
+                <h4 class="mb-0">Answer options (fixed list)</h4>
+                <pre>{{ optionsAsText(binding) }}</pre>
               </span>
             }
             @if (isLinked(binding)) {

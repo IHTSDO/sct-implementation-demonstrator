@@ -53,6 +53,13 @@ export class BindingsViewerComponent implements OnInit, OnChanges {
     return this.normalizeBindingType(binding?.type);
   }
 
+  /** Fixed answer options (bindings without ECL), one per line; coded options show their code. */
+  optionsAsText(binding: any): string {
+    return (binding?.options ?? [])
+      .map((o: any) => o?.code ? `${o.code} |${o.display ?? ''}|` : `${o?.display ?? ''}`)
+      .join('\n');
+  }
+
   isLinked(binding: any): boolean {
     return isLinkedBinding(binding);
   }
