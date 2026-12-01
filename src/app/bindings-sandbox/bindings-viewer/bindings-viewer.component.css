@@ -212,3 +212,34 @@ mat-hint, mat-error {
     width: 100%;
     min-width: 0;
 }
+
+/* Group binding: child fields share one row; the whole row repeats */
+.group-title {
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0 0 8px;
+}
+
+.group-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.group-cell {
+    display: flex;
+    align-items: center;
+    min-width: 160px;
+}
+
+.group-note {
+    font-size: 12px;
+    color: #4b5563;
+    margin: -4px 0 8px;
+}
+
+/* Keep group columns aligned across rows regardless of which row buttons are shown */
+.group-control .actions {
+    min-width: 144px;
+}

@@ -757,9 +757,21 @@ export class BindingsSandboxComponent implements OnInit, OnDestroy {
     this.fhirQuestionnaireStr = JSON.stringify(this.fhirQuestionnaire, null, 2);
   }
 
-  createItemForBinding(binding: any, index: number) {
-    const baseItem: any = this.initializeBaseItem(binding, index);
+  createItemForBinding(binding: any, index: number, linkIdPrefix = '') {
+    const baseItem: any = this.initializeBaseItem(binding, index, linkIdPrefix);
     baseItem.extension = [];
+
+    if (binding.type === 'Group') {
+      // Repeating row of fields: SDC grid table (gtable), one group instance per row.
+      baseItem.extension.push(this.getItemControlExtension('gtable', 'Group table'));
+      if (binding.repeatable) {
+        baseItem.repeats = true;
+      }
+      baseItem.item = (binding.bindings ?? [])
+        .map((child: any, childIndex: number) => this.createItemForBinding(child, childIndex, `${baseItem.linkId}.`))
+        .filter((child: any) => !!child);
+      return baseItem;
+    }
 
     if (['Select (Single)', 'Select (Multiple)', 'Options', 'Autocomplete', 'Multi-prefix search select'].includes(binding.type)) {
       baseItem.extension = this.getExtensionForSelectableTypes();
@@ -792,9 +804,9 @@ export class BindingsSandboxComponent implements OnInit, OnDestroy {
     return baseItem;
   }
 
-  initializeBaseItem(binding: any, index: number) {
+  initializeBaseItem(binding: any, index: number, linkIdPrefix = '') {
     const item: any = {
-      linkId: (index + 1).toString(),
+      linkId: `${linkIdPrefix}${index + 1}`,
       text: binding.title,
       type: this.getQuestionnaireItemType(binding.type)
     };
@@ -827,6 +839,8 @@ export class BindingsSandboxComponent implements OnInit, OnDestroy {
         return 'integer';
       case 'Decimal':
         return 'decimal';
+      case 'Group':
+        return 'group';
       default:
         console.warn(`Unhandled binding type: ${type}`);
         return null;
@@ -838,6 +852,19 @@ export class BindingsSandboxComponent implements OnInit, OnDestroy {
       url: 'http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-preferredTerminologyServer',
       valueUrl: 'https://snomedbrowser.org/fhir'
     }];
+  }
+
+  getItemControlExtension(code: string, display: string) {
+    return {
+      url: 'http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl',
+      valueCodeableConcept: {
+        coding: [{
+          system: 'http://hl7.org/fhir/questionnaire-item-control',
+          code,
+          display
+        }]
+      }
+    };
   }
 
   getAutocompleteExtension() {

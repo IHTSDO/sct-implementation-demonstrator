@@ -34,6 +34,11 @@ export class BindingsViewerComponent implements OnInit, OnChanges {
       this.spec?.bindings?.forEach((binding: any) => {
         binding.count = binding.count ?? 1;
         binding.type = this.normalizeBindingType(binding.type);
+        // Group children render once per group row; they are not repeatable on their own.
+        (binding.bindings ?? []).forEach((child: any) => {
+          child.count = 1;
+          child.type = this.normalizeBindingType(child.type);
+        });
       });
     }
   }
@@ -46,6 +51,13 @@ export class BindingsViewerComponent implements OnInit, OnChanges {
   }
 
   removeRow(binding: any) {
+    if (binding.bindings?.length) {
+      // Drop the values captured in the Group row being removed.
+      const prefix = `${binding.title} [${binding.count}] / `;
+      Object.keys(this.output).filter(key => key.startsWith(prefix)).forEach(key => delete this.output[key]);
+      this.outputStr = JSON.stringify(this.output, null, 2);
+      this.refreshResponse();
+    }
     binding.count--;
   }
 
@@ -58,6 +70,18 @@ export class BindingsViewerComponent implements OnInit, OnChanges {
     return (binding?.options ?? [])
       .map((o: any) => o?.code ? `${o.code} |${o.display ?? ''}|` : `${o?.display ?? ''}`)
       .join('\n');
+  }
+
+  /** Output key for a child field in a given row of a Group binding. */
+  groupKey(group: any, row: number, child: any): string {
+    return `${group.title} [${row + 1}] / ${child.title}`;
+  }
+
+  /** Whether the info menu has anything to show for this binding (or, for a Group, its children). */
+  hasInfo(binding: any): boolean {
+    const own = !!(binding?.code || binding?.ecl || binding?.valueSetUrl || binding?.eclTemplate ||
+      binding?.options?.length || binding?.unit);
+    return own || (binding?.bindings ?? []).some((child: any) => this.hasInfo(child));
   }
 
   isLinked(binding: any): boolean {
@@ -87,7 +111,8 @@ export class BindingsViewerComponent implements OnInit, OnChanges {
       'Integer',
       'Decimal',
       'Checkbox',
-      'Checkbox multiple'
+      'Checkbox multiple',
+      'Group'
     ].includes(this.getBindingType(binding));
   }
 
@@ -118,6 +143,8 @@ export class BindingsViewerComponent implements OnInit, OnChanges {
         return 'Checkbox';
       case 'checkbox multiple':
         return 'Checkbox multiple';
+      case 'group':
+        return 'Group';
       default:
         return type || '';
     }
@@ -150,6 +177,7 @@ export class BindingsViewerComponent implements OnInit, OnChanges {
       }
     }
     for (let [key, value] of Object.entries(this.output)) {
+        this.response[key] = this.response[key] ?? {};
         if (this.output[key].code) {
           this.response[key].code = this.output[key].code;
         }

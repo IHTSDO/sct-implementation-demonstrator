@@ -164,3 +164,12 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
   font-size: 12px;
   line-height: 1.45;
 }
+
+.binding-info-menu .binding-info-group-child {
+  padding: 12px 16px 0;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.7;
+}

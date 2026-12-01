@@ -4,59 +4,30 @@
 @if (spec?.description) {
   <p class="spec-description" [innerHTML]="spec.description"></p>
 }
-@for (binding of spec.bindings; track binding; let i = $index) {
+@for (binding of spec.bindings; track binding) {
   <div class="output-panel" [ngClass]="{ 'border-question' : binding.count > 1 }">
     @for (num of [].constructor(binding.count); track num; let i = $index) {
-      <div class="row control">
-        @if (isLinked(binding)) {
-          <app-linked-binding
-            [binding]="binding"
-            [sourceConcept]="sourceValues[binding.linkedFrom] ?? null"
-            [sourceTitle]="bindingTitleById(binding.linkedFrom)"
-            [editionUri]="editionUri"
-            class="grow"
-            (selectionChange)="optionSelected(binding.title, binding.code, $event)">
-          </app-linked-binding>
-        } @else {
-        @if (getBindingType(binding) == 'Autocomplete') {
-          <app-autocomplete-binding [binding]="binding" [editionUri]="editionUri" class="grow" (selectionChange)="optionSelected(binding.title, binding.code, $event); recordSourceValue(binding, $event)"></app-autocomplete-binding>
+      @if (getBindingType(binding) == 'Group' && i === 0) {
+        <div class="group-title">{{ binding.title }}</div>
+        @if (binding.note) {
+          <div class="group-note" [innerHTML]="binding.note"></div>
         }
-        @if (getBindingType(binding) == 'Select (Single)' || getBindingType(binding) == 'Select (Multiple)') {
-          <app-dropdown-binding [binding]="binding" class="grow" (selectionChange)="optionSelected(binding.title, binding.code, $event); recordSourceValue(binding, $event)"></app-dropdown-binding>
-        }
-        @if (getBindingType(binding) == 'Options') {
-          <app-radios-binding [binding]="binding" class="grow" (selectionChange)="optionSelected(binding.title, binding.code, $event); recordSourceValue(binding, $event)"></app-radios-binding>
-        }
-        @if (getBindingType(binding) == 'Multi-prefix search select') {
-          <app-multi-prefix-select-binding [binding]="binding" [editionUri]="editionUri" [expansionCount]="500" class="grow" (selectionChange)="optionSelected(binding.title, binding.code, $event)"></app-multi-prefix-select-binding>
-        }
-        @if (getBindingType(binding) == 'Section header') {
-          <span class="title grow">{{ binding.title }}</span>
-        }
-        @if (getBindingType(binding) == 'Text box') {
-          <app-textbox-binding [binding]="binding" class="grow" (textChange)="optionSelected(binding.title, binding.code, $event)"></app-textbox-binding>
-        }
-        @if (getBindingType(binding) == 'Integer') {
-          <app-integer-binding [binding]="binding" class="grow" (textChange)="optionSelected(binding.title, binding.code, $event)"></app-integer-binding>
-        }
-        @if (getBindingType(binding) == 'Decimal') {
-          <app-decimal-binding [binding]="binding" class="grow" (textChange)="optionSelected(binding.title, binding.code, $event)"></app-decimal-binding>
-        }
-        @if (getBindingType(binding) == 'Checkbox') {
-          <app-checkbox-binding [binding]="binding" class="grow" (selectionChange)="optionSelected(binding.title, binding.code, $event)"></app-checkbox-binding>
-        }
-        @if (getBindingType(binding) == 'Checkbox multiple') {
-          <app-checkbox-multiple-binding [binding]="binding" class="grow" (selectionChange)="optionSelected(binding.title, binding.code, $event)"></app-checkbox-multiple-binding>
-        }
-        @if (!isSupportedBindingType(binding)) {
-          <div class="unsupported-binding grow">
-            Unsupported binding type: <code>{{ binding.type }}</code>
+      }
+      <div class="row control" [class.group-control]="getBindingType(binding) == 'Group'">
+        @if (getBindingType(binding) == 'Group') {
+          <div class="group-row grow">
+            @for (child of binding.bindings; track child) {
+              <div class="group-cell" [style.flex]="child.flex ?? (getBindingType(child) == 'Decimal' || getBindingType(child) == 'Integer' ? '0 0 auto' : 1)">
+                <ng-container *ngTemplateOutlet="control; context: { $implicit: child, key: groupKey(binding, i, child) }"></ng-container>
+              </div>
+            }
           </div>
-        }
+        } @else {
+          <ng-container *ngTemplateOutlet="control; context: { $implicit: binding, key: binding.title }"></ng-container>
         }
         <div class="actions">
           @if (getBindingType(binding) != 'Section header') {
-            <button mat-icon-button color="primary" [matMenuTriggerFor]="substancePopoverMenu" [disabled]="!binding.code && !binding.ecl && !binding.valueSetUrl && !binding.eclTemplate && !binding.options?.length">
+            <button mat-icon-button color="primary" [matMenuTriggerFor]="substancePopoverMenu" [disabled]="!hasInfo(binding)">
               <mat-icon>info</mat-icon>
             </button>
           }
@@ -71,50 +42,14 @@
             </button>
           }
           <mat-menu #substancePopoverMenu="matMenu" xPosition="before" class="binding-info-menu">
-            @if (binding.code) {
-              <span mat-menu-item [disableRipple]="true" (click)="$event.stopPropagation()"
-                (click)="copyToClipboard(binding.code?.code + ' |' + binding.code?.display + '|')">
-                <h4 class="mb-0">Question terminology binding</h4>
-                <pre>{{ binding.code?.code }} |{{ binding.code?.display }}|</pre>
-              </span>
-            }
-            @if (binding.valueSetUrl) {
-              <span mat-menu-item [disableRipple]="true" (click)="$event.stopPropagation()"
-                (click)="copyToClipboard(binding.valueSetUrl)">
-                <h4 class="mb-0">Answer ValueSet URL</h4>
-                @if (binding.valueSetTitle) {
-                  <p class="bindings-viewer-vs-title">{{ binding.valueSetTitle }}</p>
+            <ng-container *ngTemplateOutlet="infoItems; context: { $implicit: binding }"></ng-container>
+            @if (getBindingType(binding) == 'Group') {
+              @for (child of binding.bindings; track child) {
+                @if (hasInfo(child)) {
+                  <div class="binding-info-group-child">{{ child.title }}</div>
+                  <ng-container *ngTemplateOutlet="infoItems; context: { $implicit: child }"></ng-container>
                 }
-                <pre>{{ binding.valueSetUrl }}</pre>
-              </span>
-            }
-            @if (binding.ecl) {
-              <span mat-menu-item [disableRipple]="true" (click)="$event.stopPropagation()"
-                (click)="copyToClipboard(binding.ecl)">
-                <h4 class="mb-0">Answer terminology binding (ECL)</h4>
-                <pre>{{ binding.ecl }}</pre>
-              </span>
-            }
-            @if (binding.options?.length) {
-              <span mat-menu-item [disableRipple]="true" (click)="$event.stopPropagation()"
-                (click)="copyToClipboard(optionsAsText(binding))">
-                <h4 class="mb-0">Answer options (fixed list)</h4>
-                <pre>{{ optionsAsText(binding) }}</pre>
-              </span>
-            }
-            @if (isLinked(binding)) {
-              <span mat-menu-item [disableRipple]="true" (click)="$event.stopPropagation()"
-                (click)="copyToClipboard(binding.eclTemplate)">
-                <h4 class="mb-0">Answer ECL template (linked to "{{ bindingTitleById(binding.linkedFrom) }}")</h4>
-                <pre>{{ binding.eclTemplate }}</pre>
-              </span>
-            }
-            @if (binding.unit) {
-              <span mat-menu-item [disableRipple]="true" (click)="$event.stopPropagation()"
-                (click)="copyToClipboard(binding.unit)">
-                <h4 class="mb-0">Unit binding</h4>
-                <pre>{{ binding.unit.code }} |{{ binding.unit.display }}|</pre>
-              </span>
+              }
             }
           </mat-menu>
         </div>
@@ -122,3 +57,100 @@
     }
   </div>
 }
+
+<ng-template #control let-binding let-key="key">
+  @if (isLinked(binding)) {
+    <app-linked-binding
+      [binding]="binding"
+      [sourceConcept]="sourceValues[binding.linkedFrom] ?? null"
+      [sourceTitle]="bindingTitleById(binding.linkedFrom)"
+      [editionUri]="editionUri"
+      class="grow"
+      (selectionChange)="optionSelected(key, binding.code, $event)">
+    </app-linked-binding>
+  } @else {
+  @if (getBindingType(binding) == 'Autocomplete') {
+    <app-autocomplete-binding [binding]="binding" [editionUri]="editionUri" class="grow" (selectionChange)="optionSelected(key, binding.code, $event); recordSourceValue(binding, $event)"></app-autocomplete-binding>
+  }
+  @if (getBindingType(binding) == 'Select (Single)' || getBindingType(binding) == 'Select (Multiple)') {
+    <app-dropdown-binding [binding]="binding" class="grow" (selectionChange)="optionSelected(key, binding.code, $event); recordSourceValue(binding, $event)"></app-dropdown-binding>
+  }
+  @if (getBindingType(binding) == 'Options') {
+    <app-radios-binding [binding]="binding" class="grow" (selectionChange)="optionSelected(key, binding.code, $event); recordSourceValue(binding, $event)"></app-radios-binding>
+  }
+  @if (getBindingType(binding) == 'Multi-prefix search select') {
+    <app-multi-prefix-select-binding [binding]="binding" [editionUri]="editionUri" [expansionCount]="500" class="grow" (selectionChange)="optionSelected(key, binding.code, $event)"></app-multi-prefix-select-binding>
+  }
+  @if (getBindingType(binding) == 'Section header') {
+    <span class="title grow">{{ binding.title }}</span>
+  }
+  @if (getBindingType(binding) == 'Text box') {
+    <app-textbox-binding [binding]="binding" class="grow" (textChange)="optionSelected(key, binding.code, $event)"></app-textbox-binding>
+  }
+  @if (getBindingType(binding) == 'Integer') {
+    <app-integer-binding [binding]="binding" class="grow" (textChange)="optionSelected(key, binding.code, $event)"></app-integer-binding>
+  }
+  @if (getBindingType(binding) == 'Decimal') {
+    <app-decimal-binding [binding]="binding" class="grow" (textChange)="optionSelected(key, binding.code, $event)"></app-decimal-binding>
+  }
+  @if (getBindingType(binding) == 'Checkbox') {
+    <app-checkbox-binding [binding]="binding" class="grow" (selectionChange)="optionSelected(key, binding.code, $event)"></app-checkbox-binding>
+  }
+  @if (getBindingType(binding) == 'Checkbox multiple') {
+    <app-checkbox-multiple-binding [binding]="binding" class="grow" (selectionChange)="optionSelected(key, binding.code, $event)"></app-checkbox-multiple-binding>
+  }
+  @if (!isSupportedBindingType(binding)) {
+    <div class="unsupported-binding grow">
+      Unsupported binding type: <code>{{ binding.type }}</code>
+    </div>
+  }
+  }
+</ng-template>
+
+<ng-template #infoItems let-binding>
+  @if (binding.code) {
+    <span mat-menu-item [disableRipple]="true" (click)="$event.stopPropagation()"
+      (click)="copyToClipboard(binding.code?.code + ' |' + binding.code?.display + '|')">
+      <h4 class="mb-0">Question terminology binding</h4>
+      <pre>{{ binding.code?.code }} |{{ binding.code?.display }}|</pre>
+    </span>
+  }
+  @if (binding.valueSetUrl) {
+    <span mat-menu-item [disableRipple]="true" (click)="$event.stopPropagation()"
+      (click)="copyToClipboard(binding.valueSetUrl)">
+      <h4 class="mb-0">Answer ValueSet URL</h4>
+      @if (binding.valueSetTitle) {
+        <p class="bindings-viewer-vs-title">{{ binding.valueSetTitle }}</p>
+      }
+      <pre>{{ binding.valueSetUrl }}</pre>
+    </span>
+  }
+  @if (binding.ecl) {
+    <span mat-menu-item [disableRipple]="true" (click)="$event.stopPropagation()"
+      (click)="copyToClipboard(binding.ecl)">
+      <h4 class="mb-0">Answer terminology binding (ECL)</h4>
+      <pre>{{ binding.ecl }}</pre>
+    </span>
+  }
+  @if (binding.options?.length) {
+    <span mat-menu-item [disableRipple]="true" (click)="$event.stopPropagation()"
+      (click)="copyToClipboard(optionsAsText(binding))">
+      <h4 class="mb-0">Answer options (fixed list)</h4>
+      <pre>{{ optionsAsText(binding) }}</pre>
+    </span>
+  }
+  @if (isLinked(binding)) {
+    <span mat-menu-item [disableRipple]="true" (click)="$event.stopPropagation()"
+      (click)="copyToClipboard(binding.eclTemplate)">
+      <h4 class="mb-0">Answer ECL template (linked to "{{ bindingTitleById(binding.linkedFrom) }}")</h4>
+      <pre>{{ binding.eclTemplate }}</pre>
+    </span>
+  }
+  @if (binding.unit) {
+    <span mat-menu-item [disableRipple]="true" (click)="$event.stopPropagation()"
+      (click)="copyToClipboard(binding.unit.code + ' |' + binding.unit.display + '|')">
+      <h4 class="mb-0">Unit binding</h4>
+      <pre>{{ binding.unit.code }} |{{ binding.unit.display }}|</pre>
+    </span>
+  }
+</ng-template>
