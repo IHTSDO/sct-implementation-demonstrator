@@ -75,37 +75,42 @@
       "count": 1
     },
     {
-      "title": "Other anthropometric measurement",
-      "code": {
-        "code": "248326004",
-        "display": "Body measure"
-      },
-      "type": "Autocomplete",
-      "ecl": "<< 248365001 |Circumference measure (observable entity)| OR << 363810004 |Body composition measure (observable entity)| OR << 248367009 |Waist/hip ratio (observable entity)| OR << 1251557006 |Waist to height ratio (observable entity)| OR << 60621009 |Body mass index (observable entity)| OR << 446974000 |BMI (body mass index) centile (observable entity)| OR < 363804004 |Body weight characteristic (observable entity)| OR < 271603002 |Height / growth measure (observable entity)|",
-      "value": null,
-      "note": "e.g. Waist circumference, Mid upper arm circumference, Waist/hip ratio, Total body fat",
-      "count": 1,
-      "repeatable": false
-    },
-    {
-      "title": "Measurement value",
+      "title": "Other anthropometric measurements",
+      "type": "Group",
       "code": null,
-      "type": "Decimal",
-      "ecl": null,
-      "value": null,
-      "note": "Value of the selected anthropometric measurement",
+      "note": "e.g. Waist circumference, Mid upper arm circumference, Waist/hip ratio, Total body fat. Use + to add another measurement.",
       "count": 1,
-      "repeatable": false
-    },
-    {
-      "title": "Measurement unit",
-      "code": null,
-      "type": "Select (Single)",
-      "ecl": "258672001 |centimeter| OR 258673006 |millimeter| OR 258683005 |kilogram| OR 118582008 |percent|",
-      "value": null,
-      "note": "Leave empty for unitless measures such as ratios",
-      "count": 1,
-      "repeatable": false
+      "repeatable": true,
+      "bindings": [
+        {
+          "title": "Measurement",
+          "code": {
+            "code": "248326004",
+            "display": "Body measure"
+          },
+          "type": "Select (Single)",
+          "ecl": "<< 248365001 |Circumference measure (observable entity)| OR << 363810004 |Body composition measure (observable entity)| OR << 248367009 |Waist/hip ratio (observable entity)| OR << 1251557006 |Waist to height ratio (observable entity)| OR << 60621009 |Body mass index (observable entity)| OR << 446974000 |BMI (body mass index) centile (observable entity)| OR < 363804004 |Body weight characteristic (observable entity)| OR < 271603002 |Height / growth measure (observable entity)|",
+          "value": null,
+          "note": null
+        },
+        {
+          "title": "Value",
+          "code": null,
+          "type": "Decimal",
+          "ecl": null,
+          "value": null,
+          "note": null
+        },
+        {
+          "title": "Unit",
+          "code": null,
+          "type": "Select (Single)",
+          "ecl": "258672001 |centimeter| OR 258673006 |millimeter| OR 258683005 |kilogram| OR 118582008 |percent|",
+          "value": null,
+          "note": null,
+          "flex": "0 0 160px"
+        }
+      ]
     },
     {
       "title": "Lab results interpretation",
