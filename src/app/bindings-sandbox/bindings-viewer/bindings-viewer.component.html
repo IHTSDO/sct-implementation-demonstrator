@@ -73,10 +73,10 @@
     <app-autocomplete-binding [binding]="binding" [editionUri]="editionUri" class="grow" (selectionChange)="optionSelected(key, binding.code, $event); recordSourceValue(binding, $event)"></app-autocomplete-binding>
   }
   @if (getBindingType(binding) == 'Select (Single)' || getBindingType(binding) == 'Select (Multiple)') {
-    <app-dropdown-binding [binding]="binding" class="grow" (selectionChange)="optionSelected(key, binding.code, $event); recordSourceValue(binding, $event)"></app-dropdown-binding>
+    <app-dropdown-binding [binding]="binding" [editionUri]="editionUri" class="grow" (selectionChange)="optionSelected(key, binding.code, $event); recordSourceValue(binding, $event)"></app-dropdown-binding>
   }
   @if (getBindingType(binding) == 'Options') {
-    <app-radios-binding [binding]="binding" class="grow" (selectionChange)="optionSelected(key, binding.code, $event); recordSourceValue(binding, $event)"></app-radios-binding>
+    <app-radios-binding [binding]="binding" [editionUri]="editionUri" class="grow" (selectionChange)="optionSelected(key, binding.code, $event); recordSourceValue(binding, $event)"></app-radios-binding>
   }
   @if (getBindingType(binding) == 'Multi-prefix search select') {
     <app-multi-prefix-select-binding [binding]="binding" [editionUri]="editionUri" [expansionCount]="500" class="grow" (selectionChange)="optionSelected(key, binding.code, $event)"></app-multi-prefix-select-binding>
@@ -97,7 +97,7 @@
     <app-checkbox-binding [binding]="binding" class="grow" (selectionChange)="optionSelected(key, binding.code, $event)"></app-checkbox-binding>
   }
   @if (getBindingType(binding) == 'Checkbox multiple') {
-    <app-checkbox-multiple-binding [binding]="binding" class="grow" (selectionChange)="optionSelected(key, binding.code, $event)"></app-checkbox-multiple-binding>
+    <app-checkbox-multiple-binding [binding]="binding" [editionUri]="editionUri" class="grow" (selectionChange)="optionSelected(key, binding.code, $event)"></app-checkbox-multiple-binding>
   }
   @if (!isSupportedBindingType(binding)) {
     <div class="unsupported-binding grow">

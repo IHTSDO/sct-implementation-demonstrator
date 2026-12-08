@@ -12,6 +12,8 @@ import { Subject, takeUntil, startWith, map, switchMap, of } from 'rxjs';
 })
 export class DropdownBindingComponent implements OnInit, OnDestroy {
   @Input()  binding!: any;
+  /** Optional edition URI to expand the answer ECL in (pins a SNOMED CT edition). */
+  @Input() editionUri?: string;
   /** Concept preselected once the options load (matched by code). */
   @Input()  initialValue: { code: string } | null = null;
   @Input()  appearance: MatFormFieldAppearance = 'fill';
@@ -37,7 +39,7 @@ export class DropdownBindingComponent implements OnInit, OnDestroy {
     const options$ = staticOptions
       ? of({ expansion: { contains: staticOptions } })
       : this.terminologyService.editionAndLanguageNow$().pipe(
-          switchMap(() => this.terminologyService.expandBindingAnswerValueSet(this.binding, '', 0, 1500))
+          switchMap(() => this.terminologyService.expandBindingAnswerValueSet(this.binding, '', 0, 1500, undefined, this.editionUri))
         );
     options$
       .pipe(takeUntil(this.destroy$))

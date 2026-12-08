@@ -11,6 +11,8 @@ import {FormBuilder} from '@angular/forms';
 })
 export class CheckBoxMultipleBindingComponent implements OnInit, OnDestroy {
   @Input() binding: any;
+  /** Optional edition URI to expand the answer ECL in (pins a SNOMED CT edition). */
+  @Input() editionUri?: string;
   @Output() selectionChange = new EventEmitter<any>();
 
   options: any[] | undefined;
@@ -39,7 +41,7 @@ export class CheckBoxMultipleBindingComponent implements OnInit, OnDestroy {
     // Controls are keyed by code, so checked state survives a reload with new displays.
     this.terminologyService.editionAndLanguageNow$()
       .pipe(
-        switchMap(() => this.terminologyService.expandBindingAnswerValueSet(this.binding, '', 0, 1500)),
+        switchMap(() => this.terminologyService.expandBindingAnswerValueSet(this.binding, '', 0, 1500, undefined, this.editionUri)),
         takeUntil(this.destroy$)
       )
       .subscribe(response => {
