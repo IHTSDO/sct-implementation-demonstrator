@@ -1,8 +1,11 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
-import { lastValueFrom } from 'rxjs';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Subject, distinctUntilChanged, filter, lastValueFrom, switchMap, takeUntil } from 'rxjs';
 import { TerminologyService } from '../services/terminology.service';
 import { RefsetViewerComponent } from '../util/refset-viewer/refset-viewer.component';
+
+/** The NCPT reference set is published in the SNOMED International Derivatives package. */
+const DERIVATIVES_EDITION_URI = 'http://snomed.info/sct/705115006';
 
 @Component({
     selector: 'app-ncpt',
@@ -10,7 +13,7 @@ import { RefsetViewerComponent } from '../util/refset-viewer/refset-viewer.compo
     styleUrl: './ncpt.component.css',
     standalone: false
 })
-export class NcptComponent implements OnInit {
+export class NcptComponent implements OnInit, OnDestroy {
 
   @ViewChild('refsetViewer') refsetViewerComponent: RefsetViewerComponent | undefined;
 
@@ -21,24 +24,55 @@ export class NcptComponent implements OnInit {
     { specFile: "NCPT_Intervention_form.json", spec: this.emptySpec },
   ];
 
+  /**
+   * Latest versioned Derivatives URI on the current server, e.g.
+   * http://snomed.info/sct/705115006/version/20260701. Undefined while resolving, or when
+   * the server has no Derivatives edition (fields then use the site-wide edition).
+   */
+  editionUri: string | undefined;
+  editionResolved = false;
+  derivativesMissing = false;
+
+  private destroy$ = new Subject<void>();
+
   constructor(private http: HttpClient, private terminologyService: TerminologyService) { }
-  
+
   ngOnInit() {
-    this.terminologyService.fhirUrlParam$.subscribe(urlParam => {
-      this.loadSpecs();
-    });
+    this.loadSpecs();
 
-    this.terminologyService.snowstormFhirBase$.subscribe(url => {
-      this.loadSpecs();
-    });
+    this.terminologyService.snowstormFhirBase$
+      .pipe(
+        filter(base => !!base),
+        distinctUntilChanged(),
+        switchMap(base => {
+          this.editionResolved = false;
+          return this.terminologyService.getLatestCodeSystemVersionFromServer(base, DERIVATIVES_EDITION_URI);
+        }),
+        takeUntil(this.destroy$)
+      )
+      .subscribe(uri => {
+        // Without a matching CodeSystem the service echoes the unversioned URI back.
+        this.derivativesMissing = !uri.startsWith(`${DERIVATIVES_EDITION_URI}/version/`);
+        this.editionUri = this.derivativesMissing ? undefined : uri;
+        this.editionResolved = true;
+        setTimeout(() => this.updateRefset());
+      });
+  }
 
-    this.terminologyService.lang$.subscribe(lang => {
-      this.loadSpecs();
-    });
+  ngOnDestroy() {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
 
-    this.terminologyService.context$.subscribe(context => {
-      this.loadSpecs();
-    });
+  /** Release date of the resolved Derivatives edition, formatted YYYY-MM-DD. */
+  get editionDate(): string {
+    const date = this.editionUri?.split('/version/')[1] ?? '';
+    return date.length === 8 ? `${date.slice(0, 4)}-${date.slice(4, 6)}-${date.slice(6)}` : date;
+  }
+
+  /** Key that recreates the bindings when the pinned edition changes. */
+  get editionKey(): string {
+    return this.editionUri ?? 'site-edition';
   }
 
   loadSpecs() {
@@ -47,32 +81,14 @@ export class NcptComponent implements OnInit {
       const data: any = await lastValueFrom(this.http.get('assets/specs/ncpt/' + spec.specFile));
       spec.spec = data;
     });
-
-    setTimeout(() => {
-      this.updateRefset();
-    }, 1000);
   }
 
   updateRefset() {
-    if (this.refsetViewerComponent) {
-      this.refsetViewerComponent.cleanAndGetMembers();
+    // Load once per viewer instance; a new edition recreates the viewer.
+    const viewer = this.refsetViewerComponent;
+    if (viewer && !viewer.refsetMembers.length && !viewer.searching) {
+      viewer.cleanAndGetMembers();
     }
-  }
-
-  setEnglishContext() {
-    this.terminologyService.setLang('en');
-  }
-
-  setSwedishContext() {
-    this.terminologyService.setContext('sv-X-46011000052107,en-X-900000000000509007');
-  }
-
-  setSwedishNursingContext() {
-    this.terminologyService.setContext('sv-X-83461000052100,sv-X-46011000052107,en-X-900000000000509007');
-  }
-
-  setSwedishPatientContext() {
-    this.terminologyService.setContext('sv-X-83461000052100,sv-X-46011000052107,en-X-900000000000509007');
   }
 
 }

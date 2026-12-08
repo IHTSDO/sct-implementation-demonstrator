@@ -11,3 +11,21 @@
 .inner-container {
     width: calc(50% - 4rem);
 }
+.edition-notice {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 1rem;
+    font-size: 13px;
+    color: var(--mat-sys-on-surface-variant, #4b5563);
+}
+
+.edition-notice mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+.edition-notice-warn {
+    color: var(--mat-sys-error, #b3261e);
+}

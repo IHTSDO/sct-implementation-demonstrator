@@ -12,23 +12,42 @@
       </span>
     </mat-menu>
   </h3>
-  <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start">
-    @for (spec of specs; track spec) {
-      <mat-tab label="{{ spec.spec.title}}">
-        <div class="container">
-          <app-bindings-viewer [spec]="spec.spec"></app-bindings-viewer>
-        </div>
-      </mat-tab>
-    }
-    <mat-tab label="NCPT Refset Viewer">
-      <div class="container">
-        <div class="inner-container">
-          <app-refset-viewer #refsetViewer [title]="'NCPT Refset Viewer'"
-            [valuesetEcl]="'^ 1303957004 |Nutrition Care Process Terminology reference set|'"
-            [refsetEditionUri]="'http://snomed.info/sct/900000000000207008'">
-          </app-refset-viewer>
-        </div>
+
+  @if (editionResolved) {
+    @if (derivativesMissing) {
+      <div class="edition-notice edition-notice-warn">
+        <mat-icon>warning</mat-icon>
+        <span>This terminology server does not provide the SNOMED CT International Derivatives edition, so the current NCPT reference set may be missing or outdated. Fields use the site-wide edition instead.</span>
       </div>
-    </mat-tab>
-  </mat-tab-group>
+    } @else {
+      <div class="edition-notice">
+        <mat-icon>inventory_2</mat-icon>
+        <span>SNOMED CT International Derivatives · {{ editionDate }}</span>
+      </div>
+    }
+  }
+
+  @for (key of [editionKey]; track key) {
+    @if (editionResolved) {
+      <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start" (selectedTabChange)="updateRefset()">
+        @for (spec of specs; track spec) {
+          <mat-tab label="{{ spec.spec.title}}">
+            <div class="container">
+              <app-bindings-viewer [spec]="spec.spec" [editionUri]="editionUri"></app-bindings-viewer>
+            </div>
+          </mat-tab>
+        }
+        <mat-tab label="NCPT Refset Viewer">
+          <div class="container">
+            <div class="inner-container">
+              <app-refset-viewer #refsetViewer [title]="'NCPT Refset Viewer'"
+                [valuesetEcl]="'^ 1303957004 |Nutrition Care Process Terminology reference set|'"
+                [refsetEditionUri]="editionUri ?? ''">
+              </app-refset-viewer>
+            </div>
+          </div>
+        </mat-tab>
+      </mat-tab-group>
+    }
+  }
 </div>
