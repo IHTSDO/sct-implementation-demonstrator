@@ -10,6 +10,8 @@ import { TerminologyService } from '../../services/terminology.service';
 })
 export class RadiosBindingComponent implements OnInit, OnDestroy {
   @Input() binding: any;
+  /** Optional FHIR base URL; defaults to the site-wide terminology server. */
+  @Input() terminologyServer?: string;
   /** Optional edition URI to expand the answer ECL in (pins a SNOMED CT edition). */
   @Input() editionUri?: string;
   /** Concept preselected when the options render (matched by code). */
@@ -28,7 +30,7 @@ export class RadiosBindingComponent implements OnInit, OnDestroy {
     // Re-expand when the edition or language changes so displays follow the selection.
     this.terminologyService.editionAndLanguageNow$()
       .pipe(
-        switchMap(() => this.terminologyService.expandBindingAnswerValueSet(this.binding, '', 0, 1500, undefined, this.editionUri)),
+        switchMap(() => this.terminologyService.expandBindingAnswerValueSet(this.binding, '', 0, 1500, this.terminologyServer, this.editionUri)),
         takeUntil(this.destroy$)
       )
       .subscribe(response => this.options = response?.expansion?.contains ?? []);

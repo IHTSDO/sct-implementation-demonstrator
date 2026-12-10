@@ -15,6 +15,8 @@ export class BindingsViewerComponent implements OnInit, OnChanges {
   @Input() showTitle: boolean = true;
   // Optional edition URI forwarded to terminology-backed bindings (pin a SNOMED edition).
   @Input() editionUri?: string;
+  /** Optional FHIR base URL for all bindings; defaults to the site-wide terminology server. */
+  @Input() terminologyServer?: string;
 
   output: any = {};
   outputStr: string = '{}';

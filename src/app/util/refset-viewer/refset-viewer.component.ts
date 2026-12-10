@@ -13,6 +13,8 @@ export class RefsetViewerComponent implements OnInit, OnChanges, OnDestroy {
   @Input() title: string = '';
   @Input() valuesetEcl: string = '';
   @Input() refsetEditionUri: string = '';
+  /** Optional FHIR base URL; defaults to the site-wide terminology server. */
+  @Input() fhirBase: string = '';
 
   private cancel$ = new Subject<void>();
 
@@ -50,7 +52,7 @@ export class RefsetViewerComponent implements OnInit, OnChanges, OnDestroy {
     this.searching = true;
   
     this.terminologyService.expandValueSetFromServer(
-      this.terminologyService.getSnowstormFhirBase(), 
+      this.fhirBase || this.terminologyService.getSnowstormFhirBase(), 
       this.refsetEditionUri, 
       this.valuesetEcl, 
       '', 
@@ -65,7 +67,9 @@ export class RefsetViewerComponent implements OnInit, OnChanges, OnDestroy {
             this.offset += this.limit;
           }
           let tempValueset = this.terminologyService.getValueSetFromExpansion(data.expansion);
-          return this.terminologyService.expandInlineValueSet(tempValueset);
+          return this.fhirBase
+            ? this.terminologyService.expandInlineValueSetFromServer(this.fhirBase, tempValueset)
+            : this.terminologyService.expandInlineValueSet(tempValueset);
         }
         return of(null); // Return an observable even when data is invalid
       }),
