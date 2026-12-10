@@ -1,11 +1,17 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { Subject, distinctUntilChanged, filter, lastValueFrom, switchMap, takeUntil } from 'rxjs';
+import { Subject, lastValueFrom, takeUntil } from 'rxjs';
 import { TerminologyService } from '../services/terminology.service';
 import { RefsetViewerComponent } from '../util/refset-viewer/refset-viewer.component';
 
-/** The NCPT reference set is published in the SNOMED International Derivatives package. */
-const DERIVATIVES_EDITION_URI = 'http://snomed.info/sct/705115006';
+/**
+ * The page always uses SnowstormX, whatever server is selected site-wide, so the NCPT reference set
+ * is guaranteed to be available. SnowstormX loads the refset (published in the International
+ * Derivatives package) into its International Edition.
+ */
+const NCPT_FHIR_BASE = 'https://implementation-demo.snomedtools.org/fhir';
+const NCPT_SERVER_NAME = 'SnowstormX';
+const INTERNATIONAL_EDITION_URI = 'http://snomed.info/sct/900000000000207008';
 
 const NCPT_REFSET_ECL = '^ 1303957004 |Nutrition Care Process Terminology reference set|';
 /** Same value set as the Problem and structured Etiology fields in Nutrition Diagnosis.json. */
@@ -28,14 +34,15 @@ export class NcptComponent implements OnInit, OnDestroy {
     { specFile: "NCPT_Intervention_form.json", spec: this.emptySpec },
   ];
 
+  readonly fhirBase = NCPT_FHIR_BASE;
+  readonly serverName = NCPT_SERVER_NAME;
+
   /**
-   * Latest versioned Derivatives URI on the current server, e.g.
-   * http://snomed.info/sct/705115006/version/20260701. Undefined while resolving, or when
-   * the server has no Derivatives edition (fields then use the site-wide edition).
+   * Latest versioned International Edition URI on SnowstormX, e.g.
+   * http://snomed.info/sct/900000000000207008/version/20260701 (unversioned if the lookup fails).
    */
   editionUri: string | undefined;
   editionResolved = false;
-  derivativesMissing = false;
 
   /** Refset viewer filter: the whole refset or only the nutrition diagnosis value set. */
   refsetView: 'all' | 'diagnoses' = 'all';
@@ -47,20 +54,10 @@ export class NcptComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.loadSpecs();
 
-    this.terminologyService.snowstormFhirBase$
-      .pipe(
-        filter(base => !!base),
-        distinctUntilChanged(),
-        switchMap(base => {
-          this.editionResolved = false;
-          return this.terminologyService.getLatestCodeSystemVersionFromServer(base, DERIVATIVES_EDITION_URI);
-        }),
-        takeUntil(this.destroy$)
-      )
+    this.terminologyService.getLatestCodeSystemVersionFromServer(NCPT_FHIR_BASE, INTERNATIONAL_EDITION_URI)
+      .pipe(takeUntil(this.destroy$))
       .subscribe(uri => {
-        // Without a matching CodeSystem the service echoes the unversioned URI back.
-        this.derivativesMissing = !uri.startsWith(`${DERIVATIVES_EDITION_URI}/version/`);
-        this.editionUri = this.derivativesMissing ? undefined : uri;
+        this.editionUri = uri;
         this.editionResolved = true;
         setTimeout(() => this.updateRefset());
       });
@@ -71,15 +68,10 @@ export class NcptComponent implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
 
-  /** Release date of the resolved Derivatives edition, formatted YYYY-MM-DD. */
+  /** Release date of the resolved edition, formatted YYYY-MM-DD (empty if unversioned). */
   get editionDate(): string {
     const date = this.editionUri?.split('/version/')[1] ?? '';
     return date.length === 8 ? `${date.slice(0, 4)}-${date.slice(4, 6)}-${date.slice(6)}` : date;
-  }
-
-  /** Key that recreates the bindings when the pinned edition changes. */
-  get editionKey(): string {
-    return this.editionUri ?? 'site-edition';
   }
 
   get refsetEcl(): string {
@@ -95,7 +87,7 @@ export class NcptComponent implements OnInit, OnDestroy {
   }
 
   updateRefset() {
-    // Load once per viewer instance; a new edition recreates the viewer.
+    // Load the refset members the first time the viewer is shown.
     const viewer = this.refsetViewerComponent;
     if (viewer && !viewer.refsetMembers.length && !viewer.searching) {
       viewer.cleanAndGetMembers();

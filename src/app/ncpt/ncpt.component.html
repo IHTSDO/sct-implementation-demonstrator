@@ -25,51 +25,43 @@
   </div>
 
   @if (editionResolved) {
-    @if (derivativesMissing) {
-      <div class="edition-notice edition-notice-warn">
-        <mat-icon>warning</mat-icon>
-        <span>This terminology server does not provide the SNOMED CT International Derivatives edition, so the current NCPT reference set may be missing or outdated. Fields use the site-wide edition instead.</span>
-      </div>
-    } @else {
-      <div class="edition-notice">
-        <mat-icon>inventory_2</mat-icon>
-        <span>SNOMED CT International Derivatives · {{ editionDate }}</span>
-      </div>
-    }
-  }
+    <div class="edition-notice">
+      <mat-icon>inventory_2</mat-icon>
+      <span>
+        Terminology: {{ serverName }} · SNOMED CT International Edition{{ editionDate ? ' ' + editionDate : '' }},
+        including the NCPT reference set. This page does not follow the terminology server selected for the rest of the site.
+      </span>
+    </div>
 
-  @for (key of [editionKey]; track key) {
-    @if (editionResolved) {
-      <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start" (selectedTabChange)="updateRefset()">
-        @for (spec of specs; track spec) {
-          <mat-tab label="{{ spec.spec.title}}">
-            <div class="container">
-              <app-bindings-viewer [spec]="spec.spec" [editionUri]="editionUri"></app-bindings-viewer>
-            </div>
-          </mat-tab>
-        }
-        <mat-tab label="NCPT Refset Viewer">
+    <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start" (selectedTabChange)="updateRefset()">
+      @for (spec of specs; track spec) {
+        <mat-tab label="{{ spec.spec.title}}">
           <div class="container">
-            <div class="inner-container">
-              <mat-button-toggle-group class="refset-filter" [(ngModel)]="refsetView" aria-label="Refset members to show">
-                <mat-button-toggle value="all">All members</mat-button-toggle>
-                <mat-button-toggle value="diagnoses">Nutrition diagnoses</mat-button-toggle>
-              </mat-button-toggle-group>
-              <p class="refset-filter-note">
-                @if (refsetView === 'diagnoses') {
-                  Nutrition diagnosis value set, used by the Problem and Etiology (nutrition problem) fields.
-                } @else {
-                  All members of the NCPT reference set{{ editionUri ? ' in International Derivatives ' + editionDate : '' }}.
-                }
-              </p>
-              <app-refset-viewer #refsetViewer [title]="'NCPT Refset Viewer'"
-                [valuesetEcl]="refsetEcl"
-                [refsetEditionUri]="editionUri ?? ''">
-              </app-refset-viewer>
-            </div>
+            <app-bindings-viewer [spec]="spec.spec" [editionUri]="editionUri" [terminologyServer]="fhirBase"></app-bindings-viewer>
           </div>
         </mat-tab>
-      </mat-tab-group>
-    }
+      }
+      <mat-tab label="NCPT Refset Viewer">
+        <div class="container">
+          <div class="inner-container">
+            <mat-button-toggle-group class="refset-filter" [(ngModel)]="refsetView" aria-label="Refset members to show">
+              <mat-button-toggle value="all">All members</mat-button-toggle>
+              <mat-button-toggle value="diagnoses">Nutrition diagnoses</mat-button-toggle>
+            </mat-button-toggle-group>
+            <p class="refset-filter-note">
+              @if (refsetView === 'diagnoses') {
+                Nutrition diagnosis value set, used by the Problem and Etiology (nutrition problem) fields.
+              } @else {
+                All members of the NCPT reference set.
+              }
+            </p>
+            <app-refset-viewer #refsetViewer [title]="'NCPT Refset Viewer'"
+              [valuesetEcl]="refsetEcl"
+              [refsetEditionUri]="editionUri ?? ''" [fhirBase]="fhirBase">
+            </app-refset-viewer>
+          </div>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
   }
 </div>
