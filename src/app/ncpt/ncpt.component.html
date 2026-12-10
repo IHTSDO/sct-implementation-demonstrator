@@ -13,6 +13,17 @@
     </mat-menu>
   </h3>
 
+  <div class="demo-disclaimer">
+    <mat-icon color="primary">info</mat-icon>
+    <span>
+      This is a demonstrator of how SNOMED CT and the NCPT reference set can be used to record Nutrition Care Process data.
+      It is not a complete NCPT template. For authoritative information on the Nutrition Care Process (NCP) and the
+      Nutrition Care Process Terminology (NCPT), refer to the
+      <a href="https://www.eatrightpro.org/" target="_blank" rel="noopener">Academy of Nutrition and Dietetics</a>
+      and the <a href="https://www.ncpro.org/" target="_blank" rel="noopener">eNCPT</a>.
+    </span>
+  </div>
+
   @if (editionResolved) {
     @if (derivativesMissing) {
       <div class="edition-notice edition-notice-warn">
@@ -40,8 +51,19 @@
         <mat-tab label="NCPT Refset Viewer">
           <div class="container">
             <div class="inner-container">
+              <mat-button-toggle-group class="refset-filter" [(ngModel)]="refsetView" aria-label="Refset members to show">
+                <mat-button-toggle value="all">All members</mat-button-toggle>
+                <mat-button-toggle value="diagnoses">Nutrition diagnoses</mat-button-toggle>
+              </mat-button-toggle-group>
+              <p class="refset-filter-note">
+                @if (refsetView === 'diagnoses') {
+                  Nutrition diagnosis value set, used by the Problem and Etiology (nutrition problem) fields.
+                } @else {
+                  All members of the NCPT reference set{{ editionUri ? ' in International Derivatives ' + editionDate : '' }}.
+                }
+              </p>
               <app-refset-viewer #refsetViewer [title]="'NCPT Refset Viewer'"
-                [valuesetEcl]="'^ 1303957004 |Nutrition Care Process Terminology reference set|'"
+                [valuesetEcl]="refsetEcl"
                 [refsetEditionUri]="editionUri ?? ''">
               </app-refset-viewer>
             </div>

@@ -7,6 +7,10 @@ import { RefsetViewerComponent } from '../util/refset-viewer/refset-viewer.compo
 /** The NCPT reference set is published in the SNOMED International Derivatives package. */
 const DERIVATIVES_EDITION_URI = 'http://snomed.info/sct/705115006';
 
+const NCPT_REFSET_ECL = '^ 1303957004 |Nutrition Care Process Terminology reference set|';
+/** Same value set as the Problem and structured Etiology fields in Nutrition Diagnosis.json. */
+const NCPT_DIAGNOSIS_ECL = `${NCPT_REFSET_ECL} AND (< 404684003 |Clinical finding| OR < 413350009 |Finding with explicit context (situation)|)`;
+
 @Component({
     selector: 'app-ncpt',
     templateUrl: './ncpt.component.html',
@@ -32,6 +36,9 @@ export class NcptComponent implements OnInit, OnDestroy {
   editionUri: string | undefined;
   editionResolved = false;
   derivativesMissing = false;
+
+  /** Refset viewer filter: the whole refset or only the nutrition diagnosis value set. */
+  refsetView: 'all' | 'diagnoses' = 'all';
 
   private destroy$ = new Subject<void>();
 
@@ -73,6 +80,10 @@ export class NcptComponent implements OnInit, OnDestroy {
   /** Key that recreates the bindings when the pinned edition changes. */
   get editionKey(): string {
     return this.editionUri ?? 'site-edition';
+  }
+
+  get refsetEcl(): string {
+    return this.refsetView === 'diagnoses' ? NCPT_DIAGNOSIS_ECL : NCPT_REFSET_ECL;
   }
 
   loadSpecs() {

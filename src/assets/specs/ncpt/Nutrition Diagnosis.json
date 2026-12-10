@@ -56,7 +56,20 @@
       "note": "NCP etiology categories"
     },
     {
-      "title": "Etiology",
+      "title": "Etiology (nutrition problem)",
+      "code": {
+        "code": "405534009",
+        "display": "Adverse incident contributing factor"
+      },
+      "type": "Autocomplete",
+      "ecl": "^ 1303957004 |Nutrition Care Process Terminology reference set|   AND (<  404684003 |Clinical finding|  OR <  413350009 |Finding with explicit context (situation)| )",
+      "value": null,
+      "note": "Use when the etiology is another nutrition problem (members of the NCPT nutrition diagnosis value set). Use + to add more",
+      "count": 1,
+      "repeatable": true
+    },
+    {
+      "title": "Etiology note",
       "code": {
         "code": "405534009",
         "display": "Adverse incident contributing factor"
@@ -64,7 +77,7 @@
       "type": "Text box",
       "ecl": null,
       "value": null,
-      "note": "Describe the root cause, e.g. food- and nutrition-related knowledge deficit concerning appropriate amount of carbohydrate intake"
+      "note": "Free-text description of the root cause, e.g. food- and nutrition-related knowledge deficit concerning appropriate amount of carbohydrate intake"
     },
     {
       "title": "Signs & Symptoms",
