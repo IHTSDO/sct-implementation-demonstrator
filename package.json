@@ -100,7 +100,9 @@
     "http-proxy-middleware@^3": "^3.0.11",
     "terser@^5": "^5.51.3",
     "tar@^7": "^8.0.2",
-    "websocket-driver@^0.7": "^0.8.3"
+    "websocket-driver@^0.7": "^0.8.3",
+    "css-what@^6": "^8.1.0",
+    "css-what@^7": "^8.1.0"
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "21.2.32",
