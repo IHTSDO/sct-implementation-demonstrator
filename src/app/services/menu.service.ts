@@ -43,6 +43,7 @@ export class MenuService {
     },
     {
       key: "ncptRefset",
+      highlighted: true,
       name: "NCPT Refset",
       subtitle: "clinicalDemo",
       type: "internal",
