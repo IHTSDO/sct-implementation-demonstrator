@@ -551,7 +551,8 @@ export class TerminologyService {
       );
   }
 
-  getValueSetFromExpansion(expansion: any): any {
+  /** Builds an inline ValueSet with the expansion's codes, in `version` (default: the site-wide edition). */
+  getValueSetFromExpansion(expansion: any, version?: string): any {
     let valueset: { resourceType: string; parameter: any[] } = {
       resourceType: 'Parameters',
       parameter: []
@@ -566,7 +567,7 @@ export class TerminologyService {
         include: [
           {
             system: 'http://snomed.info/sct',
-            version: this.fhirUrlParam,
+            version: version || this.fhirUrlParam,
             concept: [] as { code: string; }[] // Explicitly define the type
           }
         ]

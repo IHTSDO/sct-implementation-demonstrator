@@ -66,7 +66,8 @@ export class RefsetViewerComponent implements OnInit, OnChanges, OnDestroy {
           if (this.total > this.offset + this.limit) {
             this.offset += this.limit;
           }
-          let tempValueset = this.terminologyService.getValueSetFromExpansion(data.expansion);
+          // Re-expand in the same edition as the refset, which may differ from the site-wide one.
+          let tempValueset = this.terminologyService.getValueSetFromExpansion(data.expansion, this.refsetEditionUri);
           return this.fhirBase
             ? this.terminologyService.expandInlineValueSetFromServer(this.fhirBase, tempValueset)
             : this.terminologyService.expandInlineValueSet(tempValueset);
