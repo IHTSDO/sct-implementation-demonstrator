@@ -1,8 +1,10 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { Subject, lastValueFrom, takeUntil } from 'rxjs';
 import { TerminologyService } from '../services/terminology.service';
 import { RefsetViewerComponent } from '../util/refset-viewer/refset-viewer.component';
+import { BindingsViewerComponent } from '../bindings-sandbox/bindings-viewer/bindings-viewer.component';
 
 /**
  * The page always uses SnowstormX, whatever server is selected site-wide, so the NCPT reference set
@@ -26,6 +28,7 @@ const NCPT_DIAGNOSIS_ECL = `${NCPT_REFSET_ECL} AND (< 404684003 |Clinical findin
 export class NcptComponent implements OnInit, OnDestroy {
 
   @ViewChild('refsetViewer') refsetViewerComponent: RefsetViewerComponent | undefined;
+  @ViewChildren(BindingsViewerComponent) formViewers!: QueryList<BindingsViewerComponent>;
 
   emptySpec: any = {};
   specs = [
@@ -44,12 +47,21 @@ export class NcptComponent implements OnInit, OnDestroy {
   editionUri: string | undefined;
   editionResolved = false;
 
+  /** Active tab: the forms in order, then the refset viewer. */
+  selectedTab = 0;
+  /** Bumped by Save to recreate the forms empty (simulated save, nothing is stored). */
+  formsVersion = 0;
+
   /** Refset viewer filter: the whole refset or only the nutrition diagnosis value set. */
   refsetView: 'all' | 'diagnoses' = 'all';
 
   private destroy$ = new Subject<void>();
 
-  constructor(private http: HttpClient, private terminologyService: TerminologyService) { }
+  constructor(
+    private http: HttpClient,
+    private terminologyService: TerminologyService,
+    private snackBar: MatSnackBar
+  ) { }
 
   ngOnInit() {
     this.loadSpecs();
@@ -76,6 +88,53 @@ export class NcptComponent implements OnInit, OnDestroy {
 
   get refsetEcl(): string {
     return this.refsetView === 'diagnoses' ? NCPT_DIAGNOSIS_ECL : NCPT_REFSET_ECL;
+  }
+
+  nextForm() {
+    this.selectedTab = Math.min(this.selectedTab + 1, this.specs.length - 1);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /** Demo only: nothing is stored. Clear the forms and go back to the first one. */
+  simulateSave() {
+    this.snackBar.open(
+      'Demo only: the record was not saved. In a real system it would be stored in the EHR. The forms have been cleared.',
+      'OK',
+      { duration: 8000 }
+    );
+    this.formsVersion++;
+    this.selectedTab = 0;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /** Observations captured so far across all forms. */
+  get capturedEntries(): any[] {
+    return (this.formViewers?.toArray() ?? []).flatMap(viewer => viewer.responseBundle?.entry ?? []);
+  }
+
+  /** Download one FHIR collection Bundle with the Observations from all forms. */
+  downloadBundle() {
+    const entries = this.capturedEntries;
+    if (!entries.length) {
+      this.snackBar.open('Nothing to download yet: fill in at least one field.', 'OK', { duration: 5000 });
+      return;
+    }
+    const bundle = {
+      resourceType: 'Bundle',
+      type: 'collection',
+      timestamp: new Date().toISOString(),
+      entry: entries.map(resource => ({
+        fullUrl: `urn:uuid:${crypto.randomUUID()}`,
+        resource
+      }))
+    };
+    const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/fhir+json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'ncpt-demo-bundle.json';
+    link.click();
+    URL.revokeObjectURL(url);
   }
 
   loadSpecs() {

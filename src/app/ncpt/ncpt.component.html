@@ -33,11 +33,31 @@
       </span>
     </div>
 
-    <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start" (selectedTabChange)="updateRefset()">
-      @for (spec of specs; track spec) {
+    <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start" [(selectedIndex)]="selectedTab" (selectedTabChange)="updateRefset()">
+      @for (spec of specs; track spec; let index = $index, last = $last) {
         <mat-tab label="{{ spec.spec.title}}">
           <div class="container">
-            <app-bindings-viewer [spec]="spec.spec" [editionUri]="editionUri" [terminologyServer]="fhirBase"></app-bindings-viewer>
+            @for (version of [formsVersion]; track version) {
+              <app-bindings-viewer [spec]="spec.spec" [editionUri]="editionUri" [terminologyServer]="fhirBase"></app-bindings-viewer>
+            }
+            <div class="form-actions">
+              @if (!last) {
+                <button mat-flat-button color="primary" (click)="nextForm()">
+                  Next: {{ specs[index + 1].spec.title }}
+                  <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+                </button>
+              } @else {
+                <button mat-stroked-button color="primary" (click)="downloadBundle()"
+                  matTooltip="Download a FHIR Bundle with the Observations from all forms">
+                  <mat-icon>download</mat-icon>
+                  Download FHIR Bundle
+                </button>
+                <button mat-flat-button color="primary" (click)="simulateSave()">
+                  <mat-icon>save</mat-icon>
+                  Save
+                </button>
+              }
+            </div>
           </div>
         </mat-tab>
       }
