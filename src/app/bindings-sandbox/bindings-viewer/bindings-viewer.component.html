@@ -99,6 +99,9 @@
   @if (getBindingType(binding) == 'Checkbox multiple') {
     <app-checkbox-multiple-binding [binding]="binding" [editionUri]="editionUri" [terminologyServer]="terminologyServer" class="grow" (selectionChange)="optionSelected(key, binding.code, $event)"></app-checkbox-multiple-binding>
   }
+  @if (getBindingType(binding) == 'Calculated') {
+    <app-calculated-binding [binding]="binding" [value]="calculatedValue(binding)" [error]="calculatedError(binding)" class="grow"></app-calculated-binding>
+  }
   @if (!isSupportedBindingType(binding)) {
     <div class="unsupported-binding grow">
       Unsupported binding type: <code>{{ binding.type }}</code>
@@ -144,6 +147,13 @@
       (click)="copyToClipboard(binding.eclTemplate)">
       <h4 class="mb-0">Answer ECL template (linked to "{{ bindingTitleById(binding.linkedFrom) }}")</h4>
       <pre>{{ binding.eclTemplate }}</pre>
+    </span>
+  }
+  @if (binding.calculatedExpression) {
+    <span mat-menu-item [disableRipple]="true" (click)="$event.stopPropagation()"
+      (click)="copyToClipboard(binding.calculatedExpression)">
+      <h4 class="mb-0">Calculated expression (FHIRPath, SDC)</h4>
+      <pre>{{ binding.calculatedExpression }}</pre>
     </span>
   }
   @if (binding.unit) {

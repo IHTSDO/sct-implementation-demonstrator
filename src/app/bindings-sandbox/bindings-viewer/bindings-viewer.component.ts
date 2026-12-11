@@ -2,6 +2,7 @@ import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/cor
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { SnackAlertComponent } from 'src/app/alerts/snack-alert';
 import { LinkedConcept, isLinkedBinding, toLinkedConcept } from 'src/app/bindings/linked-binding/linked-binding.utils';
+import { CalculatedExpression } from 'src/app/bindings/calculated-binding/calculated-expression';
 
 @Component({
     selector: 'app-bindings-viewer',
@@ -29,6 +30,9 @@ export class BindingsViewerComponent implements OnInit, OnChanges {
   /** Concept currently selected in each link-source field, keyed by binding id. */
   sourceValues: Record<string, LinkedConcept | null> = {};
 
+  /** Parsed SDC calculatedExpression (or parse error) per Calculated binding. */
+  private calculations = new Map<any, { expression?: CalculatedExpression; error?: string }>();
+
   constructor(private _snackBar: MatSnackBar) { } 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['spec']) {
@@ -42,7 +46,56 @@ export class BindingsViewerComponent implements OnInit, OnChanges {
           child.type = this.normalizeBindingType(child.type);
         });
       });
+      this.compileCalculations();
     }
+  }
+
+  /** Parse every Calculated binding's expression once per spec; unknown %variables are reported. */
+  private compileCalculations(): void {
+    this.calculations = new Map();
+    const ids = new Set((this.spec?.bindings ?? []).map((b: any) => b.id).filter((id: any) => !!id));
+    (this.spec?.bindings ?? [])
+      .filter((binding: any) => binding.type === 'Calculated')
+      .forEach((binding: any) => {
+        try {
+          const expression = new CalculatedExpression(binding.calculatedExpression ?? '');
+          const unknown = expression.variables.filter(name => !ids.has(name));
+          this.calculations.set(binding, unknown.length
+            ? { error: `Unknown variable: ${unknown.map(name => '%' + name).join(', ')}` }
+            : { expression });
+        } catch (error: any) {
+          this.calculations.set(binding, { error: `Invalid calculated expression: ${error?.message ?? error}` });
+        }
+      });
+  }
+
+  /** Recompute Calculated bindings from the current values of the fields they reference. */
+  private updateCalculations(): void {
+    this.calculations.forEach(({ expression }, binding) => {
+      if (!expression) {
+        return;
+      }
+      const variables: Record<string, number | null> = {};
+      expression.variables.forEach(name => {
+        const source = this.spec.bindings.find((b: any) => b.id === name);
+        const raw = source ? this.output[source.title]?.value : null;
+        variables[name] = raw === null || raw === undefined || raw === '' ? null : Number(raw);
+      });
+      const value = expression.evaluate(variables);
+      if (value === null) {
+        delete this.output[binding.title];
+      } else {
+        this.output[binding.title] = binding.code ? { code: binding.code, value } : { value };
+      }
+    });
+  }
+
+  calculatedValue(binding: any): number | null {
+    return this.output[binding.title]?.value ?? null;
+  }
+
+  calculatedError(binding: any): string | null {
+    return this.calculations.get(binding)?.error ?? null;
   }
 
   ngOnInit(): void {
@@ -82,7 +135,7 @@ export class BindingsViewerComponent implements OnInit, OnChanges {
   /** Whether the info menu has anything to show for this binding (or, for a Group, its children). */
   hasInfo(binding: any): boolean {
     const own = !!(binding?.code || binding?.ecl || binding?.valueSetUrl || binding?.eclTemplate ||
-      binding?.options?.length || binding?.unit);
+      binding?.options?.length || binding?.unit || binding?.calculatedExpression);
     return own || (binding?.bindings ?? []).some((child: any) => this.hasInfo(child));
   }
 
@@ -114,7 +167,8 @@ export class BindingsViewerComponent implements OnInit, OnChanges {
       'Decimal',
       'Checkbox',
       'Checkbox multiple',
-      'Group'
+      'Group',
+      'Calculated'
     ].includes(this.getBindingType(binding));
   }
 
@@ -147,6 +201,8 @@ export class BindingsViewerComponent implements OnInit, OnChanges {
         return 'Checkbox multiple';
       case 'group':
         return 'Group';
+      case 'calculated':
+        return 'Calculated';
       default:
         return type || '';
     }
@@ -162,7 +218,8 @@ export class BindingsViewerComponent implements OnInit, OnChanges {
     if (!code) {
       delete this.output[title].code;
     }
-   
+
+    this.updateCalculations();
     this.outputStr = JSON.stringify(this.output, null, 2);
     this.refreshResponse();
   }

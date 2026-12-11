@@ -1,0 +1,15 @@
+<div class="row-container">
+  <div>{{ binding.title }}</div>
+  <output class="calculated-value" [class.empty]="value === null" [attr.aria-label]="binding.title">
+    {{ value === null ? '—' : value }}
+  </output>
+  @if (binding.unit?.display) {
+    <div>{{ binding.unit.display }}</div>
+  }
+  <mat-icon class="calculated-icon" matTooltip="Calculated: {{ binding.calculatedExpression }}">functions</mat-icon>
+</div>
+@if (error) {
+  <div class="calculated-error">{{ error }}</div>
+} @else if (binding.note) {
+  <div class="calculated-note">{{ binding.note }}</div>
+}

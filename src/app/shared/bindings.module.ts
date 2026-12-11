@@ -1,4 +1,5 @@
 import { NgModule } from '@angular/core';
+import { CalculatedBindingComponent } from '../bindings/calculated-binding/calculated-binding.component';
 import { AutocompleteBindingComponent } from '../bindings/autocomplete-binding/autocomplete-binding.component';
 import { CheckBoxBindingComponent } from '../bindings/checkbox-binding/checkbox-binding.component';
 import { CheckBoxMultipleBindingComponent } from '../bindings/checkbox-multiple-binding/checkbox-multiple-binding.component';
@@ -22,6 +23,7 @@ import { AppMaterialModule } from './app-material.module';
 
 const DECLARATIONS = [
   AutocompleteBindingComponent,
+  CalculatedBindingComponent,
   CheckBoxBindingComponent,
   CheckBoxMultipleBindingComponent,
   DecimalBindingComponent,

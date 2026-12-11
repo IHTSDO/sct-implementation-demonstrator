@@ -790,11 +790,15 @@ export class BindingsSandboxComponent implements OnInit, OnDestroy {
       baseItem.repeats = true;
     }
 
-    if (binding.type === 'Decimal' && binding.unit) {
+    if (binding.type === 'Calculated') {
+      this.addCalculatedExpression(baseItem, binding);
+    }
+
+    if ((binding.type === 'Decimal' || binding.type === 'Calculated') && binding.unit) {
       baseItem.extension.push({
         url: 'http://hl7.org/fhir/StructureDefinition/questionnaire-unit',
         valueCoding: {
-          system: binding.unit.system,
+          system: binding.unit.system ?? 'http://snomed.info/sct',
           code: binding.unit.code,
           display: binding.unit.display
         }
@@ -838,6 +842,7 @@ export class BindingsSandboxComponent implements OnInit, OnDestroy {
       case 'Integer':
         return 'integer';
       case 'Decimal':
+      case 'Calculated':
         return 'decimal';
       case 'Group':
         return 'group';
@@ -878,6 +883,41 @@ export class BindingsSandboxComponent implements OnInit, OnDestroy {
         }]
       }
     };
+  }
+
+  /**
+   * SDC calculated item: one `variable` per referenced field (its answer value, by linkId) and the
+   * spec's FHIRPath `calculatedExpression` unchanged. The item is read-only.
+   */
+  addCalculatedExpression(item: any, binding: any): void {
+    const expression: string = binding.calculatedExpression ?? '';
+    item.readOnly = true;
+    const names = new Set<string>();
+    for (const match of expression.matchAll(/%([A-Za-z_][A-Za-z0-9_]*)/g)) {
+      names.add(match[1]);
+    }
+    names.forEach((name) => {
+      const sourceIndex = this.bindings.findIndex((b) => b.id === name);
+      if (sourceIndex < 0) {
+        return;
+      }
+      item.extension.push({
+        url: 'http://hl7.org/fhir/StructureDefinition/variable',
+        valueExpression: {
+          name,
+          language: 'text/fhirpath',
+          expression: `%resource.repeat(item).where(linkId='${sourceIndex + 1}').answer.value`
+        }
+      });
+    });
+    item.extension.push({
+      url: 'http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-calculatedExpression',
+      valueExpression: {
+        description: binding.title,
+        language: 'text/fhirpath',
+        expression
+      }
+    });
   }
 
   /**

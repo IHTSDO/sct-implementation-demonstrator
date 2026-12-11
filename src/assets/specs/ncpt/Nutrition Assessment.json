@@ -41,6 +41,7 @@
       "repeatable": false
     },
     {
+      "id": "weight",
       "title": "Body weight",
       "code": {
         "code": "27113001",
@@ -58,6 +59,7 @@
       "count": 1
     },
     {
+      "id": "height",
       "title": "Body height",
       "code": {
         "code": "1153637007",
@@ -73,6 +75,23 @@
       "note": null,
       "repeatable": false,
       "count": 1
+    },
+    {
+      "id": "bmi",
+      "title": "Body mass index",
+      "code": {
+        "code": "60621009",
+        "display": "Body mass index"
+      },
+      "type": "Calculated",
+      "calculatedExpression": "(%weight / (%height / 100).power(2)).round(1)",
+      "unit": {
+        "code": "258896009",
+        "display": "kg/m²"
+      },
+      "note": "Calculated from body weight and body height",
+      "count": 1,
+      "repeatable": false
     },
     {
       "title": "Other anthropometric measurements",
