@@ -1,10 +1,14 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Subject, lastValueFrom, takeUntil } from 'rxjs';
 import { TerminologyService } from '../services/terminology.service';
 import { RefsetViewerComponent } from '../util/refset-viewer/refset-viewer.component';
 import { BindingsViewerComponent } from '../bindings-sandbox/bindings-viewer/bindings-viewer.component';
+import { NcptBundleDialogComponent, NcptBundleDialogData } from './ncpt-bundle-dialog/ncpt-bundle-dialog.component';
+
+const BUNDLE_FILE_NAME = 'ncpt-demo-bundle.json';
 
 /**
  * The page always uses SnowstormX, whatever server is selected site-wide, so the NCPT reference set
@@ -60,7 +64,8 @@ export class NcptComponent implements OnInit, OnDestroy {
   constructor(
     private http: HttpClient,
     private terminologyService: TerminologyService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private dialog: MatDialog
   ) { }
 
   ngOnInit() {
@@ -112,14 +117,13 @@ export class NcptComponent implements OnInit, OnDestroy {
     return (this.formViewers?.toArray() ?? []).flatMap(viewer => viewer.responseBundle?.entry ?? []);
   }
 
-  /** Download one FHIR collection Bundle with the Observations from all forms. */
-  downloadBundle() {
+  /** One FHIR collection Bundle with the Observations from all forms, or null when nothing was captured. */
+  private buildBundle(): any | null {
     const entries = this.capturedEntries;
     if (!entries.length) {
-      this.snackBar.open('Nothing to download yet: fill in at least one field.', 'OK', { duration: 5000 });
-      return;
+      return null;
     }
-    const bundle = {
+    return {
       resourceType: 'Bundle',
       type: 'collection',
       timestamp: new Date().toISOString(),
@@ -128,11 +132,39 @@ export class NcptComponent implements OnInit, OnDestroy {
         resource
       }))
     };
+  }
+
+  private notifyEmptyBundle() {
+    this.snackBar.open('Nothing captured yet: fill in at least one field.', 'OK', { duration: 5000 });
+  }
+
+  /** Show the combined FHIR Bundle in a JSON viewer dialog. */
+  viewBundle() {
+    const bundle = this.buildBundle();
+    if (!bundle) {
+      this.notifyEmptyBundle();
+      return;
+    }
+    const data: NcptBundleDialogData = {
+      jsonString: JSON.stringify(bundle, null, 2),
+      fileName: BUNDLE_FILE_NAME,
+      entryCount: bundle.entry.length
+    };
+    this.dialog.open(NcptBundleDialogComponent, { data, width: '900px', maxWidth: '95vw', maxHeight: '90vh' });
+  }
+
+  /** Download the combined FHIR Bundle. */
+  downloadBundle() {
+    const bundle = this.buildBundle();
+    if (!bundle) {
+      this.notifyEmptyBundle();
+      return;
+    }
     const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/fhir+json' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'ncpt-demo-bundle.json';
+    link.download = BUNDLE_FILE_NAME;
     link.click();
     URL.revokeObjectURL(url);
   }

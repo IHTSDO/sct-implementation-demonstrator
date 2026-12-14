@@ -47,6 +47,11 @@
                   <mat-icon iconPositionEnd>arrow_forward</mat-icon>
                 </button>
               } @else {
+                <button mat-stroked-button color="primary" (click)="viewBundle()"
+                  matTooltip="View the FHIR Bundle with the Observations from all forms">
+                  <mat-icon>data_object</mat-icon>
+                  View FHIR Bundle
+                </button>
                 <button mat-stroked-button color="primary" (click)="downloadBundle()"
                   matTooltip="Download a FHIR Bundle with the Observations from all forms">
                   <mat-icon>download</mat-icon>

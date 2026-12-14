@@ -1,0 +1,24 @@
+<div class="fhir-dialog">
+  <h2 mat-dialog-title class="dialog-title">
+    FHIR Bundle
+    <span class="entry-count">{{ data.entryCount }} Observation{{ data.entryCount === 1 ? '' : 's' }}</span>
+  </h2>
+
+  <mat-dialog-content class="dialog-content">
+    <div class="output-wrapper">
+      <div class="json-actions">
+        <button mat-icon-button (click)="download()" matTooltip="Download">
+          <mat-icon fontIcon="cloud_download"></mat-icon>
+        </button>
+        <button mat-icon-button (click)="copy()" matTooltip="Copy">
+          <mat-icon fontIcon="content_copy"></mat-icon>
+        </button>
+      </div>
+      <pre highlight-js [options]="{}" [lang]="'json'" class="fhir-output" [textContent]="data.jsonString"></pre>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end" class="dialog-actions">
+    <button mat-stroked-button mat-dialog-close>Close</button>
+  </mat-dialog-actions>
+</div>

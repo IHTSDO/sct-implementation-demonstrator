@@ -27,6 +27,7 @@ import { SubsetValidatorComponent } from './implementation-course/subset-validat
 import { LicenseAgreementComponent } from './license-agreement/license-agreement.component';
 import { MedicinalProductClassesComponent } from './medicinal-product-classes/medicinal-product-classes.component';
 import { NcptComponent } from './ncpt/ncpt.component';
+import { NcptBundleDialogComponent } from './ncpt/ncpt-bundle-dialog/ncpt-bundle-dialog.component';
 import { PrescriptionMainComponent } from './prescription/prescription-main/prescription-main.component';
 import { CreateRootModuleComponent } from './questionnaires/create-root-module/create-root-module.component';
 import { FhirServerSettingsModalComponent } from './questionnaires/fhir-server-settings-modal/fhir-server-settings-modal.component';
@@ -73,6 +74,7 @@ initializeApp(firebaseConfig);
     LicenseAgreementComponent,
     MedicinalProductClassesComponent,
     NcptComponent,
+    NcptBundleDialogComponent,
     PrescriptionMainComponent,
     CreateRootModuleComponent,
     FhirServerSettingsModalComponent,
