@@ -16,7 +16,6 @@ import { HomeComponent } from './home/home.component';
 import { SubsetValidatorComponent } from './implementation-course/subset-validator/subset-validator.component';
 import { LoincMainComponent } from './loinc/loinc-main/loinc-main.component';
 import { MedicinalProductClassesComponent } from './medicinal-product-classes/medicinal-product-classes.component';
-import { NcptComponent } from './ncpt/ncpt.component';
 import { PrescriptionMainComponent } from './prescription/prescription-main/prescription-main.component';
 import { CreateRootModuleComponent } from './questionnaires/create-root-module/create-root-module.component';
 import { FhirServerSettingsModalComponent } from './questionnaires/fhir-server-settings-modal/fhir-server-settings-modal.component';
@@ -48,7 +47,7 @@ const routes: Routes = [
   { path: 'snoguess/install', component: AddToHomeComponent },
   { path: 'snoguess/scoreboard', component: ScoreboardComponent },
   { path: 'context', component: ContextMainComponent },
-  { path: 'ncpt', component: NcptComponent },
+  { path: 'ncpt', loadChildren: () => import('./ncpt/ncpt.module').then((m) => m.NcptModule) },
   { path: 'loinc', component: LoincMainComponent },
   { path: 'sv-demo', component: SvDemoComponent },
   { path: 'cancer-reporting', component: CancerReportingComponent },
