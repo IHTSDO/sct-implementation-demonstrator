@@ -10,3 +10,9 @@
 .action-row:hover{
     cursor: pointer; /* Change cursor to pointer */
 }
+.member-count {
+    margin-left: 8px;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--mat-sys-on-surface-variant, #4b5563);
+}

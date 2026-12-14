@@ -1,3 +1,4 @@
+import { ClipboardModule } from '@angular/cdk/clipboard';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { AppMaterialModule } from '../shared/app-material.module';
@@ -11,6 +12,7 @@ import { NcptComponent } from './ncpt.component';
   declarations: [NcptComponent, NcptBundleDialogComponent],
   imports: [
     AppMaterialModule,
+    ClipboardModule,
     BindingsModule,
     UiSharedModule,
     RouterModule.forChild([{ path: '', component: NcptComponent }]),

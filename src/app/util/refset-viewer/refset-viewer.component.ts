@@ -42,6 +42,7 @@ export class RefsetViewerComponent implements OnInit, OnChanges, OnDestroy {
   public cleanAndGetMembers() {
     this.refsetMembers = [];
     this.offset = 0;
+    this.total = 0;
     this.getRefsetMembers();
   }
 

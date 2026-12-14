@@ -78,16 +78,19 @@
         <div class="container">
           <div class="inner-container">
             <mat-button-toggle-group class="refset-filter" [(ngModel)]="refsetView" aria-label="Refset members to show">
-              <mat-button-toggle value="all">All members</mat-button-toggle>
-              <mat-button-toggle value="diagnoses">Nutrition diagnoses</mat-button-toggle>
-            </mat-button-toggle-group>
-            <p class="refset-filter-note">
-              @if (refsetView === 'diagnoses') {
-                Nutrition diagnosis value set, used by the Problem and Etiology (nutrition problem) fields.
-              } @else {
-                All members of the NCPT reference set.
+              @for (view of refsetViews; track view.value) {
+                <mat-button-toggle [value]="view.value">{{ view.label }}</mat-button-toggle>
               }
-            </p>
+            </mat-button-toggle-group>
+            <p class="refset-filter-note">{{ refsetNote }}</p>
+            <div class="refset-ecl">
+              <span class="refset-ecl-label">ECL</span>
+              <code>{{ refsetEcl }}</code>
+              <button mat-icon-button [cdkCopyToClipboard]="refsetEcl" (cdkCopyToClipboardCopied)="eclCopied()"
+                matTooltip="Copy ECL" aria-label="Copy ECL">
+                <mat-icon>content_copy</mat-icon>
+              </button>
+            </div>
             <app-refset-viewer #refsetViewer [title]="'NCPT Refset Viewer'"
               [valuesetEcl]="refsetEcl"
               [refsetEditionUri]="editionUri ?? ''" [fhirBase]="fhirBase">

@@ -22,6 +22,29 @@ const INTERNATIONAL_EDITION_URI = 'http://snomed.info/sct/900000000000207008';
 const NCPT_REFSET_ECL = '^ 1303957004 |Nutrition Care Process Terminology reference set|';
 /** Same value set as the Problem and structured Etiology fields in Nutrition Diagnosis.json. */
 const NCPT_DIAGNOSIS_ECL = `${NCPT_REFSET_ECL} AND (< 404684003 |Clinical finding| OR < 413350009 |Finding with explicit context (situation)|)`;
+/** Same value set as the Intervention type field in NCPT_Intervention_form.json. */
+const NCPT_INTERVENTION_ECL = `${NCPT_REFSET_ECL} AND < 71388002 |Procedure|`;
+
+export type RefsetView = 'all' | 'diagnoses' | 'interventions';
+
+/** Refset viewer filters: each one is an ECL query run against the terminology server. */
+const REFSET_VIEWS: Record<RefsetView, { label: string; ecl: string; note: string }> = {
+  all: {
+    label: 'All members',
+    ecl: NCPT_REFSET_ECL,
+    note: 'All members of the NCPT reference set.'
+  },
+  diagnoses: {
+    label: 'Nutrition diagnoses',
+    ecl: NCPT_DIAGNOSIS_ECL,
+    note: 'Nutrition diagnosis value set, used by the Problem and Etiology (nutrition problem) fields.'
+  },
+  interventions: {
+    label: 'Nutrition interventions',
+    ecl: NCPT_INTERVENTION_ECL,
+    note: 'Nutrition intervention value set, used by the Intervention type field.'
+  }
+};
 
 @Component({
     selector: 'app-ncpt',
@@ -56,8 +79,9 @@ export class NcptComponent implements OnInit, OnDestroy {
   /** Bumped by Save to recreate the forms empty (simulated save, nothing is stored). */
   formsVersion = 0;
 
-  /** Refset viewer filter: the whole refset or only the nutrition diagnosis value set. */
-  refsetView: 'all' | 'diagnoses' = 'all';
+  /** Refset viewer filter: the whole refset or one of the value sets used by the forms. */
+  refsetView: RefsetView = 'all';
+  readonly refsetViews = Object.entries(REFSET_VIEWS).map(([value, view]) => ({ value, ...view }));
 
   private destroy$ = new Subject<void>();
 
@@ -92,7 +116,15 @@ export class NcptComponent implements OnInit, OnDestroy {
   }
 
   get refsetEcl(): string {
-    return this.refsetView === 'diagnoses' ? NCPT_DIAGNOSIS_ECL : NCPT_REFSET_ECL;
+    return REFSET_VIEWS[this.refsetView].ecl;
+  }
+
+  get refsetNote(): string {
+    return REFSET_VIEWS[this.refsetView].note;
+  }
+
+  eclCopied() {
+    this.snackBar.open('ECL copied to the clipboard', 'OK', { duration: 2000 });
   }
 
   nextForm() {

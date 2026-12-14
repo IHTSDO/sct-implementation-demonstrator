@@ -9,7 +9,8 @@
 }
 
 .inner-container {
-    width: calc(50% - 4rem);
+    width: 100%;
+    max-width: 1200px;
 }
 .edition-notice {
     display: flex;
@@ -65,4 +66,28 @@
 
 .form-actions .start-over {
   margin-right: auto;
+}
+
+.refset-ecl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 4px;
+  padding: 4px 4px 4px 12px;
+  border-radius: 8px;
+  background: var(--mat-sys-surface-container, #f3f4f6);
+}
+
+.refset-ecl-label {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--mat-sys-on-surface-variant, #4b5563);
+}
+
+.refset-ecl code {
+  flex: 1;
+  font-size: 12px;
+  word-break: break-word;
 }
