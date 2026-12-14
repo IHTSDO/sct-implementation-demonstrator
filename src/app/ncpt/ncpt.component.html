@@ -38,9 +38,17 @@
         <mat-tab label="{{ spec.spec.title}}">
           <div class="container">
             @for (version of [formsVersion]; track version) {
-              <app-bindings-viewer [spec]="spec.spec" [editionUri]="editionUri" [terminologyServer]="fhirBase"></app-bindings-viewer>
+              <app-bindings-viewer [spec]="spec.spec" [editionUri]="editionUri" [terminologyServer]="fhirBase"
+                (responseBundleChange)="onResponseChange()"></app-bindings-viewer>
             }
             <div class="form-actions">
+              @if (hasCapturedData) {
+                <button mat-button class="start-over" (click)="startOver()"
+                  matTooltip="Clear all forms and start a new record">
+                  <mat-icon>restart_alt</mat-icon>
+                  Start over
+                </button>
+              }
               @if (!last) {
                 <button mat-flat-button color="primary" (click)="nextForm()">
                   Next: {{ specs[index + 1].spec.title }}

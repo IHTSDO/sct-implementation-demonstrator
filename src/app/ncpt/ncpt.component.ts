@@ -109,7 +109,25 @@ export class NcptComponent implements OnInit, OnDestroy {
     );
     this.formsVersion++;
     this.selectedTab = 0;
+    this.hasCapturedData = false;
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /** True when any form has captured at least one value; drives the Start over button. */
+  hasCapturedData = false;
+
+  /** Recompute after the viewers settle, so the flag never changes mid change detection. */
+  onResponseChange() {
+    setTimeout(() => this.hasCapturedData = this.capturedEntries.length > 0);
+  }
+
+  /** Clear every form and return to the first one, without the simulated save. */
+  startOver() {
+    this.formsVersion++;
+    this.selectedTab = 0;
+    this.hasCapturedData = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    this.snackBar.open('The forms have been cleared.', 'OK', { duration: 3000 });
   }
 
   /** Observations captured so far across all forms. */

@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, OnInit, SimpleChanges } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { SnackAlertComponent } from 'src/app/alerts/snack-alert';
 import { LinkedConcept, isLinkedBinding, toLinkedConcept } from 'src/app/bindings/linked-binding/linked-binding.utils';
@@ -18,6 +18,8 @@ export class BindingsViewerComponent implements OnInit, OnChanges {
   @Input() editionUri?: string;
   /** Optional FHIR base URL for all bindings; defaults to the site-wide terminology server. */
   @Input() terminologyServer?: string;
+  /** Emits the FHIR response Bundle each time it is rebuilt. */
+  @Output() responseBundleChange = new EventEmitter<any>();
 
   output: any = {};
   outputStr: string = '{}';
@@ -327,6 +329,7 @@ export class BindingsViewerComponent implements OnInit, OnChanges {
       }
     }
     this.responseBundleStr = JSON.stringify(this.responseBundle, null, 2);
+    this.responseBundleChange.emit(this.responseBundle);
   }
 
   copyToClipboard(ecl: string) {
