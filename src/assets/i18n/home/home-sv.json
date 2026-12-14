@@ -38,7 +38,7 @@
       "description": "En implementeringsdemo av LOINC-ontologin som täcker laboratorieremisser, provsvar och FHIR-resurser."
     },
     "ncptRefset": {
-      "name": "NCPT Refset",
+      "name": "Nutrition Care Process Terminology-demonstrator",
       "description": "En klinisk demonstration av NCPT (Nutrition Care Process Terminology) referensuppsättning."
     },
     "maturityFramework": {

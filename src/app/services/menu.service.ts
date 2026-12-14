@@ -44,7 +44,7 @@ export class MenuService {
     {
       key: "ncptRefset",
       highlighted: true,
-      name: "NCPT Refset",
+      name: "Nutrition Care Process Terminology Demonstrator",
       subtitle: "clinicalDemo",
       type: "internal",
       url: "/ncpt",

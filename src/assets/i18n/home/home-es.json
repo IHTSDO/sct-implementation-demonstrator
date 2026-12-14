@@ -37,7 +37,7 @@
       "description": "Pedidos y resultados de laboratorio usando la ontología LOINC integrada con SNOMED CT."
     },
     "ncptRefset": {
-      "name": "NCPT Refset",
+      "name": "Demostrador de Nutrition Care Process Terminology",
       "description": "Demuestra el conjunto de referencia NCPT (Terminología del Proceso de Cuidado Nutricional)."
     },
     "maturityFramework": {
