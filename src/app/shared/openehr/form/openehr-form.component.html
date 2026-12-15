@@ -1,0 +1,170 @@
+<form class="oe-form" *transloco="let t; scope: 'openehr'; prefix: 'openehr.form'" (submit)="$event.preventDefault()" autocomplete="off">
+  <ng-container *ngTemplateOutlet="children; context: { $implicit: root, level: 0 }"></ng-container>
+
+  <ng-template #children let-parent let-level="level">
+    @for (def of parent.def.children; track def.id) {
+      @for (item of instances(parent, def); track item; let index = $index; let count = $count) {
+        @if (def.kind === 'group') {
+          <fieldset class="group" [class.nested]="level > 0">
+            <legend>
+              <span>{{ def.name }}</span>
+              @if (meaning(item); as m) {
+                <span class="meaning" [class.suggested]="m.suggested" [matTooltip]="t(m.suggested ? 'suggestedMeaning' : 'archetypeMeaning')">SCT {{ m.code }}</span>
+              }
+              @if (count > 1) {
+                <button mat-icon-button type="button" (click)="remove(parent, def, index)" [attr.aria-label]="t('remove', { name: def.name })"><mat-icon>delete_outline</mat-icon></button>
+              }
+            </legend>
+            <ng-container *ngTemplateOutlet="children; context: { $implicit: item, level: level + 1 }"></ng-container>
+          </fieldset>
+        } @else {
+          <div class="field" [class.wide]="option(item)?.type === 'coded-search' || option(item)?.type === 'text'">
+            <ng-container *ngTemplateOutlet="field; context: { $implicit: item }"></ng-container>
+            <div class="field-foot">
+              @if (def.options.length > 1) {
+                <mat-button-toggle-group class="answer-as" hideSingleSelectionIndicator [value]="item.option" (change)="setOption(item, $event.value)" [attr.aria-label]="t('answerAs')">
+                  @for (o of def.options; track $index) {
+                    <mat-button-toggle [value]="$index">{{ t('types.' + optionKey(o)) }}</mat-button-toggle>
+                  }
+                </mat-button-toggle-group>
+              }
+              @if (meaning(item); as m) {
+                <span class="meaning" [class.suggested]="m.suggested" [matTooltip]="t(m.suggested ? 'suggestedMeaning' : 'archetypeMeaning')">SCT {{ m.code }}</span>
+              }
+              @if (count > 1) {
+                <button mat-icon-button type="button" (click)="remove(parent, def, index)" [attr.aria-label]="t('remove', { name: def.name })"><mat-icon>delete_outline</mat-icon></button>
+              }
+            </div>
+          </div>
+        }
+      }
+      @if (canAdd(parent, def)) {
+        <button mat-button color="accent" type="button" class="add" (click)="add(parent, def)"><mat-icon>add</mat-icon>{{ t('add', { name: def.name }) }}</button>
+      }
+    }
+  </ng-template>
+
+  <ng-template #field let-item>
+    @let o = option(item);
+    @let name = item.def.name + (item.def.required ? ' *' : '');
+    @switch (o?.type) {
+      @case ('coded-search') {
+        <app-autocomplete-binding class="full" appearance="outline" [binding]="search(item).binding" [term]="search(item).term" (selectionChange)="setConcept(item, $event)"></app-autocomplete-binding>
+        <p class="ecl" [matTooltip]="t('eclHint')">ECL <code>{{ o!.ecl }}</code></p>
+      }
+      @case ('coded-list') {
+        <mat-form-field appearance="outline">
+          <mat-label>{{ name }}</mat-label>
+          <mat-select [name]="item.def.id" [(ngModel)]="item.value.code" (ngModelChange)="emit()" [ngModelOptions]="{ standalone: true }">
+            <mat-option>{{ t('noAnswer') }}</mat-option>
+            @for (code of o!.codes; track code.code) {
+              <mat-option [value]="code.code">{{ code.text ?? code.code }}</mat-option>
+            }
+          </mat-select>
+          @if (answerHint(item); as hint) {
+            <mat-hint>{{ hint }}</mat-hint>
+          }
+        </mat-form-field>
+      }
+      @case ('ordinal') {
+        <mat-form-field appearance="outline">
+          <mat-label>{{ name }}</mat-label>
+          <mat-select [(ngModel)]="item.value.code" (ngModelChange)="emit()" [ngModelOptions]="{ standalone: true }">
+            <mat-option>{{ t('noAnswer') }}</mat-option>
+            @for (code of o!.codes; track code.code) {
+              <mat-option [value]="code.code">{{ code.ordinal }} · {{ code.text ?? code.code }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      }
+      @case ('quantity') {
+        <div class="inline">
+          <ng-container *ngTemplateOutlet="number; context: { $implicit: item, suffix: o!.units!.length === 1 ? item.value.units : '' }"></ng-container>
+          @if (o!.units!.length > 1) {
+            <mat-form-field appearance="outline" class="units">
+              <mat-label>{{ t('unit') }}</mat-label>
+              <mat-select [(ngModel)]="item.value.units" (ngModelChange)="emit()" [ngModelOptions]="{ standalone: true }">
+                @for (u of o!.units; track u.units) {
+                  <mat-option [value]="u.units">{{ u.units }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          } @else if (!o!.units!.length) {
+            <mat-form-field appearance="outline" class="units">
+              <mat-label>{{ t('unitOpen') }}</mat-label>
+              <input matInput [(ngModel)]="item.value.units" (ngModelChange)="emit()" [ngModelOptions]="{ standalone: true }" />
+            </mat-form-field>
+          }
+        </div>
+      }
+      @case ('proportion') {
+        <ng-container *ngTemplateOutlet="number; context: { $implicit: item, suffix: '%' }"></ng-container>
+      }
+      @case ('count') {
+        <ng-container *ngTemplateOutlet="number; context: { $implicit: item, suffix: '' }"></ng-container>
+      }
+      @case ('boolean') {
+        <div class="bool">
+          <span class="bool-label">{{ name }}</span>
+          <mat-button-toggle-group [value]="item.value.bool ?? null" (change)="item.value.bool = $event.value; emit()" [attr.aria-label]="item.def.name">
+            <mat-button-toggle [value]="true">{{ t('yes') }}</mat-button-toggle>
+            <mat-button-toggle [value]="false">{{ t('no') }}</mat-button-toggle>
+          </mat-button-toggle-group>
+        </div>
+      }
+      @case ('datetime') {
+        <div class="inline">
+          <mat-form-field appearance="outline">
+            <mat-label>{{ name }}</mat-label>
+            <input matInput type="date" [value]="datePart(item)" (change)="setDateTime(item, $any($event.target).value, timePart(item))" />
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="units">
+            <mat-label>{{ t('time') }}</mat-label>
+            <input matInput type="time" [value]="timePart(item)" [disabled]="!datePart(item)" (change)="setDateTime(item, datePart(item), $any($event.target).value)" />
+          </mat-form-field>
+        </div>
+      }
+      @case ('date') {
+        <mat-form-field appearance="outline">
+          <mat-label>{{ name }}</mat-label>
+          <input matInput type="date" [(ngModel)]="item.value.text" (ngModelChange)="emit()" [ngModelOptions]="{ standalone: true }" />
+        </mat-form-field>
+      }
+      @case ('time') {
+        <mat-form-field appearance="outline">
+          <mat-label>{{ name }}</mat-label>
+          <input matInput type="time" [(ngModel)]="item.value.text" (ngModelChange)="emit()" [ngModelOptions]="{ standalone: true }" />
+        </mat-form-field>
+      }
+      @case ('duration') {
+        <mat-form-field appearance="outline">
+          <mat-label>{{ name }}</mat-label>
+          <input matInput placeholder="P3D" [(ngModel)]="item.value.text" (ngModelChange)="emit()" [ngModelOptions]="{ standalone: true }" />
+          <mat-hint [class.error]="error(item)">{{ t('durationHint') }}</mat-hint>
+        </mat-form-field>
+      }
+      @case ('text') {
+        <mat-form-field appearance="outline" class="full">
+          <mat-label>{{ name }}</mat-label>
+          <textarea matInput rows="2" [(ngModel)]="item.value.text" (ngModelChange)="emit()" [ngModelOptions]="{ standalone: true }"></textarea>
+        </mat-form-field>
+      }
+      @default {
+        <p class="unsupported"><mat-icon>block</mat-icon><span><strong>{{ item.def.name }}</strong> {{ t('unsupported', { type: item.def.node.values[0]?.rmType ?? '' }) }}</span></p>
+      }
+    }
+  </ng-template>
+
+  <ng-template #number let-item let-suffix="suffix">
+    <mat-form-field appearance="outline">
+      <mat-label>{{ item.def.name + (item.def.required ? ' *' : '') }}</mat-label>
+      <input matInput type="number" step="any" [(ngModel)]="item.value.number" (ngModelChange)="emit()" [ngModelOptions]="{ standalone: true }" [attr.aria-invalid]="!!error(item)" />
+      @if (suffix) {
+        <span matTextSuffix>{{ suffix }}</span>
+      }
+      @if (error(item); as e) {
+        <mat-hint class="error">{{ t('errors.' + e, { range: range(item) }) }}</mat-hint>
+      }
+    </mat-form-field>
+  </ng-template>
+</form>

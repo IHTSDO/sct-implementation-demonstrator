@@ -1,0 +1,771 @@
+{
+  "close": "Close",
+  "json": {
+    "copy": "Copy",
+    "copied": "Copied",
+    "download": "Download JSON"
+  },
+  "home": {
+    "title": "SNOMED CT in openEHR",
+    "intro": "See how openEHR (the EHR), FHIR (the message) and SNOMED CT (the meaning) work together.",
+    "intro2": "For each scenario, first look at the template, which defines what can be recorded. Then follow what a clinician actually recorded, all the way into a FHIR message.",
+    "openExplorer": "Open the template explorer",
+    "scenarios": "Clinical scenarios",
+    "definition": "The definition",
+    "recordedData": "Recorded data",
+    "templateWith": "Template “{{name}}” · {{count}} archetypes inside",
+    "exploreTemplate": "Explore the template",
+    "recordedBy": "Recorded by: {{who}}. Then sent as: {{fhir}}",
+    "follow": "Follow the recorded data",
+    "teachingTitle": "For teaching.",
+    "teaching": "The patients are fictional. The openEHR to FHIR mappings are written by hand as examples: openEHR has no single standard mapping to FHIR. The suggested SNOMED CT bindings are proposals of this demonstrator and are not part of the published archetypes.",
+    "credit": "Concept, scenarios and original demonstrator by Anne Højen:",
+    "licence": "Archetypes come from the openEHR Clinical Knowledge Manager (CC BY-SA). Using SNOMED CT needs an Affiliate or national licence.",
+    "sourcesLink": "Sources and licences of the templates"
+  },
+  "flow": {
+    "title": "From definition to message",
+    "hint": "From definition to recorded data to message. Open a step to learn more.",
+    "archetypes": {
+      "kind": "Definition",
+      "name": "Archetypes",
+      "sub": "one clinical concept each",
+      "title": "Archetypes: the definition of one clinical concept",
+      "p1": "An archetype is an agreed, reusable model of one clinical concept, such as Blood pressure or Problem/Diagnosis. It lists every data point the concept may need, with its data type, units and allowed values.",
+      "p2": "Archetypes can bind their nodes and values to terminologies such as SNOMED CT and LOINC. Shared archetypes are reviewed and published in the openEHR Clinical Knowledge Manager (CKM).",
+      "link": "{{title}}: see the archetypes in the template",
+      "extra": "Browse archetypes in the openEHR CKM"
+    },
+    "template": {
+      "kind": "Definition",
+      "name": "Template",
+      "sub": "archetypes combined for one use",
+      "title": "Template: archetypes combined for one use",
+      "p1": "A template puts archetypes together for one purpose, such as a vital signs chart or an IPS section. It can leave out what is not needed, rename items and narrow the allowed values.",
+      "p2": "Systems use the exported Operational Template (OPT). The template explorer opens an OPT and shows its tree, data types, coded values and terminology bindings, and turns it into a working form. It holds no patient data.",
+      "link": "{{title}}: explore the template",
+      "extra": "Open your own OPT in the template explorer"
+    },
+    "instance": {
+      "kind": "Instance",
+      "name": "Recorded data",
+      "sub": "what was entered for a patient",
+      "title": "Recorded data: an instance for one patient",
+      "p1": "When a clinician records something, the system stores it as an instance of the template: real values for one patient, at one time, by one person.",
+      "p2": "Each recorded item keeps its archetype path, and coded values keep their codes. That is what lets the meaning travel on. The clinical scenarios show recorded instances.",
+      "link": "Scenario {{number}}: {{title}}"
+    },
+    "fhir": {
+      "kind": "Exchange",
+      "name": "FHIR message",
+      "sub": "the same data, sent on",
+      "title": "FHIR message: the same data, sent on",
+      "p1": "To share the data with another system, it is turned into FHIR resources (here Observation, Condition and AllergyIntolerance). The FHIR profile sets the structure and, for some elements, which codes must be present.",
+      "p2": "SNOMED CT carries the clinical meaning from the record into the message. Each scenario shows, item by item, what is kept, translated, decided by the mapping, or lost.",
+      "link": "{{title}}: sent as {{fhir}}"
+    },
+    "snomed": {
+      "sub": "The meaning, kept the same at every step: bound in archetypes, recorded as codes, sent as codings",
+      "title": "SNOMED CT: the meaning, from recording to exchange",
+      "p1": "SNOMED CT is the clinical terminology that keeps the meaning of the data the same in every step. Archetypes bind their items and values to SNOMED CT concepts, recorded values can carry SNOMED CT codes, and the FHIR message sends them as codings.",
+      "p2": "Where a step has no SNOMED CT code, for example free text or a local code without a binding, the meaning has to be added by a mapping decision or is weakened. Each scenario shows where that happens.",
+      "link": "{{title}}: follow the SNOMED CT codes",
+      "extra": "Look up concepts in the SNOMED CT browser"
+    }
+  },
+  "outcomes": {
+    "automatic": "Meaning kept automatically",
+    "rule": "Translated by a simple rule",
+    "decision": "Needs a mapping decision",
+    "lost": "Meaning lost or weakened"
+  },
+  "how": {
+    "bound": "The archetype itself says what this item means, so the code goes into the message as it is.",
+    "coded": "A SNOMED CT code was recorded as the value, chosen from a value set the template defines, so the code passes straight through.",
+    "direct": "The same kind of value exists on both sides, so it is copied across.",
+    "context": "Not typed in by anyone. It follows from the template or from whose record this is.",
+    "fhir-code": "FHIR insists on its own fixed list of codes here. A small lookup table translates the openEHR choice.",
+    "mapped": "openEHR only has a local code here, or no code. Someone had to choose the SNOMED CT concept for the message. Another system might choose differently.",
+    "text": "The template only allows free text, so the message can carry the words but not a reliable code.",
+    "none": "FHIR has no standard place for this, so it stays in the openEHR record and is not sent."
+  },
+  "why": {
+    "archetype": "the {{name}} archetype ({{id}})",
+    "archetypeId": "the {{id}} archetype",
+    "template": "the “{{name}}” template",
+    "and": " and ",
+    "bound": "{{arch}} binds “{{item}}” to {{codes}}, so the meaning goes into the FHIR message unchanged.",
+    "boundProfile": "The FHIR profile also requires the coding {{codes}} (a profile constraint, not a binding). The archetype does not provide it, so the mapping adds it.",
+    "codedPreferred": "{{tpl}} only accepts SNOMED CT codes for “{{item}}”, from the same value set the FHIR IPS profile prefers. The recorded code is sent unchanged.",
+    "coded": "{{tpl}} only accepts SNOMED CT codes for “{{item}}”, from a value set the template itself defines; the archetype only asks for text. The recorded code is sent unchanged. {{binding}}",
+    "direct": "“{{item}}” has the same kind of value in openEHR and in FHIR, so it is copied across as it is.",
+    "contextPatient": "Nobody records “{{item}}” as data. FHIR needs it, so the mapping fills it in from the patient's EHR that holds this record.",
+    "contextTemplate": "Nobody records “{{item}}” as data. FHIR needs it, so the mapping fills it in from {{tpl}}.",
+    "fhirCode": "{{arch}} records “{{item}}” with local codes (at-codes). FHIR requires its own codes for this element (a required binding), so a small, fixed lookup table translates each local code.",
+    "mappedLocal": "{{arch}} uses local codes (at-codes) for “{{item}}”, with no SNOMED CT binding. A local code such as {{code}} means nothing outside this archetype, so it can't be sent as it is. {{binding}} Someone had to choose the SNOMED CT concept, and another system could choose a different one.",
+    "mappedProfile": "{{arch}} has no terminology binding for “{{item}}”. The FHIR profile requires a specific LOINC coding here (a profile constraint), so that part is decided by FHIR. The SNOMED CT code is optional and was chosen by the mapping; another system could choose a different one or leave it out.",
+    "mapped": "{{arch}} has no terminology binding for “{{item}}”. {{binding}} The mapping supplies the codes, and another system could choose different ones.",
+    "text": "{{tpl}} only allows free text for “{{item}}”, so the record holds just the words, with no SNOMED CT code.",
+    "textInterpreted": "FHIR requires one of its own codes here, so the words have to be interpreted.",
+    "textWords": "The FHIR message can pass on the words, but not a reliable code.",
+    "none": "FHIR has no standard element for “{{item}}” here. The value stays in the openEHR record and is not sent.",
+    "clause": {
+      "none": "FHIR itself does not require SNOMED CT here: the FHIR element has no terminology binding. SNOMED CT is used because it is the shared clinical terminology the receiver can understand.",
+      "example": "FHIR only suggests certain codes here (an example binding), so using SNOMED CT is a convention, not a FHIR rule.",
+      "preferred": "FHIR recommends a set of codes here (a preferred binding), but does not require it.",
+      "required": "FHIR requires its own codes here."
+    }
+  },
+  "stored": {
+    "localCode": "local code {{code}}",
+    "coded": "SNOMED CT code recorded",
+    "text": "free text",
+    "context": "not recorded: from the context",
+    "localCodeLong": "stored as the local code {{code}}, which is defined only inside {{arch}}.",
+    "codedLong": "stored with its SNOMED CT code. The choice is limited to a value set by {{tpl}}.",
+    "textLong": "stored as free text: {{tpl}} offers no code list for this item.",
+    "contextPatientLong": "not stored as an item: it is the patient whose EHR holds this record.",
+    "contextLong": "not stored as an item: it follows from {{tpl}}."
+  },
+  "noSnomed": {
+    "notNeeded": "not needed",
+    "noCode": "no SNOMED CT code",
+    "fhirCode": "none: FHIR's own code instead",
+    "none": "none"
+  },
+  "strength": {
+    "required-coding": {
+      "label": "Required coding",
+      "text": "This is not a terminology binding. The FHIR profile slices the element's codings and makes one slice mandatory, with its system and code given as fixed values. That exact LOINC coding must be present. The slicing is open, so other codings such as SNOMED CT may be sent alongside it."
+    },
+    "required": {
+      "label": "Required",
+      "text": "Only codes from this value set are allowed."
+    },
+    "extensible": {
+      "label": "Extensible",
+      "text": "Codes from this value set must be used when one fits."
+    },
+    "preferred": {
+      "label": "Preferred",
+      "text": "Codes from this value set are recommended, but other codes are allowed."
+    },
+    "example": {
+      "label": "Example only",
+      "text": "The value set is only a suggestion: any code system is allowed."
+    },
+    "none": {
+      "label": "No binding",
+      "text": ""
+    }
+  },
+  "termSource": {
+    "archetype": "from the archetype",
+    "recorded": "recorded in the data",
+    "mapping": "chosen by the mapping",
+    "fhirProfile": "required by the FHIR profile",
+    "fhirCode": "FHIR's own code",
+    "possible": "possible, but not recorded"
+  },
+  "sourceRoles": {
+    "template": "openEHR template",
+    "archetypes": "openEHR archetypes",
+    "specifications": "openEHR specifications",
+    "fhir": "FHIR",
+    "snomed": "SNOMED CT",
+    "loinc": "LOINC",
+    "mapping": "Mapping"
+  },
+  "columns": {
+    "openehr": {
+      "title": "Recorded in openEHR",
+      "sub": "the EHR",
+      "p1": "Each row is one item the clinician recorded, grouped by the archetype it comes from. The value is shown as it is stored.",
+      "p2": "Local codes (at-codes) only mean something inside their own archetype. Where the template uses a SNOMED CT value set, the SNOMED CT code itself is stored.",
+      "p3": "Full JSON: {{title}}. Language, encoding and most archetype details are left out for readability."
+    },
+    "sct": {
+      "title": "Meaning in SNOMED CT",
+      "sub": "what it means",
+      "p1": "The SNOMED CT concept that carries the item's meaning, and where it comes from: the archetype's binding, the recorded value, or a choice made by the mapping.",
+      "p2": "Each concept is checked live on the terminology server and edition selected for this site. Codes marked inactive are not active in that edition."
+    },
+    "fhir": {
+      "title": "Sent in FHIR",
+      "sub": "the message",
+      "p1": "What arrives in the FHIR message ({{title}}): the value, the FHIR element it goes into, and any other codes the message carries, such as a LOINC code a profile requires or one of FHIR's own codes.",
+      "p2": "FHIR R4. The mapping is written by hand for teaching: openEHR has no single standard mapping to FHIR. Real projects use mapping engines and agreed mapping specifications."
+    }
+  },
+  "scenario": {
+    "all": "All scenarios",
+    "next": "Next: {{title}}",
+    "number": "Scenario {{number}}",
+    "numberOf": "Scenario {{number}} of {{total}}",
+    "items": "{{count}} items:",
+    "showAll": "Show all",
+    "showJson": "Show the full JSON",
+    "legend": "How meaning can travel",
+    "aboutRecord": "About this record and its template",
+    "explain": "Explain how “{{item}}” travels",
+    "templateRoot": "the template's root",
+    "inside": "inside {{name}}",
+    "couldHave": "could have been used:",
+    "textOnly": "text only, no code",
+    "guessed": "code guessed from text",
+    "notSent": "Not sent",
+    "noItems": "No items match this filter.",
+    "jsonHint": "Click a part of the JSON or a concept to select an item.",
+    "usedFor": "Used for: {{items}}",
+    "notUsed": "Not used: could have coded {{items}}, which was recorded as free text",
+    "takeaways": "What this scenario shows",
+    "sources": "Sources for this scenario",
+    "active": "active",
+    "inactive": "inactive",
+    "statusHint": "Checked on the terminology server and edition selected for this site",
+    "serverUnavailable": "The terminology server did not answer, so the status of the SNOMED CT concepts is not shown."
+  },
+  "info": {
+    "recorded": "Recorded:",
+    "fhirBinding": "FHIR binding:",
+    "profileConstraint": "FHIR profile constraint:",
+    "slice": "Defined in the profile as the slice",
+    "loincChoice": "Which LOINC code goes with the archetype item is decided by whoever writes the mapping (here, by hand). Neither FHIR nor openEHR derives it from the SNOMED CT code. Resources such as the LOINC Ontology, a SNOMED CT extension published with Regenstrief, can help check such pairings, but nothing applies them automatically.",
+    "textOnly": "Sent as unstructured text, with no code.",
+    "textOnlyLong": "SNOMED CT is not used in the message.",
+    "textGuessed": "Sent as a code, but only by interpreting the free text.",
+    "textGuessedLong": "A different spelling or wording could map wrongly or not at all.",
+    "couldHave": "Could have been used:",
+    "couldHaveLong": "It is not in the record and not sent; the template would need to offer a coded list here.",
+    "suggested": "Suggested binding",
+    "suggestedLong": "A proposal of this demonstrator. It is not in the published archetype. With a binding like this, the meaning would come from the model and not from each integration.",
+    "review": "Binding to review",
+    "better": "A closer match:",
+    "matters": "Why this matters",
+    "technical": "Technical details",
+    "archetype": "Archetype",
+    "path": "Path in archetype",
+    "fhirElement": "FHIR element",
+    "codes": "Codes",
+    "openNode": "Open this item in the template explorer"
+  },
+  "record": {
+    "intro": "This is recorded data: one instance, for one fictional patient.",
+    "setting": "Setting",
+    "by": "Recorded by",
+    "template": "Template",
+    "seeTemplate": "See the full template (the definition)",
+    "archetypes": "Archetypes",
+    "contains": "The template defines a {{rm}} that contains {{count}} archetypes. This scenario uses {{used}} of them.",
+    "section": "A section template: in practice it is placed inside a composition, such as an International Patient Summary.",
+    "notUsed": "not in this scenario"
+  },
+  "templates": {
+    "vitalSignsMonitoring": "Five vital-sign archetypes with full coded value lists: respiration's lists are bound to SNOMED CT, blood pressure's are local only.",
+    "ipsProblemList": "International Patient Summary problem list: problem/diagnosis constrained to the IPS FHIR “problems” value set.",
+    "ipsAllergies": "International Patient Summary allergies: substance and manifestation constrained to IPS FHIR value sets; no archetype bindings.",
+    "physicalExamination": "Published OBSERVATION.exam.v1 and CLUSTER.exam.v2, used twice (chest, abdomen). No archetype bindings: the template narrows text to SNOMED CT value sets defined with ECL.",
+    "vitalSignsCkm": "The openEHR CKM “Vital signs” template: lean, one data point per archetype, many archetype bindings not used in the template.",
+    "ehrnVitalSigns": "Archetypes nested in a SECTION, bindings written as [SNOMED-CT(2003)::code].",
+    "psychotherapyNote": "External value set constraint (C_CODE_REFERENCE with referenceSetUri).",
+    "teachingEdgeCases": "Synthetic: FHIR ValueSet/ECL constraint, removed node, renamed clones, path-based binding, ordinal, partly bound list."
+  },
+  "highlights": {
+    "bound": {
+      "label": "elements bound",
+      "hint": "Elements with a terminology binding",
+      "flag": "bound"
+    },
+    "unbound": {
+      "label": "with no binding",
+      "hint": "Elements without a terminology binding",
+      "flag": "unbound"
+    },
+    "localOnly": {
+      "label": "local codes only",
+      "hint": "Local value lists where no value is bound",
+      "flag": "local codes only"
+    },
+    "partly": {
+      "label": "partly bound",
+      "hint": "Local value lists where only some values are bound",
+      "flag": "partly bound"
+    },
+    "external": {
+      "label": "external value sets",
+      "hint": "Values that come from an external terminology",
+      "flag": "external"
+    },
+    "stamped": {
+      "label": "version-stamped",
+      "hint": "Bindings written with a version stamp such as SNOMED-CT(2003)",
+      "flag": "stamped"
+    },
+    "removed": {
+      "label": "removed",
+      "hint": "Nodes excluded by the template (occurrences 0..0)",
+      "flag": "removed"
+    },
+    "suggested": {
+      "label": "with a suggested binding",
+      "hint": "Items for which this demonstrator suggests a SNOMED CT binding",
+      "flag": "suggested"
+    },
+    "review": {
+      "label": "to review",
+      "hint": "Items with an existing binding that does not fit well",
+      "flag": "to review"
+    }
+  },
+  "kinds": {
+    "or": " or ",
+    "slot": "slot",
+    "archetype": "{{rm}} archetype",
+    "DV_QUANTITY": "quantity",
+    "DV_CODED_TEXT": "coded text",
+    "DV_TEXT": "text",
+    "DV_COUNT": "count",
+    "DV_DATE_TIME": "date/time",
+    "DV_DATE": "date",
+    "DV_TIME": "time",
+    "DV_ORDINAL": "ordinal",
+    "DV_SCALE": "scale",
+    "DV_BOOLEAN": "yes/no",
+    "DV_PROPORTION": "proportion",
+    "DV_DURATION": "duration",
+    "DV_IDENTIFIER": "identifier",
+    "DV_MULTIMEDIA": "multimedia",
+    "DV_URI": "link",
+    "DV_EHR_URI": "link",
+    "DV_PARSABLE": "parsable text",
+    "DV_INTERVAL": "interval",
+    "DV_STATE": "state"
+  },
+  "explorer": {
+    "title": "Template explorer",
+    "pick": "Pick a template",
+    "openFile": "Open OPT file…",
+    "unknownTemplate": "There is no template with that name. Pick one from the list.",
+    "loadFailed": "The template could not be loaded. Check the connection and try again.",
+    "drop": "Drop an OPT 1.4 XML file here",
+    "dropHint": "Export one from Archetype Designer or download a template from CKM, or pick one below. The file is read in your browser and is not uploaded anywhere.",
+    "about": "About this template",
+    "aboutText": "A template is a definition: it combines archetypes for one use and constrains them further. This one builds a {{rm}} from {{count}} archetypes. It holds no patient data.",
+    "purpose": "Purpose:",
+    "templateId": "Template id",
+    "language": "Language",
+    "size": "Size",
+    "sizeText": "{{roots}} archetype roots, {{nodes}} nodes, {{bindings}} terminology bindings",
+    "source": "Source",
+    "licence": "Licence:",
+    "ownFile": "Your own file ({{name}}), opened in this browser only.",
+    "archetypesInside": "Archetypes inside",
+    "meta": "A template: what can be recorded, built from {{count}} archetypes. No patient data.",
+    "seeScenario": "See it used in scenario {{number}}",
+    "highlight": "Highlight",
+    "tabs": {
+      "tree": "Tree",
+      "bindings": "Bindings",
+      "suggested": "Suggested bindings",
+      "form": "Try the form"
+    },
+    "filterTree": "Filter by name or code",
+    "more": "More view options",
+    "showStructure": "Show structural nodes (HISTORY, ITEM_TREE…)",
+    "showSlots": "Show slots",
+    "expandAll": "Expand all",
+    "collapse": "Collapse to archetypes",
+    "showing": "Showing: {{what}}.",
+    "showEverything": "Show everything",
+    "noNodes": "No nodes match.",
+    "collapseNode": "Collapse {{name}}",
+    "expandNode": "Expand {{name}}",
+    "bindingsIntro": "The bindings the archetypes declare, as written in the template file.",
+    "filterBindings": "Filter bindings",
+    "terminology": "Terminology",
+    "allTerminologies": "All terminologies",
+    "hideUnmatched": "Hide bindings for nodes not in this template",
+    "columns": {
+      "archetypeId": "Archetype",
+      "archetypePath": "Path in archetype",
+      "target": "Node/code",
+      "text": "Text",
+      "terminologyRaw": "Terminology",
+      "code": "Code"
+    },
+    "notInTemplate": "not in this template",
+    "notInTemplateHint": "The archetype binds this code, but the node is not part of this template",
+    "pathTarget": "path",
+    "value": "value",
+    "noMatch": "No bindings match.",
+    "noBindings": "This template has no terminology bindings.",
+    "suggestedIntro": "SNOMED CT bindings the archetypes do not have, proposed by this demonstrator for teaching. They are not part of the published archetypes, and the template files are not changed. All codes were checked as active in the International Edition of July 2026.",
+    "kind": "Applies to",
+    "suggestion": "Suggested SNOMED CT",
+    "kinds": {
+      "node": "the item",
+      "value": "one answer",
+      "valueSet": "value set for the item"
+    },
+    "noSuggestions": "There are no suggestions for this template.",
+    "formIntro": "This form is generated from the template. Fill it in and see the openEHR data it produces. Nothing is saved or sent, except the searches for SNOMED CT concepts.",
+    "fillExample": "Fill with the scenario's data",
+    "clearForm": "Clear the form",
+    "suggestedMappings": "Add the suggested SNOMED CT codes as mappings",
+    "formJson": "openEHR data (canonical JSON, abridged)",
+    "formEmpty": "Fill in the form to see the data here.",
+    "formIssues": "Required items missing: {{missing}}. Values out of range: {{errors}}.",
+    "formComplete": "All required items are filled in.",
+    "renamed": "renamed in template",
+    "dataValue": "Data value",
+    "nodeBindings": "Terminology bindings on this node",
+    "asWritten": "as written:",
+    "noneElement": "None. This element has no term binding in its archetype.",
+    "none": "None",
+    "suggestedValueSet": "Suggested value set",
+    "slotAllowed": "Archetypes allowed here:",
+    "slotExcluded": "Excluded:",
+    "techDetails": "Technical details: reference model, paths and AQL",
+    "facts": {
+      "rm": "RM type",
+      "constraint": "Constraint",
+      "nodeId": "Node id",
+      "occurrences": "Occurrences",
+      "parent": "Parent attribute",
+      "multiple": "multiple, cardinality {{range}}",
+      "single": "single",
+      "archetypeName": "Archetype name"
+    },
+    "pathTemplate": "Path in template",
+    "aql": "Example AQL query",
+    "property": "Property:",
+    "units": "Units",
+    "magnitude": "Magnitude",
+    "precision": "Precision",
+    "any": "any",
+    "externalValueSet": "External value set",
+    "anyCodeFrom": "Any code from",
+    "localCodes": "Local codes ({{count}}), {{bound}} bound",
+    "codesFrom": "Codes from {{name}} ({{count}})",
+    "ordinal": "Ordinal"
+  },
+  "form": {
+    "add": "Add another: {{name}}",
+    "remove": "Remove {{name}}",
+    "answerAs": "Answer as",
+    "types": {
+      "coded": "Code",
+      "text": "Text",
+      "ordinal": "Ordinal",
+      "quantity": "Quantity",
+      "proportion": "Percent",
+      "count": "Number",
+      "boolean": "Yes/no",
+      "datetime": "Date and time",
+      "date": "Date",
+      "time": "Time",
+      "duration": "Duration"
+    },
+    "noAnswer": "No answer",
+    "unit": "Unit",
+    "unitOpen": "Unit (UCUM)",
+    "time": "Time",
+    "yes": "Yes",
+    "no": "No",
+    "eclHint": "The search only offers concepts from this SNOMED CT value set",
+    "archetypeMeaning": "SNOMED CT binding of the archetype",
+    "suggestedMeaning": "SNOMED CT binding suggested by this demonstrator",
+    "unsupported": "cannot be filled in here yet ({{type}}).",
+    "durationHint": "ISO 8601, for example P3D (3 days) or PT2H (2 hours)",
+    "errors": {
+      "range": "Outside the allowed range: {{range}}",
+      "integer": "Enter a whole number",
+      "duration": "Not a valid duration"
+    }
+  },
+  "catalog": {
+    "notes": {
+      "lying": "‘Recumbent’ covers lying in any way. ‘Supine’ would claim that the patient lies on the back.",
+      "sleepStatus": "The item records whether the patient was awake or asleep.",
+      "cuffSizes": "Only adult, adult thigh and paediatric cuffs have an active concept. The concepts for large and small adult cuffs are inactive.",
+      "arm": "Cuffs go on the upper arm, so the upper arm is a clinical reading of ‘Right arm’ and ‘Left arm’.",
+      "heartRate": "The archetype covers pulse and heart beat, so this fits when the rate is used as the heart rate.",
+      "attribute": "An attribute concept: it names the role of this item in a SNOMED CT expression.",
+      "inguinal": "Broader than the item: the region, not the skin fold.",
+      "route": "Values for coding the route.",
+      "exam": "The examination as a procedure. The findings go in the items inside.",
+      "exclusion": "A template can keep only the half that matches its list: problems or allergies."
+    },
+    "reviews": {
+      "cuffSize": "246153002 is ‘Type of cuff’, an attribute that SNOMED CT has not approved for use. The item records the size.",
+      "regularity": "278907009 is the respiratory pattern in general. The item records only whether the rhythm is regular.",
+      "regular": "276888009 is ‘Normal spontaneous respiration’. Breathing can have a regular rhythm without being normal.",
+      "narrative": "703852005 names a section of a record, not a clinical description. No good concept was found for free text like this.",
+      "lying": "40199007 is ‘Supine body position’: on the back. The item says only ‘Lying’, which can also be on the side or prone.",
+      "inspiredOxygen": "16206004 is ‘Oxygen delivery’, which does not clearly say that this is the oxygen breathed in. The closer match fits if only the concentration is recorded."
+    }
+  },
+  "scenarios": {
+    "vitalSigns": {
+      "title": "Vital signs",
+      "fhirTitle": "Bundle of 5 Observations (FHIR R4 vital-signs profiles)",
+      "summary": "Blood pressure, pulse, respiration, temperature and SpO₂ at a ward round",
+      "setting": "Hospital ward: routine observations",
+      "recordedBy": "Ward nurse",
+      "when": "18 November 2026, 09:30",
+      "story": "A nurse records a set of vital signs at 09:30: blood pressure 148/92 mmHg sitting, right arm, adult cuff; pulse 78/min; respiration 16/min; temperature 37.1 °C in the axilla; SpO₂ 97 %.",
+      "openehrTitle": "COMPOSITION from template 'Vital signs monitoring' (canonical JSON, abridged)",
+      "points": {
+        "p1": "One openEHR composition, five archetypes. In FHIR this becomes five Observation resources: one per vital sign, each following a profile.",
+        "p2": "Where the archetype has a SNOMED CT binding, the meaning travels with no extra decision: systolic, diastolic, respiration rate, temperature, SpO₂.",
+        "p3": "Where the archetype only has local codes (position, location), meaning reaches FHIR only through a mapping someone has decided. This is where consistency is won or lost.",
+        "p4": "FHIR's vital-signs profiles require LOINC codes. SNOMED CT and LOINC appear side by side: SNOMED CT for the meaning, LOINC because the profile demands it.",
+        "p5": "Some details have no home in FHIR (cuff size). The openEHR record keeps them; the message does not."
+      },
+      "sources": {
+        "s1": "“Vital signs monitoring” operational template, from the CaboLabs openEHR-SDK test resources (Apache-2.0)",
+        "s2": "blood_pressure.v2, pulse.v2, respiration.v2, body_temperature.v2, pulse_oximetry.v1 and their terminology bindings: openEHR Clinical Knowledge Manager (CKM), CC BY-SA 4.0",
+        "s3": "openEHR Reference Model (EHR, data types) and the canonical JSON format used for the openEHR data",
+        "s4": "HL7 FHIR R4 vital-signs profiles (bp, heartrate, resprate, bodytemp, oxygensat)",
+        "s5": "HL7 FHIR R4 extension observation-bodyPosition",
+        "s6": "SNOMED CT International Edition. Codes checked as active in the 2026-07-01 release on the SnowstormX demonstration server of SNOMED International. Use requires an Affiliate or national licence.",
+        "s7": "LOINC codes © Regenstrief Institute, Inc., used under the LOINC licence",
+        "s8": "The openEHR → FHIR mapping and the example values were written for this demonstrator for teaching. They are not an official or published mapping."
+      },
+      "items": {
+        "bp": {
+          "label": "Blood pressure (the whole observation)",
+          "binding": "The FHIR R4 bp profile requires a coding with system http://loinc.org and code 85354-9",
+          "note": "The archetype binds the whole observation to SNOMED CT (written SNOMED-CT(2003) in the file). FHIR's vital-signs profile also requires the LOINC panel code, which is not in the archetype. The mapping has to add it."
+        },
+        "bpSys": {
+          "binding": "The FHIR R4 bp profile requires a coding with system http://loinc.org and code 8480-6",
+          "note": "Same meaning in both: the SNOMED CT binding on at0004 becomes a coding on the component. Both standards use UCUM units, so mm[Hg] needs no conversion. The 2003 version stamp is dropped: FHIR identifies SNOMED CT by the system http://snomed.info/sct."
+        },
+        "bpDia": {
+          "binding": "The FHIR R4 bp profile requires a coding with system http://loinc.org and code 8462-4"
+        },
+        "bpPosition": {
+          "binding": "The observation-bodyPosition extension has no terminology binding: any code system is allowed",
+          "note": "Blood pressure's position list uses local codes only, with no bindings. FHIR does not force a code system here: the bodyPosition extension has no binding. But 'at1001' means nothing outside the archetype, so a shared code is needed for the receiver to understand it, and SNOMED CT is the natural choice. Here the recording system stores that choice with the data as a TERM_MAPPING. The respiration archetype binds its own 'Sitting' to the same concept."
+        },
+        "bpSite": {
+          "binding": "Observation.bodySite: SNOMED CT body structures are given only as an example (body-site value set)",
+          "note": "Local code again, so the mapping decides. FHIR only offers SNOMED CT body structures as an example for bodySite, not a rule. 'Right arm' becomes 'Right upper arm structure': a sensible clinical choice, but a choice, and it lives in the integration rather than the archetype."
+        },
+        "bpCuff": {
+          "binding": "No FHIR element exists for this item",
+          "note": "FHIR Observation has no element for cuff size, so it is lost unless the exchange defines an extension. The node binding also deserves a look: 246153002 is 'Type of cuff', which is close to, but not the same as, cuff size."
+        },
+        "pulseRate": {
+          "binding": "The FHIR R4 heartrate profile requires a coding with system http://loinc.org and code 8867-4",
+          "note": "pulse.v2 has no binding on Rate. The mapping supplies both codes. It also makes a clinical decision: the archetype covers pulse and heart beat, while FHIR's profile is 'heart rate'."
+        },
+        "respRate": {
+          "binding": "The FHIR R4 resprate profile requires a coding with system http://loinc.org and code 9279-1"
+        },
+        "temp": {
+          "binding": "The FHIR R4 bodytemp profile requires a coding with system http://loinc.org and code 8310-5",
+          "note": "Both codes come straight from the archetype. The LOINC binding is written with the old terminology id LNC205; in FHIR it becomes http://loinc.org."
+        },
+        "tempSite": {
+          "binding": "Observation.bodySite: SNOMED CT body structures are given only as an example (body-site value set)"
+        },
+        "spo2": {
+          "binding": "The FHIR R4 oxygensat profile requires a coding with system http://loinc.org and code 2708-6",
+          "note": "Different data types: openEHR records a proportion (97 out of 100, type 'percent'), FHIR a Quantity of 97 %. The FHIR profile also requires LOINC 2708-6 next to the pulse-oximetry code the archetype provides."
+        }
+      }
+    },
+    "diagnosis": {
+      "title": "Diagnosis",
+      "fhirTitle": "Condition (IPS profile)",
+      "summary": "Essential hypertension, confirmed and active, on the problem list",
+      "setting": "GP surgery: consultation",
+      "recordedBy": "General practitioner",
+      "when": "18 November 2026",
+      "story": "The GP confirms essential hypertension, first noted in March 2019, as an active problem of moderate severity on the patient's problem list.",
+      "openehrTitle": "SECTION from template 'IPS Problem List' (canonical JSON, abridged)",
+      "points": {
+        "p1": "SNOMED CT is used in two ways in openEHR. The archetype can bind a node to a concept (what the element means), or the data can hold a SNOMED CT code as its value (what was found). The diagnosis is the second kind.",
+        "p2": "The IPS template points its coded elements at the same value sets as the IPS FHIR profiles, so the codes pass through unchanged.",
+        "p3": "Local codes for severity, status and certainty need a mapping: some to SNOMED CT (severity), some to FHIR's own code systems (status, certainty).",
+        "p4": "Part of the FHIR message comes from the template, not the data: the category and the patient reference."
+      },
+      "sources": {
+        "s1": "“IPS Problem List” template, openEHR CKM (CKM id 1013.26.1363), CC BY-SA 4.0",
+        "s2": "problem_diagnosis.v1 and problem_qualifier.v2: openEHR CKM, CC BY-SA 4.0",
+        "s3": "openEHR Reference Model (EHR, data types) and the canonical JSON format used for the openEHR data",
+        "s4": "HL7 FHIR International Patient Summary (IPS) Implementation Guide: Condition (IPS) profile",
+        "s5": "SNOMED CT International Edition. Codes checked as active in the 2026-07-01 release on the SnowstormX demonstration server of SNOMED International. Use requires an Affiliate or national licence.",
+        "s6": "The openEHR → FHIR mapping and the example values were written for this demonstrator for teaching. They are not an official or published mapping."
+      },
+      "items": {
+        "name": {
+          "binding": "Condition.code: IPS profile prefers the IPS problems value set (SNOMED CT)",
+          "note": "Here SNOMED CT is the recorded value, not a binding on the node. The IPS template constrains this element to the IPS 'problems' value set, the same value set the FHIR IPS Condition profile uses. Template and message were designed to line up, so the code is copied as it is."
+        },
+        "onset": {
+          "binding": "A date: no terminology involved"
+        },
+        "severity": {
+          "binding": "Condition.severity: FHIR prefers SNOMED CT severity codes (condition-severity value set)",
+          "note": "The archetype's Mild/Moderate/Severe are local codes. For Condition.severity, FHIR prefers (but does not require) SNOMED CT severity codes, so the mapping translates at0048 into 6736007."
+        },
+        "active": {
+          "binding": "Condition.clinicalStatus must use FHIR's condition-clinical codes",
+          "note": "Status values are not SNOMED CT in FHIR: they come from FHIR's own required code system. The mapping is a small fixed table, and it sits in a separate CLUSTER archetype (problem_qualifier) inside the evaluation."
+        },
+        "certainty": {
+          "binding": "Condition.verificationStatus must use FHIR's condition-ver-status codes",
+          "note": "Suspected and Probable have no exact match in FHIR's verification status ('provisional' and 'differential' are near). This is a known judgement call in openEHR–FHIR mappings."
+        },
+        "section": {
+          "label": "Which list it is on",
+          "binding": "Condition.category: FHIR's condition-category codes must be used when one fits",
+          "note": "No data element says 'this is a problem-list item'. It follows from the template: the evaluation sits in the IPS Problem List section. The FHIR structure is specific to the template."
+        },
+        "subject": {
+          "label": "The patient",
+          "binding": "A reference to the Patient resource: no terminology involved",
+          "note": "In openEHR the patient is implicit: every record lives in one patient's EHR, and the entry just says 'self'. FHIR resources travel on their own, so each must point to a Patient explicitly."
+        }
+      }
+    },
+    "allergy": {
+      "title": "Allergy",
+      "fhirTitle": "AllergyIntolerance (IPS profile)",
+      "summary": "A penicillin allergy and a past reaction (urticaria)",
+      "setting": "GP surgery: medication review",
+      "recordedBy": "General practitioner",
+      "when": "18 November 2026",
+      "story": "The patient has a confirmed, high-criticality allergy to penicillin. In June 2021 an oral course caused moderate urticaria.",
+      "openehrTitle": "SECTION from template 'IPS Allergies and Intolerances' (canonical JSON, abridged)",
+      "points": {
+        "p1": "The adverse-reaction archetypes carry no terminology bindings at all. Meaning comes from SNOMED CT values chosen from the IPS value sets in the template.",
+        "p2": "When template and FHIR profile share value sets (substance, manifestation), SNOMED CT passes through unchanged. This is the strongest form of consistency.",
+        "p3": "Status, criticality and reaction severity become FHIR's own codes, not SNOMED CT. Each needs a fixed mapping table.",
+        "p4": "Free text in the template (category, route) can't become a reliable code in the message. Decisions in the template decide what the message can carry."
+      },
+      "sources": {
+        "s1": "“IPS Allergies and Intolerances” template, openEHR CKM (CKM id 1013.26.1365), CC BY-SA 4.0",
+        "s2": "adverse_reaction_risk.v2 and adverse_reaction_event.v1: openEHR CKM, CC BY-SA 4.0",
+        "s3": "openEHR Reference Model (EHR, data types) and the canonical JSON format used for the openEHR data",
+        "s4": "HL7 FHIR International Patient Summary (IPS) Implementation Guide: AllergyIntolerance (IPS) profile",
+        "s5": "SNOMED CT International Edition. Codes checked as active in the 2026-07-01 release on the SnowstormX demonstration server of SNOMED International. Use requires an Affiliate or national licence.",
+        "s6": "The openEHR → FHIR mapping and the example values were written for this demonstrator for teaching. They are not an official or published mapping."
+      },
+      "items": {
+        "substance": {
+          "binding": "AllergyIntolerance.code: IPS profile prefers the IPS allergies-and-intolerances value set (SNOMED CT)",
+          "note": "Recorded as a SNOMED CT code, from the IPS allergies-and-intolerances value set that the template and the FHIR IPS profile share. The concept is the substance itself ('Substance with penicillin structure'). When we checked, an older penicillin concept, 373270004, was inactive. Validating codes against the current edition matters."
+        },
+        "status": {
+          "binding": "AllergyIntolerance.clinicalStatus must use FHIR's allergyintolerance-clinical codes"
+        },
+        "verification": {
+          "binding": "AllergyIntolerance.verificationStatus must use FHIR's allergyintolerance-verification codes"
+        },
+        "criticality": {
+          "binding": "AllergyIntolerance.criticality must be one of FHIR's codes low, high, unable-to-assess",
+          "note": "Low/High/Indeterminate map one-to-one to FHIR's required codes low/high/unable-to-assess."
+        },
+        "category": {
+          "binding": "AllergyIntolerance.category must be one of FHIR's codes food, medication, environment, biologic",
+          "note": "This template leaves Category as free text, but FHIR requires one of its four codes. Text can only be turned into a code by interpretation, which is fragile. Coding it in the template would make the mapping reliable."
+        },
+        "reaction": {
+          "binding": "A group of elements: no terminology involved",
+          "note": "A nested CLUSTER archetype in openEHR becomes a backbone element in FHIR. The structure lines up well."
+        },
+        "manifestation": {
+          "binding": "reaction.manifestation: IPS profile prefers the IPS allergy-reaction value set (SNOMED CT)"
+        },
+        "reactionOnset": {
+          "binding": "A date: no terminology involved"
+        },
+        "reactionSeverity": {
+          "binding": "reaction.severity must be one of FHIR's codes mild, moderate, severe",
+          "note": "Compare the diagnosis example: there FHIR prefers severity as SNOMED CT, here it requires FHIR's own codes. The same openEHR idea needs a different mapping for each FHIR resource."
+        },
+        "route": {
+          "binding": "reaction.exposureRoute: SNOMED CT routes are given only as an example (route-codes value set)",
+          "note": "Free text in this template, so it can only travel as text. If the template coded it, SNOMED CT 26643006 'Oral route' would carry the meaning."
+        }
+      }
+    },
+    "physicalExam": {
+      "title": "Physical examination",
+      "fhirTitle": "Bundle of 3 Observations (category 'exam': one summary, two findings)",
+      "summary": "Chest and abdominal examination at a GP consultation",
+      "setting": "GP surgery: consultation for cough and fever",
+      "recordedBy": "General practitioner",
+      "when": "18 November 2026, 10:15",
+      "story": "The GP examines a patient with cough and fever. The chest has fine inspiratory crackles at the right base; the abdomen is normal. The GP notes that the findings are consistent with a right lower lobe chest infection.",
+      "openehrTitle": "COMPOSITION from template 'Physical examination' (canonical JSON, abridged)",
+      "points": {
+        "p1": "The published exam archetypes have no terminology bindings at all, and every element is text. SNOMED CT enters only because the template narrows two elements to SNOMED CT value sets, defined with ECL.",
+        "p2": "The same archetype is used twice, renamed 'Chest examination' and 'Abdominal examination'. Each copy becomes its own FHIR Observation.",
+        "p3": "Where the template asks for codes (body structure, finding), the meaning travels unchanged. Where it leaves text (description, interpretation), FHIR receives only words.",
+        "p4": "FHIR has no exam profile in R4 core. Which code goes in Observation.code, and whether the finding sits in code or in value, is a mapping decision a receiver must know about.",
+        "p5": "Normal findings can be coded too ('Abdomen examined - no abnormality detected'), so 'nothing found' is as queryable as an abnormal result."
+      },
+      "sources": {
+        "s1": "“Physical examination” operational template, built by Anne Højen for the original demonstrator from published CKM archetypes. It is not a CKM template.",
+        "s2": "OBSERVATION.exam.v1 (Physical examination findings, published, revision 1.1.5) and CLUSTER.exam.v2 (Physical examination findings, published, revision 2.1.3): openEHR CKM, CC BY-SA 4.0",
+        "s3": "openEHR Reference Model (EHR, data types) and the canonical JSON format used for the openEHR data",
+        "s4": "HL7 FHIR R4 Observation resource (category 'exam', bodySite, valueCodeableConcept, hasMember)",
+        "s5": "SNOMED CT International Edition. Codes checked as active in the 2026-07-01 release on the SnowstormX demonstration server of SNOMED International. Use requires an Affiliate or national licence.",
+        "s6": "The openEHR → FHIR mapping and the example values were written for this demonstrator for teaching. They are not an official or published mapping."
+      },
+      "items": {
+        "exam": {
+          "label": "Physical examination (the whole observation)",
+          "binding": "Observation.code: FHIR gives LOINC codes only as an example (observation-codes value set)",
+          "note": "Neither exam archetype has any terminology binding, not even on the archetype as a whole. So every FHIR Observation needs a code that the mapping has to choose. Here all three use 5880005 'Physical examination procedure' and put the finding in the value. Another common pattern puts the finding itself in Observation.code. Both are valid FHIR, and a receiver has to know which one the sender used."
+        },
+        "category": {
+          "label": "Kind of observation",
+          "binding": "Observation.category: FHIR prefers its own observation-category codes",
+          "note": "No one records 'this is an examination'. The archetype itself says so, and the mapping turns that into FHIR's 'exam' category on each Observation."
+        },
+        "description": {
+          "binding": "Observation.note is free text (an Annotation): no terminology involved",
+          "note": "The archetype offers a narrative summary of the whole examination. It is meant for text, so text is the right thing to send. The details that matter for querying are recorded in the structured clusters below."
+        },
+        "interpretation": {
+          "binding": "Observation.note is free text (an Annotation): no terminology involved",
+          "note": "FHIR has an element called Observation.interpretation, but it means something else: it is bound to flags such as high, low or abnormal (extensible binding), not to a clinical summary. So the phrase goes into a note. The archetype also warns against reading this as a diagnosis: a chest infection that has been diagnosed belongs in EVALUATION.problem_diagnosis, which becomes a FHIR Condition (see scenario 2)."
+        },
+        "chestSite": {
+          "binding": "Observation.bodySite: SNOMED CT body structures are given only as an example (body-site value set)",
+          "note": "In CLUSTER.exam.v2 this element is plain text. The template narrows it to coded text from SNOMED CT << 123037004 |Body structure|. That template decision is what lets the meaning travel: without it, 'lungs', 'chest' or 'resp' would all arrive as different words."
+        },
+        "chestText": {
+          "binding": "Observation.note is free text (an Annotation): no terminology involved",
+          "note": "The detail a clinician reads: which side, which phase of breathing, what was absent. This is the most informative part of the finding, and it travels only as words. More detail could be coded by adding a body-site cluster (anatomical_location) for 'right base', or more specific findings such as 'Inspiratory crackles'."
+        },
+        "chestFinding": {
+          "binding": "Observation.valueCodeableConcept has no terminology binding: any code system is allowed",
+          "note": "The archetype recommends coding here but only asks for text. The template narrows it to SNOMED CT << 404684003 |Clinical finding|. The concept carries its own meaning: SNOMED CT defines 'Respiratory crackles' with finding site 'lower respiratory tract' and method 'auscultation', so a receiver can reason about it without reading the note."
+        },
+        "abdoSite": {
+          "binding": "Observation.bodySite: SNOMED CT body structures are given only as an example (body-site value set)",
+          "note": "A trap worth knowing: the older code 113345001 'Abdominal structure' is inactive. Lists copied from old systems or examples often still use it. A value set defined with ECL on the live terminology only offers active concepts, which is one reason to constrain by ECL rather than with a fixed list."
+        },
+        "abdoText": {
+          "binding": "Observation.note is free text (an Annotation): no terminology involved"
+        },
+        "abdoFinding": {
+          "binding": "Observation.valueCodeableConcept has no terminology binding: any code system is allowed",
+          "note": "A normal finding is a finding too. CLUSTER.exam.v1 had its own 'No abnormality detected' element; v2 dropped it, so 'normal' is now recorded as an interpretation. SNOMED CT has precoordinated 'examined - no abnormality detected' concepts for many body systems, which keeps normal results as queryable as abnormal ones."
+        },
+        "subject": {
+          "label": "The patient",
+          "binding": "A reference to the Patient resource: no terminology involved",
+          "note": "In openEHR the patient is implicit: every record lives in one patient's EHR. Each FHIR Observation travels on its own, so each one points to the Patient."
+        }
+      }
+    }
+  }
+}

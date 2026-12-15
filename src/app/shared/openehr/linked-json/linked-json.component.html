@@ -1,0 +1,12 @@
+<ng-container *transloco="let t; scope: 'openehr'; prefix: 'openehr.json'">
+  @if (lines.length) {
+    <div class="actions">
+      <button mat-icon-button type="button" (click)="copy()" [matTooltip]="t('copy')" [attr.aria-label]="t('copy')"><mat-icon>content_copy</mat-icon></button>
+      @if (fileName) {
+        <button mat-icon-button type="button" (click)="download()" [matTooltip]="t('download')" [attr.aria-label]="t('download')"><mat-icon>download</mat-icon></button>
+      }
+    </div>
+  }
+</ng-container>
+<!-- eslint-disable-next-line -->
+<div class="json-box" tabindex="0" role="region" [attr.aria-label]="label">@for (line of lines; track $index) {<div class="line" [class.linked]="line.links.length" [class.selected]="isSelected(line)" (click)="pick(line)">{{ line.indent }}@if (line.key !== null) {<span class="key">"{{ line.key }}"</span>: }<span [class]="line.kind">{{ line.text }}</span>{{ line.tail }}</div>}</div>

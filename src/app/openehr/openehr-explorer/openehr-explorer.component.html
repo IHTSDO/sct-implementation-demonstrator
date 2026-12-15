@@ -1,0 +1,270 @@
+<div class="openehr-page" *transloco="let t; prefix: 'openehr'" (dragover)="$event.preventDefault()" (drop)="dropped($event)">
+  <div class="bar">
+    <a mat-icon-button routerLink="/openehr" [matTooltip]="t('scenario.all')" [attr.aria-label]="t('scenario.all')"><mat-icon>arrow_back</mat-icon></a>
+    <h1>{{ t('explorer.title') }}</h1>
+    <mat-form-field appearance="outline" subscriptSizing="dynamic" class="picker">
+      <mat-label>{{ t('explorer.pick') }}</mat-label>
+      <mat-select [value]="config?.id" (selectionChange)="pickTemplate($event.value)">
+        @for (c of templates; track c.id) { <mat-option [value]="c.id">{{ c.label }}</mat-option> }
+      </mat-select>
+    </mat-form-field>
+    <input #file type="file" accept=".opt,.xml,application/xml,text/xml" hidden (change)="fileChosen(file)" />
+    <button mat-stroked-button color="accent" type="button" (click)="file.click()"><mat-icon>upload_file</mat-icon>{{ t('explorer.openFile') }}</button>
+  </div>
+
+  @if (loading) { <mat-progress-bar mode="indeterminate" color="accent"></mat-progress-bar> }
+  @if (error) { <p class="error" role="alert">{{ t('explorer.' + error) }}</p> }
+
+  @if (!view && !loading) {
+    <section class="welcome">
+      <div class="dropzone"><mat-icon>upload_file</mat-icon><strong>{{ t('explorer.drop') }}</strong><p>{{ t('explorer.dropHint') }}</p></div>
+      <div class="template-cards">
+        @for (c of templates; track c.id) {
+          <mat-card appearance="outlined"><a [routerLink]="['/openehr/explorer', c.id]">{{ c.label }}</a><p>{{ t('templates.' + c.key) }}</p></mat-card>
+        }
+      </div>
+    </section>
+  }
+
+  @if (view; as v) {
+    @let tpl = v.template;
+    <header class="head">
+      <h2><span class="tag">{{ t('home.definition') }}</span>{{ tpl.concept || tpl.templateId }}
+        <app-openehr-info [title]="t('explorer.about')"><ng-template>
+          <p>{{ t('explorer.aboutText', { rm: tpl.root.rmType, count: archetypes.length }) }}</p>
+          @if (config) { <p>{{ t('templates.' + config.key) }}</p> }
+          @if (tpl.purpose && tpl.purpose.toLowerCase().indexOf('not specified') !== 0) { <p><strong>{{ t('explorer.purpose') }}</strong> {{ tpl.purpose }}</p> }
+          <dl>
+            <dt>{{ t('explorer.templateId') }}</dt><dd><code>{{ tpl.templateId }}</code></dd>
+            @if (tpl.language) { <dt>{{ t('explorer.language') }}</dt><dd>{{ tpl.language }}</dd> }
+            <dt>{{ t('explorer.size') }}</dt><dd>{{ t('explorer.sizeText', { roots: archetypes.length + 1, nodes: tpl.nodes.length, bindings: tpl.bindings.length }) }}</dd>
+            <dt>{{ t('explorer.source') }}</dt><dd>@if (config) { @if (config.sourceUrl) { <a [href]="config.sourceUrl" target="_blank" rel="noopener noreferrer">{{ config.source }}</a> } @else { {{ config.source }} } · {{ t('explorer.licence') }} {{ config.licence }} } @else { {{ t('explorer.ownFile', { name: fileName }) }} }</dd>
+          </dl>
+          <p><strong>{{ t('explorer.archetypesInside') }}</strong></p>
+          <ul>@for (a of archetypes; track a.id) { <li>{{ a.name }} <code>{{ short(a.archetypeId) }}</code></li> }</ul>
+        </ng-template></app-openehr-info>
+      </h2>
+      <p>{{ t('explorer.meta', { count: archetypes.length }) }}
+        @if (scenario) { <a [routerLink]="['/openehr/scenarios', scenario.id]">{{ t('explorer.seeScenario', { number: scenario.number }) }}</a> }
+      </p>
+    </header>
+
+    <div class="chips">
+      <span class="muted">{{ t('explorer.highlight') }}</span>
+      @for (c of chips; track c.key) {
+        <button type="button" class="chip" [class]="c.tone" [attr.aria-pressed]="highlight === c.key" [matTooltip]="t('highlights.' + c.key + '.hint')" (click)="setHighlight(c.key)"><strong>{{ c.value }}</strong> {{ t('highlights.' + c.key + '.label') }}</button>
+      }
+    </div>
+
+    <!-- Only the headers: the content sits below so that its sticky panes keep working. -->
+    <mat-tab-group color="accent" [selectedIndex]="tabs.indexOf(tab)" (selectedIndexChange)="goToTab(tabs[$event])">
+      @for (name of tabs; track name) {
+        <mat-tab [label]="t('explorer.tabs.' + name) + (name === 'bindings' ? ' (' + tpl.bindings.length + ')' : name === 'suggested' ? ' (' + v.suggestions.length + ')' : '')"></mat-tab>
+      }
+    </mat-tab-group>
+
+    <section [attr.aria-label]="t('explorer.tabs.' + tab)">
+      @switch (tab) {
+        @case ('tree') {
+          <div class="split">
+            <div class="tree-pane">
+              <div class="tools">
+                <mat-form-field appearance="outline" subscriptSizing="dynamic" class="search"><mat-label>{{ t('explorer.filterTree') }}</mat-label><input matInput type="search" [(ngModel)]="search" (ngModelChange)="renderTree()" /></mat-form-field>
+                <mat-slide-toggle color="accent" [checked]="tech" (change)="setTech($event.checked)">{{ t('info.technical') }}</mat-slide-toggle>
+                <button mat-icon-button type="button" [matMenuTriggerFor]="more" [attr.aria-label]="t('explorer.more')"><mat-icon>tune</mat-icon></button>
+                <mat-menu #more="matMenu">
+                  <button mat-menu-item type="button" (click)="showStructure = !showStructure; renderTree()"><mat-icon>{{ showStructure ? 'check_box' : 'check_box_outline_blank' }}</mat-icon>{{ t('explorer.showStructure') }}</button>
+                  <button mat-menu-item type="button" (click)="showSlots = !showSlots; renderTree()"><mat-icon>{{ showSlots ? 'check_box' : 'check_box_outline_blank' }}</mat-icon>{{ t('explorer.showSlots') }}</button>
+                  <button mat-menu-item type="button" (click)="collapsed.clear()"><mat-icon>unfold_more</mat-icon>{{ t('explorer.expandAll') }}</button>
+                  <button mat-menu-item type="button" (click)="collapseToArchetypes()"><mat-icon>unfold_less</mat-icon>{{ t('explorer.collapse') }}</button>
+                </mat-menu>
+              </div>
+              @if (highlight) { <p class="active-filter">{{ t('explorer.showing', { what: t('highlights.' + highlight + '.hint') }) }} <button mat-button color="accent" type="button" (click)="setHighlight(null)">{{ t('explorer.showEverything') }}</button></p> }
+              @if (tree) {
+                <ul class="tree"><ng-container *ngTemplateOutlet="branch; context: { $implicit: tree }"></ng-container></ul>
+              } @else { <p class="muted">{{ t('explorer.noNodes') }}</p> }
+            </div>
+            <aside class="detail">@if (selected; as n) { <ng-container *ngTemplateOutlet="detail; context: { $implicit: n }"></ng-container> }</aside>
+          </div>
+        }
+
+        @case ('bindings') {
+          <p class="lead">{{ t('explorer.bindingsIntro') }}</p>
+          <div class="tools">
+            <mat-form-field appearance="outline" subscriptSizing="dynamic" class="search"><mat-label>{{ t('explorer.filterBindings') }}</mat-label><input matInput type="search" [(ngModel)]="bindingSearch" (ngModelChange)="filterBindings()" /></mat-form-field>
+            <mat-form-field appearance="outline" subscriptSizing="dynamic"><mat-label>{{ t('explorer.terminology') }}</mat-label>
+              <mat-select [(ngModel)]="bindingFamily" (ngModelChange)="filterBindings()"><mat-option value="">{{ t('explorer.allTerminologies') }}</mat-option>@for (f of bindingFamilies; track f) { <mat-option [value]="f">{{ f }}</mat-option> }</mat-select>
+            </mat-form-field>
+            <mat-checkbox color="accent" [(ngModel)]="hideUnmatched" (ngModelChange)="filterBindings()">{{ t('explorer.hideUnmatched') }}</mat-checkbox>
+            <button mat-stroked-button color="accent" type="button" [disabled]="!bindings.length" (click)="exportBindings()"><mat-icon>download</mat-icon>CSV</button>
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr>@for (k of sortKeys; track k) { <th [attr.aria-sort]="sortKey === k ? (sortDir > 0 ? 'ascending' : 'descending') : null"><button type="button" (click)="sortBy(k)">{{ t('explorer.columns.' + k) }}@if (sortKey === k) { {{ sortDir > 0 ? '▲' : '▼' }} }</button></th> }</tr></thead>
+            <tbody>
+              @for (b of bindings; track $index) {
+                <tr [class.unmatched]="b.targetKind === 'unmatched'">
+                  <td><code>{{ short(b.archetypeId) }}</code></td>
+                  <td>@if (b.path) { <button type="button" class="link" (click)="openBinding(b)"><code>{{ b.archetypePath || b.path }}</code></button> } @else { <span class="muted" [matTooltip]="t('explorer.notInTemplateHint')">{{ t('explorer.notInTemplate') }}</span> }</td>
+                  <td><code>{{ b.target.charAt(0) === '/' ? t('explorer.pathTarget') : b.target }}</code>@if (b.targetKind === 'value') { <span class="mini-tag">{{ t('explorer.value') }}</span> }</td>
+                  <td>{{ b.text }}</td>
+                  <td>{{ b.terminology }}@if (b.version) { <span class="mini-tag warn" [matTooltip]="b.terminologyRaw">{{ b.version }}</span> }</td>
+                  <td><ng-container *ngTemplateOutlet="code; context: { family: b.family, code: b.code }"></ng-container>
+                    @if (review(b); as r) { <app-openehr-info [title]="t('info.review')"><ng-template><ng-container *ngTemplateOutlet="reviewText; context: { $implicit: r }"></ng-container></ng-template></app-openehr-info><span class="mini-tag warn">{{ t('highlights.review.label') }}</span> }</td>
+                </tr>
+              } @empty { <tr><td colspan="6" class="muted">{{ t(tpl.bindings.length ? 'explorer.noMatch' : 'explorer.noBindings') }}</td></tr> }
+            </tbody>
+          </table></div>
+        }
+
+        @case ('suggested') {
+          <p class="lead">{{ t('explorer.suggestedIntro') }}</p>
+          @if (v.suggestions.length) {
+            <div class="tools"><button mat-stroked-button color="accent" type="button" (click)="exportSuggestions()"><mat-icon>download</mat-icon>CSV</button></div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>{{ t('explorer.columns.archetypeId') }}</th><th>{{ t('explorer.columns.target') }}</th><th>{{ t('explorer.columns.text') }}</th><th>{{ t('explorer.kind') }}</th><th>{{ t('explorer.suggestion') }}</th></tr></thead>
+              <tbody>
+                @for (s of v.suggestions; track $index) {
+                  <tr>
+                    <td><code>{{ short(s.node.archetypeRootId) }}</code></td>
+                    <td><button type="button" class="link" (click)="openInTree(s.node)"><code>{{ s.target }}</code></button></td>
+                    <td>@if (s.kind === 'value') { <span class="muted">{{ s.node.name }}:</span> } {{ s.text }}</td>
+                    <td>{{ t('explorer.kinds.' + s.kind) }}</td>
+                    <td>@if (s.code) { <ng-container *ngTemplateOutlet="code; context: { family: 'SNOMED CT', code: s.code }"></ng-container> {{ s.display }} } @else { ECL <code>{{ s.ecl }}</code> }@if (s.noteKey) { <p class="muted">{{ t('catalog.notes.' + s.noteKey) }}</p> }</td>
+                  </tr>
+                }
+              </tbody>
+            </table></div>
+          } @else { <p class="muted">{{ t('explorer.noSuggestions') }}</p> }
+        }
+
+        @case ('form') {
+          <p class="lead">{{ t('explorer.formIntro') }}</p>
+          <div class="tools">
+            @if (scenario) { <button mat-flat-button color="accent" type="button" (click)="fillExample()"><mat-icon>edit_note</mat-icon>{{ t('explorer.fillExample') }}</button> }
+            <button mat-stroked-button type="button" (click)="clearForm()">{{ t('explorer.clearForm') }}</button>
+            <mat-slide-toggle color="accent" [(ngModel)]="suggestedMappings">{{ t('explorer.suggestedMappings') }}</mat-slide-toggle>
+          </div>
+          <div class="split form">
+            <app-openehr-template-form [template]="tpl" [composition]="formComposition" [suggestedMappings]="suggestedMappings" (changed)="formChange = $event"></app-openehr-template-form>
+            <div class="form-json">
+              <h3>{{ t('explorer.formJson') }}</h3>
+              @if (formChange?.composition) {
+                <p class="muted" role="status">{{ formChange!.missing || formChange!.errors ? t('explorer.formIssues', { missing: formChange!.missing, errors: formChange!.errors }) : t('explorer.formComplete') }}</p>
+                <app-openehr-linked-json [json]="formChange!.composition" [label]="t('explorer.formJson')" fileName="openehr-composition"></app-openehr-linked-json>
+              } @else { <p class="muted">{{ t('explorer.formEmpty') }}</p> }
+            </div>
+          </div>
+        }
+      }
+    </section>
+
+    <ng-template #branch let-item>
+      @let n = item.node;
+      <li>
+        <div class="node-row" [id]="'openehr-node-' + n.id" [class.selected]="selected === n" [class.match]="item.match" [class.removed]="n.removed" [class.root]="n.kind === 'archetype_root'">
+          @if (item.children.length) { <button type="button" class="caret" [attr.aria-label]="t(isOpen(n) ? 'explorer.collapseNode' : 'explorer.expandNode', { name: n.name })" [attr.aria-expanded]="isOpen(n)" (click)="toggle(n)"><mat-icon>{{ isOpen(n) ? 'expand_more' : 'chevron_right' }}</mat-icon></button> } @else { <span class="caret"></span> }
+          <button type="button" class="node" [attr.aria-current]="selected === n ? 'true' : null" (click)="select(n)">
+            @if (tech) { <span class="rm">{{ n.kind === 'slot' ? 'SLOT' : n.rmType }}</span> } @else { <mat-icon>{{ icon(n) }}</mat-icon> }
+            <span class="name">{{ n.name }}</span>
+            @if (tech) { <code>{{ n.kind === 'archetype_root' ? short(n.archetypeId) : n.nodeId }}</code><span class="muted">{{ occurrences(n.occurrences) }}</span><span class="muted">{{ typeText(n) }}</span> } @else { <span class="muted">{{ kindText(n) }}</span> }
+            @for (b of n.bindings; track $index) { <span class="pill" [class]="familyClass(b.family)">{{ familyShort(b.family) }} {{ b.code }}</span> }
+            @for (f of flags(n); track f) { <span class="mini-tag" [class]="f">{{ t('highlights.' + f + '.flag') }}</span> }
+          </button>
+        </div>
+        @if (item.children.length && isOpen(n)) { <ul>@for (c of item.children; track c.node.id) { <ng-container *ngTemplateOutlet="branch; context: { $implicit: c }"></ng-container> }</ul> }
+      </li>
+    </ng-template>
+
+    <ng-template #detail let-n>
+      <h3><mat-icon>{{ icon(n) }}</mat-icon>{{ n.name }} <span class="muted">{{ kindText(n) }}</span>@if (n.templateName && n.templateName !== n.archetypeText) { <span class="mini-tag">{{ t('explorer.renamed') }}</span> }</h3>
+      @if (n.description && n.description !== '@ internal @') { <p>{{ n.description }}</p> }
+      @if (n.comment) { <p class="muted">{{ n.comment }}</p> }
+
+      @if (n.values.length) { <h4>{{ t('explorer.dataValue') }}</h4> }
+      @for (dv of n.values; track $index) { <ng-container *ngTemplateOutlet="dataValue; context: { $implicit: dv, node: n }"></ng-container> }
+
+      <h4>{{ t('explorer.nodeBindings') }}</h4>
+      @for (b of n.bindings; track $index) {
+        <p><ng-container *ngTemplateOutlet="code; context: { family: b.family, code: b.code }"></ng-container> <span class="muted">{{ t('explorer.asWritten') }} <code>{{ b.terminologyRaw }}::{{ b.codeRaw }}</code></span></p>
+        @if (review(b); as r) { <div class="callout review"><strong>{{ t('info.review') }}</strong><ng-container *ngTemplateOutlet="reviewText; context: { $implicit: r }"></ng-container></div> }
+      } @empty { <p class="muted">{{ t(n.kind === 'element' ? 'explorer.noneElement' : 'explorer.none') }}</p> }
+      @if (nodeSuggestion(n); as s) {
+        <div class="callout"><strong>{{ t('info.suggested') }}</strong><p><ng-container *ngTemplateOutlet="code; context: { family: 'SNOMED CT', code: s.code }"></ng-container> {{ s.display }}@if (s.noteKey) { <span class="muted"> {{ t('catalog.notes.' + s.noteKey) }}</span> }</p></div>
+      }
+      @if (selectedValueSet; as vs) {
+        <div class="callout"><strong>{{ t('explorer.suggestedValueSet') }}</strong><p>ECL <code>{{ vs.ecl }}</code>@if (vs.noteKey) { <span class="muted"> {{ t('catalog.notes.' + vs.noteKey) }}</span> }</p></div>
+      }
+
+      @if (n.slot) {
+        <h4>{{ t('kinds.slot') }}</h4><p>{{ t('explorer.slotAllowed') }}</p><ul>@for (s of n.slot.includes; track $index) { <li><code>{{ s }}</code></li> }</ul>
+        @if (n.slot.excludes.length) { <p>{{ t('explorer.slotExcluded') }}</p><ul>@for (s of n.slot.excludes; track $index) { <li><code>{{ s }}</code></li> }</ul> }
+      }
+
+      <details [open]="tech">
+        <summary>{{ t('explorer.techDetails') }}</summary>
+        <dl>
+          <dt>{{ t('explorer.facts.rm') }}</dt><dd>{{ n.rmType }}</dd>
+          <dt>{{ t('explorer.facts.constraint') }}</dt><dd>{{ n.constraintType }}</dd>
+          @if (n.nodeId) { <dt>{{ t('explorer.facts.nodeId') }}</dt><dd>{{ n.nodeId }}</dd> }
+          <dt>{{ t('info.archetype') }}</dt><dd>{{ n.archetypeId ?? archetypeOf(n) }}</dd>
+          <dt>{{ t('explorer.facts.occurrences') }}</dt><dd>{{ occurrences(n.occurrences) }}</dd>
+          @if (n.attribute) { <dt>{{ t('explorer.facts.parent') }}</dt><dd>{{ n.rmAttribute }} ({{ n.attribute.multiple ? t('explorer.facts.multiple', { range: occurrences(n.attribute.cardinality) }) : t('explorer.facts.single') }})</dd> }
+          @if (n.templateName && n.archetypeText && n.templateName !== n.archetypeText) { <dt>{{ t('explorer.facts.archetypeName') }}</dt><dd>{{ n.archetypeText }}</dd> }
+        </dl>
+        <ng-container *ngTemplateOutlet="copyRow; context: { label: t('explorer.pathTemplate'), text: path(n) }"></ng-container>
+        @if (n.archetypeRootRef !== n.id) { <ng-container *ngTemplateOutlet="copyRow; context: { label: t('info.path'), text: archetypePath(n) }"></ng-container> }
+        @if (aql) { <ng-container *ngTemplateOutlet="copyRow; context: { label: t('explorer.aql'), text: aql }"></ng-container> }
+        @for (a of n.attributeValues; track $index) { <h4>{{ a.attribute }}</h4>@for (dv of a.values; track $index) { <ng-container *ngTemplateOutlet="dataValue; context: { $implicit: dv, node: n }"></ng-container> } }
+      </details>
+    </ng-template>
+
+    <ng-template #dataValue let-dv let-n="node">
+      <div class="dv">
+        <p><code>{{ dv.rmType }}</code></p>
+        @if (dv.property) { <p>{{ t('explorer.property') }} <strong>{{ dv.property.text || dv.property.code }}</strong></p> }
+        @if (dv.units?.length) {
+          <table><thead><tr><th>{{ t('explorer.units') }}</th><th>{{ t('explorer.magnitude') }}</th><th>{{ t('explorer.precision') }}</th></tr></thead>
+            <tbody>@for (u of dv.units; track $index) { <tr><td><code>{{ u.units || t('explorer.any') }}</code></td><td>{{ u.magnitude ? range(u.magnitude) : t('explorer.any') }}</td><td>{{ u.precision ? range(u.precision) : '' }}</td></tr> }</tbody></table>
+        }
+        @if (dv.codeSet; as cs) {
+          @if (cs.kind === 'external') {
+            <p><strong>{{ t('explorer.externalValueSet') }}</strong> <span class="muted">{{ cs.reference?.terminology }} {{ cs.reference?.kind }}</span></p>
+            @if (cs.reference?.uri; as uri) { <ng-container *ngTemplateOutlet="copyRow; context: { label: 'referenceSetUri', text: uri }"></ng-container> }
+            @if (cs.reference?.ecl; as ecl) { <p>ECL <code>{{ ecl }}</code></p> }
+            @if (cs.constraintRef; as ref) { <p><code>{{ ref.code }}</code> {{ ref.text }}</p> }
+          } @else if (cs.kind === 'external-any') {
+            <p>{{ t('explorer.anyCodeFrom') }} <code>{{ cs.terminology }}</code></p>
+          } @else {
+            <p><strong>{{ cs.kind === 'local' ? t('explorer.localCodes', { count: cs.codes.length, bound: cs.boundCount ?? 0 }) : t('explorer.codesFrom', { name: cs.terminology, count: cs.codes.length }) }}</strong></p>
+            <table><thead><tr>@if (hasOrdinals(cs)) { <th>{{ t('explorer.ordinal') }}</th> }<th>{{ t('explorer.columns.code') }}</th><th>{{ t('explorer.columns.text') }}</th>@if (cs.kind === 'local') { <th>{{ t('explorer.tabs.bindings') }}</th> }</tr></thead>
+              <tbody>
+                @for (c of cs.codes; track c.code) {
+                  <tr>@if (hasOrdinals(cs)) { <td>{{ c.ordinal }}</td> }<td><code>{{ c.code }}</code></td><td>{{ c.text ?? '–' }}</td>
+                    @if (cs.kind === 'local') {
+                      <td>
+                        @for (b of c.bindings; track $index) { <ng-container *ngTemplateOutlet="code; context: { family: b.family, code: b.code }"></ng-container>@if (review(b); as r) { <div class="callout review"><strong>{{ t('info.review') }}</strong><ng-container *ngTemplateOutlet="reviewText; context: { $implicit: r }"></ng-container></div> } }
+                        @if (valueSuggestion(n.archetypeRootId, c); as s) { <span class="suggested-code" [matTooltip]="t('info.suggestedLong')"><ng-container *ngTemplateOutlet="code; context: { family: 'SNOMED CT', code: s.code }"></ng-container> {{ s.display }} <em>{{ t('highlights.suggested.flag') }}</em></span>@if (s.noteKey) { <p class="muted">{{ t('catalog.notes.' + s.noteKey) }}</p> } } @else if (!c.bindings?.length) { <span class="muted">{{ t('explorer.none') }}</span> }
+                      </td>
+                    }
+                  </tr>
+                }
+              </tbody></table>
+          }
+        }
+        @if (dv.attributes?.length) { <ul>@for (a of dv.attributes; track $index) { <li><code>{{ a.attribute }}</code>: {{ a.constraint }}</li> }</ul> }
+      </div>
+    </ng-template>
+
+    <ng-template #reviewText let-r>
+      <p>{{ t('catalog.reviews.' + r.noteKey) }} @if (r.better; as b) { {{ t('info.better') }} <ng-container *ngTemplateOutlet="code; context: { family: 'SNOMED CT', code: b.code }"></ng-container> {{ b.display }}. }</p>
+    </ng-template>
+
+    <ng-template #code let-family="family" let-code="code">
+      <span class="pill" [class]="familyClass(family)">{{ familyShort(family) }} @if (codeUrl(family, code); as url) { <a [href]="url" target="_blank" rel="noopener noreferrer">{{ code }}</a> } @else { {{ code }} }</span>
+    </ng-template>
+
+    <ng-template #copyRow let-label="label" let-text="text">
+      <div class="copy-row"><span class="muted">{{ label }}</span><button mat-icon-button type="button" (click)="copy(text)" [attr.aria-label]="t('json.copy') + ': ' + label"><mat-icon>content_copy</mat-icon></button><pre>{{ text }}</pre></div>
+    </ng-template>
+  }
+</div>

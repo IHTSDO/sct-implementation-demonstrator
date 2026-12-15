@@ -1,0 +1,83 @@
+<div class="openehr-page" *transloco="let t; prefix: 'openehr'">
+  <header class="hero">
+    <h1>{{ t('home.title') }}</h1>
+    <p>{{ t('home.intro') }}</p>
+    <p>{{ t('home.intro2') }}</p>
+    <a mat-stroked-button color="accent" routerLink="/openehr/explorer"><mat-icon>account_tree</mat-icon>{{ t('home.openExplorer') }}</a>
+  </header>
+
+  <h2 class="section-title"><mat-icon>route</mat-icon>{{ t('flow.title') }}</h2>
+  <ol class="flow" [attr.aria-label]="t('flow.hint')">
+    @for (step of steps; track step.key) {
+      <li [class]="step.tone">
+        <div class="flow-card" (click)="info.open($event)">
+          <span class="flow-kind">{{ t('flow.' + step.key + '.kind') }}
+            <app-openehr-info #info [title]="t('flow.' + step.key + '.title')"><ng-template><ng-container *ngTemplateOutlet="stepInfo; context: { $implicit: step.key }"></ng-container></ng-template></app-openehr-info>
+          </span>
+          <mat-icon class="flow-icon">{{ step.icon }}</mat-icon>
+          <strong>{{ t('flow.' + step.key + '.name') }}</strong>
+          <span class="flow-sub">{{ t('flow.' + step.key + '.sub') }}</span>
+        </div>
+      </li>
+    }
+  </ol>
+  <div class="thread" (click)="snomedInfo.open($event)">
+    <span class="thread-pill"><mat-icon>link</mat-icon>SNOMED CT</span>
+    <span>{{ t('flow.snomed.sub') }}</span>
+    <app-openehr-info #snomedInfo [title]="t('flow.snomed.title')"><ng-template><ng-container *ngTemplateOutlet="stepInfo; context: { $implicit: 'snomed' }"></ng-container></ng-template></app-openehr-info>
+  </div>
+
+  <ng-template #stepInfo let-key>
+    <p>{{ t('flow.' + key + '.p1') }}</p>
+    <p>{{ t('flow.' + key + '.p2') }}</p>
+    <ul>
+      @for (s of scenarios; track s.id) {
+        <li>
+          @if (definitionSteps.includes(key)) {
+            <a [routerLink]="['/openehr/explorer', s.templateId]">{{ t('flow.' + key + '.link', { title: t('scenarios.' + s.key + '.title') }) }}</a>
+          } @else {
+            <a [routerLink]="['/openehr/scenarios', s.id]">{{ t('flow.' + key + '.link', { title: t('scenarios.' + s.key + '.title'), number: s.number, fhir: t('scenarios.' + s.key + '.fhirTitle') }) }}</a>
+          }
+        </li>
+      }
+      @if (external[key]; as url) {
+        <li><a [href]="url" target="_blank" rel="noopener noreferrer">{{ t('flow.' + key + '.extra') }}</a></li>
+      }
+      @if (key === 'template') {
+        <li><a routerLink="/openehr/explorer">{{ t('flow.template.extra') }}</a></li>
+      }
+    </ul>
+  </ng-template>
+
+  <h2 class="section-title"><mat-icon>assignment</mat-icon>{{ t('home.scenarios') }}</h2>
+  <div class="cards">
+    @for (s of scenarios; track s.id) {
+      <mat-card appearance="outlined" class="card">
+        <div class="card-head">
+          <span class="material-symbols-outlined card-icon" aria-hidden="true">{{ s.icon }}</span>
+          <div>
+            <p class="muted">{{ t('scenario.number', { number: s.number }) }}</p>
+            <h3>{{ t('scenarios.' + s.key + '.title') }}</h3>
+          </div>
+        </div>
+        <p class="card-summary">{{ t('scenarios.' + s.key + '.summary') }}</p>
+        <p class="muted">{{ t('scenarios.' + s.key + '.setting') }}</p>
+        <div class="card-step def">
+          <span class="card-kind">① {{ t('home.definition') }}</span>
+          <span>{{ t('home.templateWith', { name: templateLabel(s.templateId), count: s.archetypeCount }) }}</span>
+          <a mat-stroked-button color="accent" [routerLink]="['/openehr/explorer', s.templateId]">{{ t('home.exploreTemplate') }}</a>
+        </div>
+        <div class="card-step inst">
+          <span class="card-kind">② {{ t('home.recordedData') }}</span>
+          <span>{{ t('home.recordedBy', { who: t('scenarios.' + s.key + '.recordedBy'), fhir: t('scenarios.' + s.key + '.fhirTitle') }) }}</span>
+          <a mat-flat-button color="accent" [routerLink]="['/openehr/scenarios', s.id]">{{ t('home.follow') }}<mat-icon iconPositionEnd>arrow_forward</mat-icon></a>
+        </div>
+      </mat-card>
+    }
+  </div>
+
+  <footer class="note">
+    <p><strong>{{ t('home.teachingTitle') }}</strong> {{ t('home.teaching') }}</p>
+    <p>{{ t('home.credit') }} <a href="https://github.com/aHoejen/snomed-in-openehr" target="_blank" rel="noopener noreferrer">github.com/aHoejen/snomed-in-openehr</a>. {{ t('home.licence') }} <a href="assets/openehr/templates/SOURCES.md" target="_blank" rel="noopener">{{ t('home.sourcesLink') }}</a>.</p>
+  </footer>
+</div>

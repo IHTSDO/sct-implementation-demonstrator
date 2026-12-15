@@ -406,4 +406,29 @@ describe('TerminologyService expandValueSetFromServer ECL', () => {
 
     req.flush({ resourceType: 'ValueSet', expansion: { total: 0, contains: [] } });
   });
+
+  it('checks several concepts with one request, shares it and reports missing codes as not active', () => {
+    const results: any[] = [];
+    service.getConceptStatuses(['33586001', '46680005', '1']).subscribe((r) => results.push(r));
+    service.getConceptStatuses(['1', '33586001', '46680005', '33586001']).subscribe((r) => results.push(r));
+
+    const req = httpMock.expectOne((r) => r.url.includes('$expand'));
+    req.flush({ expansion: { contains: [{ code: '33586001', display: 'Sitting position' }, { code: '46680005', inactive: true }] } });
+
+    expect(results.length).toBe(2);
+    expect(results[0].get('33586001')).toEqual({ active: true, display: 'Sitting position' });
+    expect(results[0].get('46680005').active).toBeFalse();
+    expect(results[0].get('1')).toEqual({ active: false, display: null });
+  });
+
+  it('does not keep a failed status check', () => {
+    const results: any[] = [];
+    service.getConceptStatuses(['33586001']).subscribe((r) => results.push(r));
+    httpMock.expectOne((r) => r.url.includes('$expand')).flush('down', { status: 503, statusText: 'Unavailable' });
+    expect(results).toEqual([null]);
+
+    service.getConceptStatuses(['33586001']).subscribe((r) => results.push(r));
+    httpMock.expectOne((r) => r.url.includes('$expand')).flush({ expansion: { contains: [{ code: '33586001', display: 'Sitting position' }] } });
+    expect(results[1].get('33586001').active).toBeTrue();
+  });
 });

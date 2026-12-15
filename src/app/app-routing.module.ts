@@ -75,6 +75,7 @@ const routes: Routes = [
   { path: 'ehds', loadChildren: () => import('./ehds/ehds.module').then((m) => m.EhdsModule) },
   { path: 'ehds-laboratory-demo', loadChildren: () => import('./ehds/laboratory-demo/ehds-laboratory-demo.module').then((m) => m.EhdsLaboratoryDemoModule) },
   { path: 'ehds-patient-summary', loadChildren: () => import('./ehds/patient-summary/ehds-patient-summary.module').then((m) => m.EhdsPatientSummaryModule) },
+  { path: 'openehr', loadChildren: () => import('./openehr/openehr.module').then((m) => m.OpenehrModule) },
   { path: 'mdrs-viewer', loadChildren: () => import('./mdrs-viewer/mdrs-viewer.module').then((m) => m.MdrsViewerModule) },
   { path: 'cohort-workspace', loadChildren: () => import('./cohort-definition/cohort-definition.module').then((m) => m.CohortDefinitionModule) },
   { path: 'icd-mappings', loadChildren: () => import('./icd-mappings/icd-mappings.module').then((m) => m.IcdMappingsModule) },

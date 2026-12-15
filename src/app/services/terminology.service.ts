@@ -53,6 +53,11 @@ export interface SnomedReplacementConcept {
   display: string;
 }
 
+export interface ConceptStatus {
+  active: boolean;
+  display: string | null;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -1050,6 +1055,7 @@ export class TerminologyService {
   }
 
   private conceptCache = new Map<string, any>();
+  private conceptStatusCache = new Map<string, Observable<Map<string, ConceptStatus> | null>>();
   private subsumptionCache = new Map<string, boolean>();
 
   /**
@@ -1077,6 +1083,37 @@ export class TerminologyService {
         return subsumed;
       })
     );
+  }
+
+  /**
+   * Status and display of a list of concepts in the selected edition, resolved with a single ECL
+   * expansion (`A OR B OR ...`) instead of one `$lookup` per code. Codes the server does not return
+   * are reported as not active. Cached per server, edition and language; concurrent callers share one
+   * request. Emits null when the server cannot answer, so callers can tell that from "not active".
+   */
+  getConceptStatuses(codes: string[]): Observable<Map<string, ConceptStatus> | null> {
+    const unique = [...new Set(codes)].sort();
+    if (!unique.length) return of(new Map<string, ConceptStatus>());
+    const key = `${this.snowstormFhirBase}|${this.fhirUrlParam}|${this.getComputedLanguageContext()}|${unique.join(',')}`;
+    let statuses$ = this.conceptStatusCache.get(key);
+    if (!statuses$) {
+      statuses$ = this.expandValueSet(unique.join(' OR '), '', 0, unique.length).pipe(
+        map((res: any) => {
+          const expansion = res?.expansion;
+          if (!expansion) {
+            this.conceptStatusCache.delete(key); // Do not keep failures: retry on the next call.
+            return null;
+          }
+          const found = new Map<string, any>((expansion.contains ?? []).map((c: any) => [c.code, c]));
+          return new Map<string, ConceptStatus>(
+            unique.map((code) => [code, { active: found.has(code) && found.get(code).inactive !== true, display: found.get(code)?.display ?? null }])
+          );
+        }),
+        shareReplay(1)
+      );
+      this.conceptStatusCache.set(key, statuses$);
+    }
+    return statuses$;
   }
 
   lookupConcept(conceptId: string, version?: string, silent = false) {
