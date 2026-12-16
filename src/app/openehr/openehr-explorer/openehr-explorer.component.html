@@ -31,7 +31,7 @@
   @if (view; as v) {
     @let tpl = v.template;
     <header class="head">
-      <h2><span class="tag">{{ t('home.definition') }}</span>{{ tpl.concept || tpl.templateId }}
+      <h2>{{ tpl.concept || tpl.templateId }}
         <app-openehr-info [title]="t('explorer.about')"><ng-template>
           <p>{{ t('explorer.aboutText', { rm: tpl.root.rmType, count: archetypes.length }) }}</p>
           @if (config) { <p>{{ t('templates.' + config.key) }}</p> }
