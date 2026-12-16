@@ -88,7 +88,7 @@
               @if (i.fhir) {
                 <div class="value">{{ sent(i) }}</div>
                 <code class="element">{{ i.fhir }}</code>
-                @for (term of otherTerms(i); track term.code) { <ng-container *ngTemplateOutlet="concept; context: { $implicit: term }"></ng-container> }
+                @for (term of fhirTerms(i); track term.system + term.code) { <ng-container *ngTemplateOutlet="concept; context: { $implicit: term }"></ng-container> }
                 @if (i.how === 'text') { <div class="note bad">{{ t(textOnly(i) ? 'scenario.textOnly' : 'scenario.guessed') }}</div> }
               } @else {
                 <div class="value bad">{{ t('scenario.notSent') }}</div>

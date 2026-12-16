@@ -68,6 +68,30 @@ function summarise(v: JsonValue): string {
   return v.manifestation ? summarise(v.manifestation) : '';
 }
 
+/**
+ * The codings the message carries for an item, in message order: those of the CodeableConcept
+ * it points at, or of that element's `code` or `valueCodeableConcept`. Nested resources are not searched.
+ */
+export function fhirCodings(fhir: JsonValue, pointers: string[]): { system: string; code: string; display?: string }[] {
+  const out: { system: string; code: string; display?: string }[] = [];
+  for (const p of pointers) {
+    const v = resolvePointer(fhir, p);
+    if (!v || typeof v !== 'object' || Array.isArray(v)) continue;
+    const concept = v.coding ? v : v.code?.coding ? v.code : v.valueCodeableConcept;
+    for (const c of concept?.coding ?? []) {
+      if (c?.code && !out.some((o) => o.system === c.system && o.code === c.code)) out.push(c);
+    }
+  }
+  return out;
+}
+
+/** Display name of a FHIR coding system URI, as used in scenario terms. */
+export function systemName(uri: string): string {
+  if (/snomed\.info\/sct/.test(uri)) return 'SNOMED CT';
+  if (/loinc\.org/.test(uri)) return 'LOINC';
+  return uri;
+}
+
 /** Only the parts of the JSON an item maps to, with big containers shortened. */
 export function snippets(json: JsonValue, pointers: string[]): JsonValue[] {
   return pointers.map((p) => {

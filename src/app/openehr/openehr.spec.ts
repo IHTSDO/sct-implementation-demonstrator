@@ -2,7 +2,7 @@ import { codeUrl, findNode, shortArchetype } from '../shared/openehr/opt-display
 import { loadTestTemplate } from '../shared/openehr/openehr-testing';
 import { resolvePointer } from '../shared/openehr/json-links';
 import { ExplorerTemplate, TreeOptions, ViewNode, suggestionsToCsv } from './openehr-explorer/explorer-view';
-import { fhirSummary, groupItems, sentAsTextOnly } from './openehr-scenario/scenario-view';
+import { fhirCodings, fhirSummary, groupItems, sentAsTextOnly, systemName } from './openehr-scenario/scenario-view';
 import { BINDING_REVIEWS, SUGGESTED_BINDINGS } from '../shared/openehr/term-binding-catalog';
 import { OPENEHR_TEMPLATES } from './openehr-templates.config';
 import { SCENARIOS, prepareScenario } from './scenarios';
@@ -54,6 +54,14 @@ describe('openEHR scenarios', () => {
       });
     });
   }
+
+  it('reads every coding the message carries for an item, in message order', () => {
+    const vitals = SCENARIOS.find((s) => s.id === 'vital-signs')!;
+    const { fhirJson, fhirPointers } = prepareScenario(vitals);
+    const sent = (id: string) => fhirCodings(fhirJson, fhirPointers.get(id)!).map((c) => `${systemName(c.system)} ${c.code}`);
+    expect(sent('bp')).toEqual(['LOINC 85354-9', 'SNOMED CT 364090009']);
+    expect(sent('bp-sys')).toEqual(['LOINC 8480-6', 'SNOMED CT 271649006']);
+  });
 
   it('tells plain text from a code guessed from text', () => {
     const allergy = SCENARIOS.find((s) => s.id === 'allergy')!;

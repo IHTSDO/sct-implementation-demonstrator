@@ -12,7 +12,7 @@ import { BindingReview, SuggestedConcept, bindingReview, suggestedNodeBinding, s
 import { OPENEHR_TEMPLATES, templateFile } from '../openehr-templates.config';
 import { SCENARIOS, prepareScenario } from '../scenarios';
 import { How, OUTCOMES, Outcome, Scenario, ScenarioItem, ScenarioTerm, outcomeIcon, outcomeOf } from '../scenarios/scenario.model';
-import { ItemGroup, fhirSummary, groupItems, sentAsTextOnly, snippets } from './scenario-view';
+import { ItemGroup, fhirCodings, fhirSummary, groupItems, sentAsTextOnly, snippets, systemName } from './scenario-view';
 
 interface ConceptCard extends ScenarioTerm {
   items: ScenarioItem[];
@@ -190,6 +190,22 @@ export class OpenehrScenarioComponent implements OnInit {
   snomedTerms = (i: ScenarioItem) => i.terms.filter((t) => t.system === 'SNOMED CT' && t.source !== 'possible');
   otherTerms = (i: ScenarioItem) => i.terms.filter((t) => t.system !== 'SNOMED CT' && t.source !== 'possible');
   possibleTerms = (i: ScenarioItem) => i.terms.filter((t) => t.source === 'possible');
+
+  /**
+   * Codes shown in the FHIR column. When the message carries codings from more than one system
+   * (LOINC and SNOMED CT, say), all of them, in message order; otherwise the non-SNOMED CT terms.
+   */
+  fhirTerms(i: ScenarioItem): ScenarioTerm[] {
+    const others = this.otherTerms(i);
+    const codings = fhirCodings(this.data.fhirJson, this.pointers(i));
+    if (new Set(codings.map((c) => c.system)).size < 2) return others;
+    const sent: ScenarioTerm[] = codings.map((c) => {
+      const system = systemName(c.system);
+      return i.terms.find((t) => t.system === system && t.code === c.code)
+        ?? { system, code: c.code, display: c.display ?? '', source: 'fhirProfile' };
+    });
+    return [...sent, ...others.filter((t) => !sent.some((s) => s.system === t.system && s.code === t.code))];
+  }
 
   noSnomedKey(i: ScenarioItem): string {
     if (i.how === 'direct') return 'notNeeded';
