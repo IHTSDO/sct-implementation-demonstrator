@@ -1,0 +1,108 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="../../brand/brand.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Landscape 960×540 canvas (video.json "canvas"), rendered at 2× → 1920×1080. */
+:root{--bg:var(--brand-navy);--bg2:color-mix(in srgb,var(--brand-cobalt) 55%,var(--brand-navy));--ink:#fff;--mute:var(--brand-grey);--acc:var(--brand-yellow);--hi:var(--brand-blue);--op:var(--brand-blue);--ok:var(--brand-green);--at:var(--brand-turquoise);--code:var(--brand-black)}
+*{box-sizing:border-box;margin:0}
+html,body{width:960px;height:540px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#bg{position:absolute;inset:0;background:radial-gradient(circle at 25% 25%,var(--bg2),var(--bg) 70%)}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.22}
+.el{position:absolute;opacity:0;will-change:transform,opacity}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--hi)}
+.h1{font-size:56px;font-weight:800;line-height:1.05}
+.h2{font-size:34px;font-weight:800;line-height:1.12}
+.p{font-size:19px;line-height:1.45;color:var(--mute)}
+.p b{color:var(--ink)}
+.box{width:250px;padding:18px 20px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:15px;color:var(--mute);line-height:1.4}
+.box b{display:block;margin-bottom:6px;color:var(--ink);font-size:22px}
+.box .tagline{display:block;margin-top:10px;font-weight:700;color:var(--acc)}
+.box.sct{border-color:color-mix(in srgb,var(--brand-blue) 60%,transparent);background:color-mix(in srgb,var(--brand-blue) 18%,transparent)}
+.arrow{font-size:28px;color:var(--hi);font-weight:700}
+.shot{border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.18);box-shadow:0 18px 40px rgba(0,0,0,.45);background:#fff}
+.shot img{display:block;width:100%}
+.step{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:600}
+.num{flex:none;display:inline-block;width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--bg);font-weight:800;text-align:center;line-height:30px;font-size:15px}
+.out{display:inline-block;padding:5px 14px;border-radius:999px;font-size:15px;font-weight:700;margin-right:8px}
+.out.k{background:var(--brand-green)} .out.t{background:var(--brand-cobalt)} .out.l{background:var(--brand-red)}
+.url{font-family:'JetBrains Mono',monospace;font-size:20px;color:var(--acc)}
+#bar{position:absolute;left:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--hi),var(--acc))}
+#foot{position:absolute;left:36px;bottom:16px;font-size:11px;color:var(--mute);letter-spacing:.05em}
+.brand-logo{bottom:15px;height:13px}
+</style></head><body>
+<div id="bg"><div class="blob" id="b1" style="width:380px;height:380px;background:var(--brand-cobalt)"></div><div class="blob" id="b2" style="width:320px;height:320px;background:var(--brand-blue)"></div></div>
+
+<!-- S1 title 0-5 -->
+<div class="el kicker" data-s="0.3" data-e="5" data-a="up" style="left:70px;top:170px">openEHR · SNOMED CT · FHIR</div>
+<div class="el h1" data-s="0.6" data-e="5" data-a="up" style="left:70px;top:200px">SNOMED CT in openEHR</div>
+<div class="el p" data-s="1.4" data-e="5" data-a="up" style="left:70px;top:285px">An <b>interactive demonstrator</b>: from the clinician's screen to the FHIR message.</div>
+
+<!-- S2 three layers 5-13 -->
+<div class="el kicker" data-s="5.3" data-e="13" data-a="up" style="left:70px;top:90px">One piece of data, three standards</div>
+<div class="el h2" data-s="5.5" data-e="13" data-a="up" style="left:70px;top:115px">Stored, sent, understood</div>
+<div class="el box" data-s="6.3" data-e="13" data-a="left" style="left:70px;top:215px"><b>openEHR</b>The record: archetypes and templates<span class="tagline">stores it</span></div>
+<div class="el arrow" data-s="7.0" data-e="13" data-a="up" style="left:332px;top:262px">→</div>
+<div class="el box" data-s="7.6" data-e="13" data-a="left" style="left:365px;top:215px"><b>FHIR</b>The message to another system<span class="tagline">sends it</span></div>
+<div class="el arrow" data-s="8.3" data-e="13" data-a="up" style="left:627px;top:262px">→</div>
+<div class="el box sct" data-s="8.9" data-e="13" data-a="left" style="left:660px;top:215px"><b>SNOMED CT</b>The clinical terminology<span class="tagline">gives it meaning</span></div>
+
+<!-- S3 scenarios 13-19 -->
+<div class="el kicker" data-s="13.3" data-e="19" data-a="up" style="left:60px;top:150px">Step 1 · Pick a scenario</div>
+<div class="el h2" data-s="13.5" data-e="19" data-a="up" style="left:60px;top:175px;width:300px">Real templates, fictional patients</div>
+<div class="el p" data-s="14.3" data-e="19" data-a="up" style="left:60px;top:275px;width:290px;font-size:16px">Vital signs, diagnosis, allergy and physical examination, each a published openEHR template.</div>
+<div class="el shot" data-s="13.8" data-e="19" data-a="scale" style="left:390px;top:95px;width:520px"><img src="shots/scenarios.png"></div>
+
+<!-- S4 three views 19-29 -->
+<div class="el kicker" data-s="19.3" data-e="29" data-a="up" style="left:60px;top:110px">Step 2 · Three views</div>
+<div class="el step" data-s="19.8" data-e="29" data-a="left" style="left:60px;top:150px"><span class="num">1</span>Clinician's screen</div>
+<div class="el step" data-s="21.8" data-e="29" data-a="left" style="left:60px;top:195px"><span class="num">2</span>Template, bindings<br>and value sets</div>
+<div class="el step" data-s="24.8" data-e="29" data-a="left" style="left:60px;top:260px"><span class="num">3</span>Try the form, with<br>SNOMED CT search</div>
+<div class="el shot" data-s="19.6" data-e="22" data-a="scale" style="left:330px;top:80px;width:580px"><img src="shots/screen.png"></div>
+<div class="el shot" data-s="22" data-e="25" data-a="scale" style="left:330px;top:80px;width:580px"><img src="shots/valuesets.png"></div>
+<div class="el shot" data-s="25" data-e="29" data-a="scale" style="left:330px;top:80px;width:580px"><img src="shots/form.png"></div>
+
+<!-- S5 FHIR 29-35 -->
+<div class="el kicker" data-s="29.3" data-e="35" data-a="up" style="left:60px;top:140px">Step 3 · Exchange (FHIR)</div>
+<div class="el h2" data-s="29.5" data-e="35" data-a="up" style="left:60px;top:165px;width:300px">Follow each item into FHIR</div>
+<div class="el" data-s="30.5" data-e="35" data-a="up" style="left:60px;top:270px"><span class="out k">Kept</span><span class="out t">Translated</span></div>
+<div class="el" data-s="31.2" data-e="35" data-a="up" style="left:60px;top:312px"><span class="out l">Lost or weakened</span></div>
+<div class="el shot" data-s="29.8" data-e="35" data-a="scale" style="left:390px;top:95px;width:520px"><img src="shots/flow.png"></div>
+
+<!-- S6 learn more 35-42 -->
+<div class="el kicker" data-s="35.3" data-e="42" data-a="up" style="left:70px;top:150px">Learn more</div>
+<div class="el h2" data-s="35.5" data-e="42" data-a="up" style="left:70px;top:175px">SNOMED CT and<br>Information Models</div>
+<div class="el p" data-s="36.3" data-e="42" data-a="up" style="left:70px;top:270px;width:380px;font-size:17px">The practical guide from SNOMED International, with chapters on openEHR and FHIR.</div>
+<div class="el url" data-s="37" data-e="42" data-a="up" style="left:70px;top:345px">docs.snomed.org</div>
+<div class="el shot" data-s="35.8" data-e="42" data-a="scale" style="left:490px;top:110px;width:420px"><img src="shots/bindings.png"></div>
+
+<div id="foot">SNOMED CT Implementation Demonstrators · openEHR</div>
+<img class="brand-logo" src="../../brand/logos/SNOMED_CT.svg" alt="SNOMED CT">
+<div id="bar"></div>
+<script>
+const TOTAL=42;
+const els=[...document.querySelectorAll('.el')];
+els.filter(e=>e.dataset.a==='type').forEach(e=>{
+  const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(n=>{const f=document.createDocumentFragment();for(const c of n.textContent){const s=document.createElement('span');s.textContent=c;s.className='ch';s.style.opacity=0;f.appendChild(s)}n.replaceWith(f)});
+  e._chars=[...e.querySelectorAll('.ch')];
+});
+const ease=x=>1-Math.pow(1-Math.min(Math.max(x,0),1),3);
+window.render=t=>{
+  for(const e of els){
+    const s=+e.dataset.s,en=+e.dataset.e,a=e.dataset.a;
+    const pin=ease((t-s)/0.7), pout=ease((t-(en-0.5))/0.5);
+    let op=pin*(1-pout), tr='';
+    if(a==='up'||a==='type')tr=`translateY(${(1-pin)*24-pout*16}px)`;
+    if(a==='left')tr=`translateX(${(1-pin)*-50+pout*30}px)`;
+    if(a==='scale')tr=`scale(${0.92+0.08*pin})`;
+    if(a==='type'){op=Math.min(1,(t-s)/0.3)*(1-pout);op=Math.max(op,0);
+      const d=+(e.dataset.dur||1.6),n=e._chars.length,k=Math.floor(n*Math.min(1,Math.max(0,(t-s-0.2)/d)));
+      e._chars.forEach((c,i)=>c.style.opacity=i<k?1:0);}
+    e.style.opacity=op;e.style.transform=tr;
+  }
+  b1.style.transform=`translate(${-80+Math.sin(t/5)*140}px,${-60+Math.cos(t/7)*90}px)`;
+  b2.style.transform=`translate(${620+Math.cos(t/6)*120}px,${260+Math.sin(t/4)*80}px)`;
+  bar.style.width=(t/TOTAL*100)+'%';
+};
+window.TOTAL=TOTAL;render(0);
+</script></body></html>

@@ -1,0 +1,7 @@
+# Generated when building: screenshots, narration audio, renders.
+shots/
+audio/
+build/
+check/
+index.html
+*.mp4

@@ -1,0 +1,26 @@
+diff --git a/render.js b/render.js
+index b429547..b2ace14 100644
+--- a/render.js
++++ b/render.js
+@@ -5,7 +5,8 @@ const {chromium}=require('playwright');const {spawn}=require('child_process');co
+ (async()=>{
+  const fps=30,dir=path.resolve(process.argv[2]),out=process.argv[3],only=process.argv[4];
+  fs.mkdirSync(`${dir}/build`,{recursive:true});
+- const b=await chromium.launch();const p=await b.newPage({viewport:{width:540,height:960},deviceScaleFactor:2});
++ let cfg={};try{cfg=JSON.parse(fs.readFileSync(`${dir}/video.json`,'utf8'))}catch{}const [W,H]=cfg.canvas||[540,960];
++ const b=await chromium.launch();const p=await b.newPage({viewport:{width:W,height:H},deviceScaleFactor:2});
+  await p.goto('file://'+dir+'/index.html');await p.waitForLoadState('networkidle');await p.evaluate(()=>document.fonts.ready);
+  if(only){for(const t of only.split(',')){await p.evaluate(t=>render(t),+t);await p.screenshot({path:`${dir}/build/shot_${t}.png`})}await b.close();return}
+  const total=await p.evaluate(()=>TOTAL);
+diff --git a/tts.py b/tts.py
+index 488f70d..fc92aa5 100644
+--- a/tts.py
++++ b/tts.py
+@@ -23,6 +23,7 @@ PRONUNCIATION = [
+     ("SNOMED", "[Snowmed](/snˈOmˌɛd/)"),
+     ("FHIR", "Fire"),
+     ("PES", "P E S"),  # problem, etiology, signs and symptoms — spelled out, not "peez"
++    ("openEHR", "open E H R"),
+ ]
+ 
+ 
