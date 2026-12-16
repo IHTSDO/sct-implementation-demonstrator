@@ -1,4 +1,5 @@
 import { OptCode, OptDataValue, OptInterval, OptNode, OptTemplate, OptUnit } from '../opt-model';
+import { suggestedValueSet } from '../term-binding-catalog';
 import { eclForCodeSet } from '../value-sets';
 
 /** Data types the renderer can capture. */
@@ -8,8 +9,10 @@ export type FieldType = 'coded-search' | 'coded-list' | 'ordinal' | 'quantity' |
 export interface FieldOption {
   type: FieldType;
   rmType: string;
-  /** coded-search: SNOMED CT value set of the template. */
+  /** coded-search: SNOMED CT value set of the template, or one suggested for a free-text item. */
   ecl?: string;
+  /** The value set is a suggestion of this demonstrator, not part of the template. */
+  suggested?: boolean;
   /** coded-list and ordinal: allowed codes and their terminology. */
   codes?: OptCode[];
   terminology?: string;
@@ -121,6 +124,11 @@ export function buildFormModel(template: OptTemplate): FormNode {
     const isField = node.kind === 'element';
     // An element without constraints allows any data type: offer text.
     const values: OptDataValue[] = isField && !node.values.length ? [{ rmType: 'DV_TEXT', constraintType: '' }] : node.values;
+    const options = isField ? values.map(fieldOption).filter((o): o is FieldOption => !!o) : [];
+    // Free text that naturally is a search: offer the suggested SNOMED CT value set first.
+    // DV_CODED_TEXT is a DV_TEXT, so a coded answer is valid where the archetype asks for text.
+    const suggested = isField ? suggestedValueSet(node) : null;
+    if (suggested && options.every((o) => o.type === 'text')) options.unshift({ type: 'coded-search', rmType: 'DV_CODED_TEXT', ecl: suggested.ecl, suggested: true });
     if (!isField && !children.length && node.parentId) return [];
     return [
       {
@@ -130,7 +138,7 @@ export function buildFormModel(template: OptTemplate): FormNode {
         node,
         required: (node.occurrences?.lower ?? 0) > 0,
         repeats: !!node.parentId && (node.occurrences?.upper == null || node.occurrences.upper > 1),
-        options: isField ? values.map(fieldOption).filter((o): o is FieldOption => !!o) : [],
+        options,
         children,
       },
     ];

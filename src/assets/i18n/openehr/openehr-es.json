@@ -7,21 +7,108 @@
   },
   "home": {
     "title": "SNOMED CT en openEHR",
-    "intro": "Mirá cómo trabajan juntos openEHR (la historia clínica), FHIR (el mensaje) y SNOMED CT (el significado).",
-    "intro2": "En cada escenario, primero mirá la plantilla, que define qué se puede registrar. Después seguí lo que un profesional registró realmente, hasta llegar a un mensaje FHIR.",
+    "intro": "Seguí datos clínicos reales desde la pantalla del profesional, pasando por el modelo openEHR que hay detrás, hasta el mensaje FHIR que los envía, y mirá qué pasa con su significado SNOMED CT en cada paso.",
     "openExplorer": "Abrir el explorador de plantillas",
-    "scenarios": "Escenarios clínicos",
-    "definition": "La definición",
-    "recordedData": "Datos registrados",
-    "templateWith": "Plantilla “{{name}}” · {{count}} arquetipos adentro",
-    "exploreTemplate": "Explorar la plantilla",
-    "recordedBy": "Lo registra: {{who}}. Después se envía como: {{fhir}}",
-    "follow": "Seguir los datos registrados",
+    "scenarios": "Elegí un escenario clínico",
     "teachingTitle": "Con fines educativos.",
     "teaching": "Los pacientes son ficticios. Los mapeos de openEHR a FHIR están escritos a mano como ejemplo: openEHR no tiene un único mapeo estándar a FHIR. Los bindings SNOMED CT sugeridos son propuestas de este demostrador y no forman parte de los arquetipos publicados.",
-    "credit": "Concepto, escenarios y demostrador original de Anne Højen:",
     "licence": "Los arquetipos provienen del openEHR Clinical Knowledge Manager (CC BY-SA). Para usar SNOMED CT hace falta una licencia de afiliado o nacional.",
-    "sourcesLink": "Fuentes y licencias de las plantillas"
+    "sourcesLink": "Fuentes y licencias de las plantillas",
+    "open": "Abrir el escenario",
+    "eyebrow": "openEHR · SNOMED CT · FHIR",
+    "guideShort": "Leer la guía práctica: SNOMED CT and Information Models",
+    "videoTitle": "Introducción al demostrador",
+    "videoSoon": "Video de introducción, próximamente",
+    "scenariosLead": "Cada escenario es una plantilla openEHR real del CKM, completada para un paciente ficticio.",
+    "viewsTitle": "Tres vistas de los mismos datos",
+    "viewsLead": "Cada escenario se abre en tres vistas. Cambiá entre ellas para ver los mismos ítems desde tres lados.",
+    "views": {
+      "try": "Probarlo",
+      "screen": {
+        "kind": "Datos registrados",
+        "sub": "Lo que el profesional ve e ingresa, como maqueta del formulario.",
+        "title": "Pantalla del profesional",
+        "p1": "Un formulario generado a partir de la plantilla, completado con los datos del escenario. Es el momento del registro: valores reales de un paciente, en un momento, por una persona.",
+        "p2": "Cada ítem registrado conserva su ruta de arquetipo, y las respuestas codificadas conservan sus códigos. Eso es lo que permite que el significado viaje."
+      },
+      "model": {
+        "kind": "Definición",
+        "sub": "La plantilla: su árbol, bindings, conjuntos de valores y un formulario para probar.",
+        "title": "Arquetipo/plantilla y bindings",
+        "p1": "Los arquetipos son modelos reutilizables de un concepto clínico cada uno, publicados en el CKM de openEHR. Una plantilla los combina para un uso y solo puede acotarlos.",
+        "p2": "Acá se ve qué ítems tienen binding a SNOMED CT, qué respuestas permite cada ítem y los datos openEHR que produce un formulario mientras escribís."
+      },
+      "flow": {
+        "kind": "Intercambio",
+        "sub": "Los mismos datos como mensaje FHIR, ítem por ítem: qué se conserva, se traduce o se pierde.",
+        "title": "Intercambio (FHIR)",
+        "p1": "Para compartir datos con otro sistema, se convierten en recursos FHIR como Observation, Condition y AllergyIntolerance.",
+        "p2": "Cada ítem indica qué pasa con su significado en el camino: se conserva, se traduce, necesita binding, o se pierde o debilita."
+      }
+    },
+    "bind": {
+      "title": "Cómo se vincula SNOMED CT en openEHR",
+      "lead": "Un arquetipo vincula sus ítems con SNOMED CT de dos maneras. Confundirlas es una fuente habitual de errores.",
+      "term": {
+        "title": "Binding de término: qué significa el ítem",
+        "metaphor": "Como la etiqueta de una caja. Dice qué es el ítem.",
+        "stored": "No se guarda en los datos del paciente. Está en el arquetipo, una vez, para todos los registros."
+      },
+      "value": {
+        "title": "Binding de conjunto de valores: qué respuestas se permiten",
+        "metaphor": "Como el menú de la caja. Dice qué códigos se pueden elegir.",
+        "stored": "El código elegido se guarda en los datos del paciente, como DV_CODED_TEXT."
+      },
+      "waysTitle": "Cuatro formas en que un ítem obtiene sus respuestas",
+      "ways": {
+        "text": {
+          "title": "Texto libre",
+          "text": "Solo palabras. Una persona lo puede leer; un sistema no de forma fiable."
+        },
+        "local": {
+          "title": "Códigos locales",
+          "text": "Una lista de códigos at que solo significan algo dentro de un arquetipo."
+        },
+        "bound": {
+          "title": "Códigos locales con bindings",
+          "text": "Se guarda el código at; su significado SNOMED CT se encuentra a través del arquetipo."
+        },
+        "external": {
+          "title": "Conjunto de valores SNOMED CT",
+          "text": "Se guarda el propio código SNOMED CT, elegido de un ECL o un refset."
+        }
+      },
+      "scaleLow": "Menos significado compartido",
+      "scaleHigh": "Más significado compartido",
+      "suggestedNote": "Donde un arquetipo solo permite texto libre pero una búsqueda sería natural, como la interpretación de la presión arterial, este demostrador sugiere un conjunto de valores SNOMED CT y lo ofrece en el formulario, marcado como sugerido.",
+      "peek": "¿Cómo se ve en los archivos?",
+      "peekArchetype": "En el arquetipo (ADL 1.4): un binding de término",
+      "peekData": "En los datos del paciente (JSON canónico): un código elegido",
+      "seeValueSets": "Ver todos los conjuntos de valores de una plantilla",
+      "seeBindings": "Ver todos los bindings de una plantilla",
+      "back": "Inicio openEHR",
+      "eyebrow": "Explicación · 3 minutos",
+      "twoTitle": "Dos tipos de binding",
+      "teaser": "Dos tipos de binding, cuatro formas en que un ítem obtiene sus respuestas, y cómo se ve en los archivos.",
+      "chipTerm": "Binding de término",
+      "chipValue": "Binding de conjunto de valores",
+      "waysLead": "De menos a más significado compartido. La pestaña Conjuntos de valores del explorador de plantillas ordena así cada ítem de una plantilla.",
+      "guideTitle": "Leé más en la guía práctica",
+      "guideText": "Los capítulos de openEHR de SNOMED CT and Information Models van más allá: comparar significados y no etiquetas, el contexto en el modelo, cómo elegir la jerarquía de SNOMED CT y consultas con AQL."
+    },
+    "guideEyebrow": "Para saber más",
+    "guideTitle": "SNOMED CT and Information Models",
+    "guideText": "La guía práctica de SNOMED International explica el papel de la terminología y de los modelos de información, con capítulos sobre openEHR y FHIR. Este demostrador muestra sus ideas con modelos reales.",
+    "guideLinks": {
+      "home": "La guía",
+      "openehr": "openEHR: lo esencial",
+      "practice": "openEHR en la práctica",
+      "together": "openEHR y FHIR juntos"
+    },
+    "definition": "La definición",
+    "recordedData": "Datos registrados",
+    "learnTitle": "Aprendé las ideas detrás",
+    "guideFrom": "Guía práctica · SNOMED International"
   },
   "flow": {
     "title": "De la definición al mensaje",
@@ -76,8 +163,24 @@
   "outcomes": {
     "automatic": "El significado se conserva solo",
     "rule": "Se traduce con una regla simple",
-    "decision": "Necesita una decisión de mapeo",
+    "decision": "Necesita binding",
     "lost": "El significado se pierde o se debilita"
+  },
+  "outcomeHints": {
+    "automatic": "El código SNOMED CT viene del binding del arquetipo o de los datos registrados, y pasa a FHIR sin cambios. Nadie tiene que decidir nada.",
+    "rule": "Acá FHIR exige su propia lista fija de códigos. Una tabla pequeña traduce el valor de openEHR.",
+    "decision": "El arquetipo no tiene binding SNOMED CT para este ítem, solo un código local o ninguno. El código del mensaje se eligió al mapear (marcado como Sugerido). Un binding en el arquetipo lo haría automático.",
+    "lost": "El significado no llega al receptor como código. O el valor no se envía, porque FHIR no tiene un lugar para él, o se envía solo como texto libre."
+  },
+  "howLabels": {
+    "bound": "Binding del arquetipo",
+    "coded": "Código registrado",
+    "direct": "Valor copiado",
+    "context": "Del contexto",
+    "fhir-code": "Lista de códigos FHIR",
+    "mapped": "Sin binding",
+    "text": "Debilitado",
+    "none": "Perdido"
   },
   "how": {
     "bound": "El propio arquetipo dice qué significa el ítem, así que el código pasa al mensaje tal cual.",
@@ -85,9 +188,9 @@
     "direct": "Existe el mismo tipo de valor en los dos lados, así que se copia.",
     "context": "Nadie lo carga. Surge de la plantilla o de quién es la historia clínica.",
     "fhir-code": "Acá FHIR exige su propia lista fija de códigos. Una tabla pequeña traduce la opción de openEHR.",
-    "mapped": "Acá openEHR solo tiene un código local, o ninguno. Alguien tuvo que elegir el concepto SNOMED CT para el mensaje. Otro sistema podría elegir otro.",
-    "text": "La plantilla solo permite texto libre, así que el mensaje puede llevar las palabras pero no un código confiable.",
-    "none": "FHIR no tiene un lugar estándar para esto, así que queda en el registro openEHR y no se envía."
+    "mapped": "El arquetipo solo tiene un código local acá, o ninguno, y no tiene binding SNOMED CT. El concepto SNOMED CT del mensaje es una sugerencia elegida al mapear; otro sistema podría elegir otro.",
+    "text": "La plantilla solo permite texto libre. El mensaje lleva las palabras, pero no un código confiable.",
+    "none": "FHIR no tiene un lugar estándar para esto. El valor queda en el registro openEHR y no se envía."
   },
   "why": {
     "archetype": "el arquetipo {{name}} ({{id}})",
@@ -125,7 +228,9 @@
     "codedLong": "se guarda con su código SNOMED CT. La elección está limitada a un conjunto de valores por {{tpl}}.",
     "textLong": "se guarda como texto libre: {{tpl}} no ofrece una lista de códigos para este ítem.",
     "contextPatientLong": "no se guarda como ítem: es el paciente al que pertenece la historia clínica.",
-    "contextLong": "no se guarda como ítem: surge de {{tpl}}."
+    "contextLong": "no se guarda como ítem: surge de {{tpl}}.",
+    "localCodeShort": "código local",
+    "localCodeHint": "Código local del arquetipo (at-code): solo significa algo dentro de este arquetipo"
   },
   "noSnomed": {
     "notNeeded": "no hace falta",
@@ -158,6 +263,14 @@
       "label": "Sin binding",
       "text": ""
     }
+  },
+  "termOrigin": {
+    "archetype": "Binding del arquetipo",
+    "archetypeHint": "Definido en el arquetipo publicado por sus autores. El significado viene del modelo.",
+    "recorded": "Registrado",
+    "recordedHint": "El clínico registró este código SNOMED CT; la plantilla permite valores codificados acá.",
+    "mapping": "Sugerido",
+    "mappingHint": "No está en el arquetipo, que no tiene binding acá. SNOMED International sugiere este concepto para este demostrador; otro sistema podría elegir otro."
   },
   "termSource": {
     "archetype": "del arquetipo",
@@ -223,7 +336,24 @@
     "active": "activo",
     "inactive": "inactivo",
     "statusHint": "Verificado en el servidor de terminología y la edición seleccionados en este sitio",
-    "serverUnavailable": "El servidor de terminología no respondió, así que no se muestra el estado de los conceptos SNOMED CT."
+    "serverUnavailable": "El servidor de terminología no respondió, así que no se muestra el estado de los conceptos SNOMED CT.",
+    "legendIntro": "Cada ítem se clasifica según cómo llega su significado del registro openEHR al mensaje FHIR. Pasá el cursor sobre una etiqueta para ver una explicación breve, o hacé clic para mostrar solo esos ítems."
+  },
+  "screen": {
+    "title": "Pantalla del clínico",
+    "mock": "Maqueta",
+    "caption": "Lo que el clínico ve y completa. El formulario se arma a partir de la plantilla, con los valores de este escenario. Las etiquetas SCT muestran el significado SNOMED CT de cada pregunta: del arquetipo, o sugerido.",
+    "loading": "Cargando la plantilla…",
+    "openTemplateHint": "Abrir esta plantilla en el explorador de plantillas"
+  },
+  "switcher": {
+    "label": "Elegí qué mostrar",
+    "screen": "Pantalla del clínico",
+    "screenSub": "Lo que se ve y se carga",
+    "flow": "Intercambio (FHIR)",
+    "flowSub": "openEHR → SNOMED CT → FHIR",
+    "model": "Arquetipo/plantilla y bindings",
+    "modelSub": "Qué se puede registrar y qué significa"
   },
   "info": {
     "recorded": "Registro:",
@@ -367,7 +497,8 @@
       "tree": "Árbol",
       "bindings": "Bindings",
       "suggested": "Bindings sugeridos",
-      "form": "Probar el formulario"
+      "form": "Probar el formulario",
+      "valuesets": "Conjuntos de valores"
     },
     "filterTree": "Filtrar por nombre o código",
     "more": "Más opciones de vista",
@@ -447,7 +578,8 @@
     "anyCodeFrom": "Cualquier código de",
     "localCodes": "Códigos locales ({{count}}), {{bound}} con binding",
     "codesFrom": "Códigos de {{name}} ({{count}})",
-    "ordinal": "Ordinal"
+    "ordinal": "Ordinal",
+    "openFull": "Abrir el explorador de plantillas completo"
   },
   "form": {
     "add": "Agregar otro: {{name}}",
@@ -464,7 +596,8 @@
       "datetime": "Fecha y hora",
       "date": "Fecha",
       "time": "Hora",
-      "duration": "Duración"
+      "duration": "Duración",
+      "suggestedSearch": "Búsqueda SNOMED CT (sugerida)"
     },
     "noAnswer": "Sin respuesta",
     "unit": "Unidad",
@@ -481,7 +614,25 @@
       "integer": "Ingresá un número entero",
       "duration": "La duración no es válida"
     },
-    "unitOpen": "Unidad (UCUM)"
+    "unitOpen": "Unidad (UCUM)",
+    "localCode": "Código local del arquetipo (at-code): solo significa algo dentro de este arquetipo",
+    "suggested": "Sugerido",
+    "suggestedEclHint": "Acá el arquetipo solo pide texto. Este conjunto de valores SNOMED CT lo sugiere este demostrador, para que la respuesta pueda ser un código. Un DV_CODED_TEXT es un DV_TEXT válido.",
+    "info": {
+      "label": "Bindings terminológicos de {{name}}",
+      "question": "Binding terminológico de la pregunta (arquetipo)",
+      "questionSuggested": "Binding terminológico de la pregunta (sugerido)",
+      "answers": {
+        "ecl": "Binding terminológico de la respuesta (ECL, de la plantilla)",
+        "suggestedEcl": "Binding terminológico de la respuesta (ECL, sugerido)",
+        "local": "Opciones de respuesta (códigos locales at, lista fija)"
+      },
+      "suggestedNote": "No está en el arquetipo ni en la plantilla: el arquetipo solo pide texto libre.",
+      "copyHint": "Hacé clic en un elemento para copiarlo.",
+      "openehr": "openEHR: arquetipo, nodo y ruta",
+      "recorded": "Respuesta registrada"
+    },
+    "suggestedSearch": "Búsqueda SNOMED CT sugerida por este demostrador"
   },
   "catalog": {
     "notes": {
@@ -767,5 +918,60 @@
         }
       }
     }
+  },
+  "valueSets": {
+    "intro": "Qué respuestas acepta cada ítem, y cómo lo dice la plantilla. openEHR tiene varias formas de diseñar un conjunto de valores. Cada una le da al receptor una cantidad distinta de significado.",
+    "patternsLabel": "Tipos de conjunto de valores",
+    "patterns": {
+      "local": {
+        "title": "Códigos locales",
+        "text": "Una lista de códigos at definida en el arquetipo. Solo significan algo dentro de él, salvo que cada código tenga binding a SNOMED CT."
+      },
+      "list": {
+        "title": "Lista de códigos externos",
+        "text": "Códigos concretos de una terminología, escritos en el arquetipo o la plantilla."
+      },
+      "reference": {
+        "title": "Conjunto de valores externo",
+        "text": "Una referencia a un conjunto de valores definido en otro lado (URI o código ac), a menudo con ECL."
+      },
+      "any": {
+        "title": "Cualquier código de una terminología",
+        "text": "Solo se fija la terminología: se permite cualquiera de sus códigos."
+      },
+      "suggested": {
+        "title": "Texto libre, búsqueda sugerida",
+        "text": "El arquetipo pide texto, pero un conjunto de valores SNOMED CT sería una búsqueda natural."
+      }
+    },
+    "merged": "Una plantilla operativa combina las restricciones del arquetipo y de la plantilla, así que esta vista muestra el resultado. Una plantilla puede acotar un arquetipo, por ejemplo cambiando texto libre por un conjunto de valores.",
+    "showing": "Se muestra: {{what}}.",
+    "alsoText": "o texto libre",
+    "alsoTextHint": "El ítem también acepta texto cuando ningún código sirve.",
+    "what": {
+      "local": "{{count}} códigos locales, {{bound}} con binding a una terminología en el arquetipo.",
+      "list": "{{count}} códigos de {{name}}.",
+      "any": "Cualquier código de {{name}}.",
+      "reference": "La plantilla apunta a un conjunto de valores definido fuera de ella. El servidor terminológico lo expande.",
+      "suggested": "Acá el arquetipo solo permite texto. Este conjunto de valores SNOMED CT lo sugiere este demostrador, así que el formulario ofrece una búsqueda."
+    },
+    "noBinding": "sin binding",
+    "reference": "Referencia",
+    "members": "{{total}} conceptos, por ejemplo:",
+    "expand": "Ver miembros",
+    "expandFailed": "El servidor terminológico no respondió.",
+    "noEcl": "No se conoce ECL para esta referencia, así que no se puede expandir acá.",
+    "storedAs": "Se guarda en los datos openEHR como",
+    "inFhir": "En FHIR",
+    "fhir": {
+      "local": "Los códigos locales no se pueden enviar tal cual: cada uno necesita un mapeo a un sistema de códigos como SNOMED CT, o un CodeSystem y un ConceptMap propios.",
+      "list": "Un ValueSet que enumera los códigos (compose.include.concept), con binding al elemento.",
+      "reference": "Un ValueSet, a menudo con el ECL como conjunto de valores implícito de SNOMED CT, con una fuerza de binding (required, extensible…).",
+      "any": "Un binding a todo el sistema de códigos, por ejemplo todo SNOMED CT.",
+      "suggested": "Se podría vincular como conjunto de valores implícito de SNOMED CT (ECL). Hoy el mensaje solo puede llevar texto."
+    },
+    "none": "Esta plantilla no tiene ítems codificados.",
+    "plain": "Texto libre sin conjunto de valores ({{count}})",
+    "plainText": "Comentarios, descripciones y similares: solo palabras, nada que buscar."
   }
 }

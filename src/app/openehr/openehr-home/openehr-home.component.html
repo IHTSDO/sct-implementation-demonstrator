@@ -1,83 +1,102 @@
 <div class="openehr-page" *transloco="let t; prefix: 'openehr'">
+
+  <!-- 1. Hero: what this is, where to start, and room for an introduction video -->
   <header class="hero">
-    <h1>{{ t('home.title') }}</h1>
-    <p>{{ t('home.intro') }}</p>
-    <p>{{ t('home.intro2') }}</p>
-    <a mat-stroked-button color="accent" routerLink="/openehr/explorer"><mat-icon>account_tree</mat-icon>{{ t('home.openExplorer') }}</a>
+    <div class="hero-text">
+      <p class="eyebrow">{{ t('home.eyebrow') }}</p>
+      <h1>{{ t('home.title') }}</h1>
+      <p class="lead">{{ t('home.intro') }}</p>
+      <div class="actions">
+        <a mat-flat-button color="accent" routerLink="/openehr/explorer"><mat-icon>account_tree</mat-icon>{{ t('home.openExplorer') }}</a>
+      </div>
+      <a class="guide-link" [href]="guide.home" target="_blank" rel="noopener noreferrer"><mat-icon>menu_book</mat-icon>{{ t('home.guideShort') }}</a>
+    </div>
+    <div class="video" [class.empty]="!videoUrl && !videoFile">
+      @if (videoFile) {
+        <video [src]="videoFile" [poster]="poster" controls preload="none" playsinline [attr.aria-label]="t('home.videoTitle')"></video>
+      } @else if (videoUrl) {
+        <iframe [src]="videoUrl" [title]="t('home.videoTitle')" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
+      } @else {
+        <div class="video-placeholder" role="img" [attr.aria-label]="t('home.videoSoon')">
+          <span class="play"><mat-icon>play_arrow</mat-icon></span>
+          <span>{{ t('home.videoSoon') }}</span>
+        </div>
+      }
+    </div>
   </header>
 
-  <h2 class="section-title"><mat-icon>route</mat-icon>{{ t('flow.title') }}</h2>
-  <ol class="flow" [attr.aria-label]="t('flow.hint')">
-    @for (step of steps; track step.key) {
-      <li [class]="step.tone">
-        <div class="flow-card" (click)="info.open($event)">
-          <span class="flow-kind">{{ t('flow.' + step.key + '.kind') }}
-            <app-openehr-info #info [title]="t('flow.' + step.key + '.title')"><ng-template><ng-container *ngTemplateOutlet="stepInfo; context: { $implicit: step.key }"></ng-container></ng-template></app-openehr-info>
-          </span>
-          <mat-icon class="flow-icon">{{ step.icon }}</mat-icon>
-          <strong>{{ t('flow.' + step.key + '.name') }}</strong>
-          <span class="flow-sub">{{ t('flow.' + step.key + '.sub') }}</span>
-        </div>
-      </li>
-    }
-  </ol>
-  <div class="thread" (click)="snomedInfo.open($event)">
-    <span class="thread-pill"><mat-icon>link</mat-icon>SNOMED CT</span>
-    <span>{{ t('flow.snomed.sub') }}</span>
-    <app-openehr-info #snomedInfo [title]="t('flow.snomed.title')"><ng-template><ng-container *ngTemplateOutlet="stepInfo; context: { $implicit: 'snomed' }"></ng-container></ng-template></app-openehr-info>
-  </div>
-
-  <ng-template #stepInfo let-key>
-    <p>{{ t('flow.' + key + '.p1') }}</p>
-    <p>{{ t('flow.' + key + '.p2') }}</p>
-    <ul>
+  <!-- 2. Scenarios: the main way in -->
+  <section aria-labelledby="scenarios-title">
+    <h2 id="scenarios-title" class="section-title"><span class="num">1</span>{{ t('home.scenarios') }}</h2>
+    <p class="section-lead">{{ t('home.scenariosLead') }}</p>
+    <div class="cards">
       @for (s of scenarios; track s.id) {
-        <li>
-          @if (definitionSteps.includes(key)) {
-            <a [routerLink]="['/openehr/explorer', s.templateId]">{{ t('flow.' + key + '.link', { title: t('scenarios.' + s.key + '.title') }) }}</a>
-          } @else {
-            <a [routerLink]="['/openehr/scenarios', s.id]">{{ t('flow.' + key + '.link', { title: t('scenarios.' + s.key + '.title'), number: s.number, fhir: t('scenarios.' + s.key + '.fhirTitle') }) }}</a>
-          }
+        <article class="card">
+          <span class="material-symbols-outlined card-icon" aria-hidden="true">{{ s.icon }}</span>
+          <p class="muted">{{ t('scenario.number', { number: s.number }) }}</p>
+          <h3><a class="card-link" [routerLink]="['/openehr/scenarios', s.id]">{{ t('scenarios.' + s.key + '.title') }}</a></h3>
+          <p class="card-summary">{{ t('scenarios.' + s.key + '.summary') }}</p>
+          <span class="card-open" aria-hidden="true">{{ t('home.open') }}<mat-icon>arrow_forward</mat-icon></span>
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- 3. The three views every scenario has -->
+  <section aria-labelledby="views-title">
+    <h2 id="views-title" class="section-title"><span class="num">2</span>{{ t('home.viewsTitle') }}</h2>
+    <p class="section-lead">{{ t('home.viewsLead') }}</p>
+    <ol class="views">
+      @for (v of views; track v.key; let i = $index) {
+        <li [class]="'view ' + v.tone">
+          <div class="view-top">
+            <span class="view-step">{{ i + 1 }}</span>
+            <mat-icon>{{ v.icon }}</mat-icon>
+            <app-openehr-info [title]="t('home.views.' + v.key + '.title')"><ng-template>
+              <p>{{ t('home.views.' + v.key + '.p1') }}</p>
+              <p>{{ t('home.views.' + v.key + '.p2') }}</p>
+            </ng-template></app-openehr-info>
+          </div>
+          <span class="view-kind">{{ t('home.views.' + v.key + '.kind') }}</span>
+          <strong>{{ t('switcher.' + v.key) }}</strong>
+          <span class="view-sub">{{ t('home.views.' + v.key + '.sub') }}</span>
+          <a class="view-link" [routerLink]="['/openehr/scenarios', scenarios[0].id]" [queryParams]="{ panel: v.key }">{{ t('home.views.try') }} <mat-icon>arrow_forward</mat-icon></a>
         </li>
       }
-      @if (external[key]; as url) {
-        <li><a [href]="url" target="_blank" rel="noopener noreferrer">{{ t('flow.' + key + '.extra') }}</a></li>
-      }
-      @if (key === 'template') {
-        <li><a routerLink="/openehr/explorer">{{ t('flow.template.extra') }}</a></li>
-      }
-    </ul>
-  </ng-template>
+    </ol>
+    <div class="thread">
+      <span class="thread-pill"><mat-icon>link</mat-icon>SNOMED CT</span>
+      <span>{{ t('flow.snomed.sub') }}</span>
+    </div>
+  </section>
 
-  <h2 class="section-title"><mat-icon>assignment</mat-icon>{{ t('home.scenarios') }}</h2>
-  <div class="cards">
-    @for (s of scenarios; track s.id) {
-      <mat-card appearance="outlined" class="card">
-        <div class="card-head">
-          <span class="material-symbols-outlined card-icon" aria-hidden="true">{{ s.icon }}</span>
-          <div>
-            <p class="muted">{{ t('scenario.number', { number: s.number }) }}</p>
-            <h3>{{ t('scenarios.' + s.key + '.title') }}</h3>
-          </div>
-        </div>
-        <p class="card-summary">{{ t('scenarios.' + s.key + '.summary') }}</p>
-        <p class="muted">{{ t('scenarios.' + s.key + '.setting') }}</p>
-        <div class="card-step def">
-          <span class="card-kind">① {{ t('home.definition') }}</span>
-          <span>{{ t('home.templateWith', { name: templateLabel(s.templateId), count: s.archetypeCount }) }}</span>
-          <a mat-stroked-button color="accent" [routerLink]="['/openehr/explorer', s.templateId]">{{ t('home.exploreTemplate') }}</a>
-        </div>
-        <div class="card-step inst">
-          <span class="card-kind">② {{ t('home.recordedData') }}</span>
-          <span>{{ t('home.recordedBy', { who: t('scenarios.' + s.key + '.recordedBy'), fhir: t('scenarios.' + s.key + '.fhirTitle') }) }}</span>
-          <a mat-flat-button color="accent" [routerLink]="['/openehr/scenarios', s.id]">{{ t('home.follow') }}<mat-icon iconPositionEnd>arrow_forward</mat-icon></a>
-        </div>
-      </mat-card>
-    }
-  </div>
+  <!-- 3. Learn: bindings explained, and the practical guide -->
+  <section aria-labelledby="learn-title">
+    <h2 id="learn-title" class="section-title"><span class="num">3</span>{{ t('home.learnTitle') }}</h2>
+    <div class="learn">
+      <a class="learn-card" routerLink="/openehr/bindings">
+        <span class="bind-icon"><mat-icon>link</mat-icon></span>
+        <span class="learn-body">
+          <strong>{{ t('home.bind.title') }}</strong>
+          <span>{{ t('home.bind.teaser') }}</span>
+          <span class="mini"><span class="chip"><mat-icon>label</mat-icon>{{ t('home.bind.chipTerm') }}</span><span class="chip"><mat-icon>list</mat-icon>{{ t('home.bind.chipValue') }}</span></span>
+        </span>
+        <mat-icon class="go">arrow_forward</mat-icon>
+      </a>
+      <a class="learn-card dark" [href]="guide.home" target="_blank" rel="noopener noreferrer">
+        <span class="bind-icon"><mat-icon>menu_book</mat-icon></span>
+        <span class="learn-body">
+          <strong>{{ t('home.guideTitle') }}</strong>
+          <span>{{ t('home.guideText') }}</span>
+          <span class="mini">{{ t('home.guideFrom') }}</span>
+        </span>
+        <mat-icon class="go">open_in_new</mat-icon>
+      </a>
+    </div>
+  </section>
 
   <footer class="note">
     <p><strong>{{ t('home.teachingTitle') }}</strong> {{ t('home.teaching') }}</p>
-    <p>{{ t('home.credit') }} <a href="https://github.com/aHoejen/snomed-in-openehr" target="_blank" rel="noopener noreferrer">github.com/aHoejen/snomed-in-openehr</a>. {{ t('home.licence') }} <a href="assets/openehr/templates/SOURCES.md" target="_blank" rel="noopener">{{ t('home.sourcesLink') }}</a>.</p>
+    <p>{{ t('home.licence') }} <a href="assets/openehr/templates/SOURCES.md" target="_blank" rel="noopener">{{ t('home.sourcesLink') }}</a>.</p>
   </footer>
 </div>

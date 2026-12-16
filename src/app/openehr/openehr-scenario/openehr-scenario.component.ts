@@ -18,6 +18,10 @@ interface ConceptCard extends ScenarioTerm {
   items: ScenarioItem[];
 }
 
+export type Panel = 'screen' | 'model' | 'flow';
+const PANELS: Panel[] = ['screen', 'model', 'flow'];
+
+
 /** Follow each recorded item from openEHR, through SNOMED CT, to FHIR. */
 @Component({
   selector: 'app-openehr-scenario',
@@ -53,6 +57,10 @@ export class OpenehrScenarioComponent implements OnInit {
   selected: string | null = null;
   outcome: Outcome | null = null;
   showJson = false;
+  /** Which part of the story is shown: the clinician's screen, the model, or the exchange. */
+  panel: Panel = 'screen';
+  readonly panels = PANELS;
+  readonly panelIcons: Record<Panel, string> = { screen: 'desktop_windows', model: 'view_quilt', flow: 'send' };
 
   constructor(
     private readonly route: ActivatedRoute,
@@ -100,6 +108,9 @@ export class OpenehrScenarioComponent implements OnInit {
     this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((q) => {
       this.selected = q.get('item');
       this.showJson = q.get('view') === 'json';
+      // A link to an item, outcome or JSON view is about the data flow.
+      const panel = q.get('panel');
+      this.panel = PANELS.includes(panel as Panel) ? (panel as Panel) : q.get('item') || q.get('outcome') || this.showJson ? 'flow' : 'screen';
       const outcome = q.get('outcome');
       this.outcome = OUTCOMES.find((o) => o.key === outcome)?.key ?? null;
       this.regroup();
@@ -161,6 +172,10 @@ export class OpenehrScenarioComponent implements OnInit {
     this.setQuery({ outcome: outcome === this.outcome ? null : outcome });
   }
 
+  setPanel(panel: Panel): void {
+    this.setQuery({ panel });
+  }
+
   setJson(on: boolean): void {
     this.setQuery({ view: on ? 'json' : null });
   }
@@ -189,6 +204,8 @@ export class OpenehrScenarioComponent implements OnInit {
 
   snomedTerms = (i: ScenarioItem) => i.terms.filter((t) => t.system === 'SNOMED CT' && t.source !== 'possible');
   otherTerms = (i: ScenarioItem) => i.terms.filter((t) => t.system !== 'SNOMED CT' && t.source !== 'possible');
+  /** Who stated a SNOMED CT code: the archetype authors, the clinician, or SNOMED International's suggestion. */
+  originKey = (t: ScenarioTerm): string | null => (['archetype', 'recorded', 'mapping'].includes(t.source) ? t.source : null);
   possibleTerms = (i: ScenarioItem) => i.terms.filter((t) => t.source === 'possible');
 
   /**
@@ -233,6 +250,11 @@ export class OpenehrScenarioComponent implements OnInit {
   }
 
   // ---------------------------------------------------------------- template context
+
+  /** When the scenario's data was recorded. */
+  get recordTime(): string | undefined {
+    return this.data?.openehrJson?.context?.start_time?.value;
+  }
 
   get templateLabel(): string {
     return OPENEHR_TEMPLATES.find((t) => t.id === this.scenario.templateId)?.label ?? this.scenario.templateId;

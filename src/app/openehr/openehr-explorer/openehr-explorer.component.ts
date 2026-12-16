@@ -1,5 +1,5 @@
 import { Clipboard } from '@angular/cdk/clipboard';
-import { Component, DestroyRef, OnInit } from '@angular/core';
+import { Component, DestroyRef, Input, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -17,9 +17,11 @@ import { prepareScenario, scenarioForTemplate } from '../scenarios';
 import { Scenario } from '../scenarios/scenario.model';
 import { ExplorerTemplate, Highlight, ViewNode, suggestionsToCsv } from './explorer-view';
 import { UploadedTemplateStore } from './uploaded-template.store';
+import { TerminologyService } from '../../services/terminology.service';
+import { VALUE_SET_PATTERNS, ValueSetPattern, ValueSetRow, plainTextItems, storedExample, valueSetRows } from '../../shared/openehr/value-set-view';
 
-export type ExplorerTab = 'tree' | 'bindings' | 'suggested' | 'form';
-const TABS: ExplorerTab[] = ['tree', 'bindings', 'suggested', 'form'];
+export type ExplorerTab = 'tree' | 'bindings' | 'valuesets' | 'suggested' | 'form';
+const TABS: ExplorerTab[] = ['tree', 'bindings', 'valuesets', 'suggested', 'form'];
 const TECH_KEY = 'openehr-explorer-tech';
 
 type SortKey = 'archetypeId' | 'archetypePath' | 'target' | 'text' | 'terminologyRaw' | 'code';
@@ -32,6 +34,14 @@ type SortKey = 'archetypeId' | 'archetypePath' | 'target' | 'text' | 'terminolog
   standalone: false,
 })
 export class OpenehrExplorerComponent implements OnInit {
+  /**
+   * Shown inside another page (a scenario) for one fixed template: no template picker, no upload,
+   * no page header. The tab and selected node still live in the page's query parameters.
+   */
+  @Input() embedded = false;
+  /** Template to show when embedded; the route decides otherwise. */
+  @Input() templateId: string | null = null;
+
   readonly templates = OPENEHR_TEMPLATES;
   readonly tabs = TABS;
   readonly sortKeys: SortKey[] = ['archetypeId', 'archetypePath', 'target', 'text', 'terminologyRaw', 'code'];
@@ -77,8 +87,19 @@ export class OpenehrExplorerComponent implements OnInit {
   sortKey: SortKey | null = null;
   sortDir = 1;
 
+  readonly vsPatterns = VALUE_SET_PATTERNS;
+  readonly storedExample = storedExample;
+  vsRows: ValueSetRow[] = [];
+  vsPlain: OptNode[] = [];
+  vsCounts: Record<ValueSetPattern, number> = { local: 0, list: 0, reference: 0, any: 0, suggested: 0 };
+  vsPattern: ValueSetPattern | null = null;
+  /** Live expansions by ECL: a few members and the total, from the terminology server. */
+  expansions = new Map<string, { total: number; members: { code: string; display: string }[] } | 'loading' | 'error'>();
+
   formComposition: JsonObject | null = null;
   formChange: OpenehrFormChange | null = null;
+  /** Form field with the focus: its part of the JSON is highlighted. */
+  formFocus: string | null = null;
   suggestedMappings = true;
 
   constructor(
@@ -90,11 +111,12 @@ export class OpenehrExplorerComponent implements OnInit {
     private readonly clipboard: Clipboard,
     private readonly snackBar: MatSnackBar,
     private readonly destroyRef: DestroyRef,
+    private readonly terminology: TerminologyService,
   ) {}
 
   ngOnInit(): void {
-    const loaded$ = this.route.paramMap.pipe(
-      map((p) => p.get('templateId')),
+    const id$ = this.embedded ? of(this.templateId) : this.route.paramMap.pipe(map((p) => p.get('templateId')));
+    const loaded$ = id$.pipe(
       distinctUntilChanged(),
       tap((id) => {
         this.view = null;
@@ -130,6 +152,11 @@ export class OpenehrExplorerComponent implements OnInit {
   private open(view: ExplorerTemplate): void {
     this.view = view;
     const { template } = view;
+    this.vsRows = valueSetRows(template);
+    this.vsPlain = plainTextItems(template);
+    this.vsPattern = null;
+    this.vsCounts = { local: 0, list: 0, reference: 0, any: 0, suggested: 0 };
+    for (const r of this.vsRows) this.vsCounts[r.pattern]++;
     this.scenario = this.config ? scenarioForTemplate(this.config.id) ?? null : null;
     this.archetypes = template.nodes.filter((n) => n.kind === 'archetype_root' && n !== template.root);
     this.selected = null;
@@ -195,6 +222,7 @@ export class OpenehrExplorerComponent implements OnInit {
 
   dropped(event: DragEvent): void {
     event.preventDefault();
+    if (this.embedded) return;
     this.openFile(event.dataTransfer?.files[0]);
   }
 
@@ -315,6 +343,39 @@ export class OpenehrExplorerComponent implements OnInit {
     const node = this.view!.byId.get(b.nodeRef ?? '');
     if (node) this.openInTree(node);
   }
+
+  // ---------------------------------------------------------------- value sets
+
+  get vsShown(): ValueSetRow[] {
+    return this.vsPattern ? this.vsRows.filter((r) => r.pattern === this.vsPattern) : this.vsRows;
+  }
+
+  setVsPattern(p: ValueSetPattern): void {
+    this.vsPattern = this.vsPattern === p ? null : p;
+  }
+
+  /** First members and size of a SNOMED CT value set, once per ECL. */
+  expand(ecl: string): void {
+    if (this.expansions.get(ecl) && this.expansions.get(ecl) !== 'error') return;
+    this.expansions.set(ecl, 'loading');
+    this.terminology
+      .expandValueSet(ecl, '', 0, 8)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (res: any) => {
+          const e = res?.expansion;
+          this.expansions.set(ecl, e ? { total: e.total ?? e.contains?.length ?? 0, members: (e.contains ?? []).map((c: any) => ({ code: c.code, display: c.display })) } : 'error');
+        },
+        error: () => this.expansions.set(ecl, 'error'),
+      });
+  }
+
+  expansion(ecl: string) {
+    const e = this.expansions.get(ecl);
+    return e && typeof e === 'object' ? e : null;
+  }
+
+  stored = (r: ValueSetRow) => JSON.stringify(storedExample(r));
 
   openInTree(node: OptNode): void {
     this.highlight = null;

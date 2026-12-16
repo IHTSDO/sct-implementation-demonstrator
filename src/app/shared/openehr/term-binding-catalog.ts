@@ -126,7 +126,10 @@ export const SUGGESTED_BINDINGS: Record<string, ArchetypeSuggestions> = {
       at1054: TOE,
       at1051: c('48800003', 'Ear lobule structure'),
     },
-    valueSets: { at1023: { ecl: '<< 366199006 |Pulse finding|' } },
+    valueSets: {
+      at1023: { ecl: '<< 366199006 |Pulse finding|' },
+      at1030: { ecl: '<< 366200009 |Finding of character of pulse|' },
+    },
   },
   'openEHR-EHR-OBSERVATION.respiration.v2': {
     nodes: { at0000: c('364062005', 'Respiration observable'), at0065: BODY_POSITION },
@@ -209,7 +212,10 @@ export const SUGGESTED_BINDINGS: Record<string, ArchetypeSuggestions> = {
   },
   'openEHR-EHR-OBSERVATION.exam.v1': {
     nodes: { at0000: c('5880005', 'Physical examination', 'exam') },
-    valueSets: { at0006: { ecl: '<< 404684003 |Clinical finding|' } },
+    valueSets: {
+      at0006: { ecl: '<< 404684003 |Clinical finding|' },
+      at0011: { ecl: '<< 442083009 |Anatomical or acquired body structure|' },
+    },
   },
   'openEHR-EHR-CLUSTER.exam.v2': { nodes: { at0001: FINDING_SITE } },
 };

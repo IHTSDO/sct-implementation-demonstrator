@@ -1,4 +1,5 @@
-<div class="openehr-page" *transloco="let t; prefix: 'openehr'" (dragover)="$event.preventDefault()" (drop)="dropped($event)">
+<div class="openehr-page" [class.embedded]="embedded" *transloco="let t; prefix: 'openehr'" (dragover)="$event.preventDefault()" (drop)="dropped($event)">
+  @if (!embedded) {
   <div class="bar">
     <a mat-icon-button routerLink="/openehr" [matTooltip]="t('scenario.all')" [attr.aria-label]="t('scenario.all')"><mat-icon>arrow_back</mat-icon></a>
     <h1>{{ t('explorer.title') }}</h1>
@@ -11,11 +12,12 @@
     <input #file type="file" accept=".opt,.xml,application/xml,text/xml" hidden (change)="fileChosen(file)" />
     <button mat-stroked-button color="accent" type="button" (click)="file.click()"><mat-icon>upload_file</mat-icon>{{ t('explorer.openFile') }}</button>
   </div>
+  }
 
   @if (loading) { <mat-progress-bar mode="indeterminate" color="accent"></mat-progress-bar> }
   @if (error) { <p class="error" role="alert">{{ t('explorer.' + error) }}</p> }
 
-  @if (!view && !loading) {
+  @if (!view && !loading && !embedded) {
     <section class="welcome">
       <div class="dropzone"><mat-icon>upload_file</mat-icon><strong>{{ t('explorer.drop') }}</strong><p>{{ t('explorer.dropHint') }}</p></div>
       <div class="template-cards">
@@ -45,7 +47,8 @@
         </ng-template></app-openehr-info>
       </h2>
       <p>{{ t('explorer.meta', { count: archetypes.length }) }}
-        @if (scenario) { <a [routerLink]="['/openehr/scenarios', scenario.id]">{{ t('explorer.seeScenario', { number: scenario.number }) }}</a> }
+        @if (embedded && config) { <a [routerLink]="['/openehr/explorer', config.id]">{{ t('explorer.openFull') }}</a> }
+        @if (scenario && !embedded) { <a [routerLink]="['/openehr/scenarios', scenario.id]">{{ t('explorer.seeScenario', { number: scenario.number }) }}</a> }
       </p>
     </header>
 
@@ -59,7 +62,7 @@
     <!-- Only the headers: the content sits below so that its sticky panes keep working. -->
     <mat-tab-group color="accent" [selectedIndex]="tabs.indexOf(tab)" (selectedIndexChange)="goToTab(tabs[$event])">
       @for (name of tabs; track name) {
-        <mat-tab [label]="t('explorer.tabs.' + name) + (name === 'bindings' ? ' (' + tpl.bindings.length + ')' : name === 'suggested' ? ' (' + v.suggestions.length + ')' : '')"></mat-tab>
+        <mat-tab [label]="t('explorer.tabs.' + name) + (name === 'bindings' ? ' (' + tpl.bindings.length + ')' : name === 'valuesets' ? ' (' + vsRows.length + ')' : name === 'suggested' ? ' (' + v.suggestions.length + ')' : '')"></mat-tab>
       }
     </mat-tab-group>
 
@@ -116,6 +119,93 @@
           </table></div>
         }
 
+        @case ('valuesets') {
+          <p class="lead">{{ t('valueSets.intro') }}</p>
+          <div class="vs-patterns" role="group" [attr.aria-label]="t('valueSets.patternsLabel')">
+            @for (p of vsPatterns; track p; let n = $index) {
+              <button type="button" class="vs-pattern" [class]="'vs-pattern p-' + p" [class.active]="vsPattern === p" [attr.aria-pressed]="vsPattern === p" [disabled]="!vsCounts[p]" (click)="setVsPattern(p)">
+                <span class="vs-count">{{ vsCounts[p] }}</span>
+                <strong>{{ n + 1 }}. {{ t('valueSets.patterns.' + p + '.title') }}</strong>
+                <small>{{ t('valueSets.patterns.' + p + '.text') }}</small>
+              </button>
+            }
+          </div>
+          <p class="muted vs-note"><mat-icon>merge_type</mat-icon>{{ t('valueSets.merged') }}</p>
+          @if (vsPattern) { <p class="active-filter">{{ t('valueSets.showing', { what: t('valueSets.patterns.' + vsPattern + '.title') }) }} <button mat-button color="accent" type="button" (click)="vsPattern = null">{{ t('explorer.showEverything') }}</button></p> }
+
+          @for (r of vsShown; track r.node.id) {
+            <article class="vs-row">
+              <header>
+                <span class="vs-tag" [class]="'vs-tag p-' + r.pattern">{{ t('valueSets.patterns.' + r.pattern + '.title') }}</span>
+                <button type="button" class="link vs-name" (click)="openInTree(r.node)">{{ r.node.name }}</button>
+                <code class="muted">{{ short(r.node.archetypeRootId) }}</code>
+                @if (r.alsoText && r.pattern !== 'suggested') { <span class="mini-tag" [matTooltip]="t('valueSets.alsoTextHint')">{{ t('valueSets.alsoText') }}</span> }
+              </header>
+              <div class="vs-body">
+                <div class="vs-def">
+                  @switch (r.pattern) {
+                    @case ('local') {
+                      <p class="vs-what">{{ t('valueSets.what.local', { count: r.codeSet!.codes.length, bound: r.codeSet!.boundCount ?? 0 }) }}</p>
+                      <table class="vs-codes"><tbody>
+                        @for (c of r.codeSet!.codes; track c.code) {
+                          <tr>
+                            <td><span class="local-code">{{ c.code }}</span></td>
+                            <td>{{ c.text ?? '–' }}</td>
+                            <td>
+                              @for (b of c.bindings; track $index) { <ng-container *ngTemplateOutlet="code; context: { family: b.family, code: b.code }"></ng-container> }
+                              @if (!c.bindings?.length) {
+                                @if (valueSuggestion(r.node.archetypeRootId, c); as sg) { <span class="suggested-code" [matTooltip]="t('info.suggestedLong')"><ng-container *ngTemplateOutlet="code; context: { family: 'SNOMED CT', code: sg.code }"></ng-container> {{ sg.display }} <em>{{ t('highlights.suggested.flag') }}</em></span> }
+                                @else { <span class="muted">{{ t('valueSets.noBinding') }}</span> }
+                              }
+                            </td>
+                          </tr>
+                        }
+                      </tbody></table>
+                    }
+                    @case ('list') {
+                      <p class="vs-what">{{ t('valueSets.what.list', { count: r.codeSet!.codes.length, name: r.terminology }) }}</p>
+                      <ul class="vs-list">@for (c of r.codeSet!.codes; track c.code) { <li><ng-container *ngTemplateOutlet="code; context: { family: r.terminology, code: c.code }"></ng-container> {{ c.text }}</li> }</ul>
+                    }
+                    @case ('any') {
+                      <p class="vs-what">{{ t('valueSets.what.any', { name: r.terminology }) }}</p>
+                    }
+                    @default {
+                      <p class="vs-what">{{ t('valueSets.what.' + r.pattern) }}</p>
+                      @if (r.uri) { <p><span class="vs-label">{{ t('valueSets.reference') }}</span> <code>{{ r.uri }}</code></p> }
+                      @if (r.ecl; as ecl) {
+                        <p><span class="vs-label">ECL</span> <code>{{ ecl }}</code></p>
+                        @if (r.noteKey) { <p class="muted">{{ t('catalog.notes.' + r.noteKey) }}</p> }
+                        @if (expansion(ecl); as e) {
+                          <p class="vs-label">{{ t('valueSets.members', { total: e.total }) }}</p>
+                          <ul class="vs-list">@for (m of e.members; track m.code) { <li><ng-container *ngTemplateOutlet="code; context: { family: 'SNOMED CT', code: m.code }"></ng-container> {{ m.display }}</li> }@if (e.total > e.members.length) { <li class="muted">…</li> }</ul>
+                        } @else if (expansions.get(ecl) === 'loading') { <mat-progress-bar mode="indeterminate" color="accent"></mat-progress-bar> }
+                        @else {
+                          <button mat-stroked-button color="accent" type="button" (click)="expand(ecl)"><mat-icon>unfold_more</mat-icon>{{ t('valueSets.expand') }}</button>
+                          @if (expansions.get(ecl) === 'error') { <span class="muted"> {{ t('valueSets.expandFailed') }}</span> }
+                        }
+                      } @else if (r.pattern === 'reference') { <p class="muted">{{ t('valueSets.noEcl') }}</p> }
+                    }
+                  }
+                </div>
+                <div class="vs-side">
+                  <p class="vs-label">{{ t('valueSets.storedAs') }}</p>
+                  <code class="vs-json">{{ stored(r) }}</code>
+                  <p class="vs-label">{{ t('valueSets.inFhir') }}</p>
+                  <p>{{ t('valueSets.fhir.' + r.pattern) }}</p>
+                </div>
+              </div>
+            </article>
+          } @empty { <p class="muted">{{ t('valueSets.none') }}</p> }
+
+          @if (vsPlain.length && !vsPattern) {
+            <details class="vs-plain">
+              <summary>{{ t('valueSets.plain', { count: vsPlain.length }) }}</summary>
+              <p class="muted">{{ t('valueSets.plainText') }}</p>
+              <ul>@for (n of vsPlain; track n.id) { <li><button type="button" class="link" (click)="openInTree(n)">{{ n.name }}</button> <code class="muted">{{ short(n.archetypeRootId) }}</code></li> }</ul>
+            </details>
+          }
+        }
+
         @case ('suggested') {
           <p class="lead">{{ t('explorer.suggestedIntro') }}</p>
           @if (v.suggestions.length) {
@@ -145,12 +235,12 @@
             <mat-slide-toggle color="accent" [(ngModel)]="suggestedMappings">{{ t('explorer.suggestedMappings') }}</mat-slide-toggle>
           </div>
           <div class="split form">
-            <app-openehr-template-form [template]="tpl" [composition]="formComposition" [suggestedMappings]="suggestedMappings" (changed)="formChange = $event"></app-openehr-template-form>
+            <app-openehr-template-form [template]="tpl" [composition]="formComposition" [suggestedMappings]="suggestedMappings" (changed)="formChange = $event" (focused)="formFocus = $event"></app-openehr-template-form>
             <div class="form-json">
               <h3>{{ t('explorer.formJson') }}</h3>
               @if (formChange?.composition) {
                 <p class="muted" role="status">{{ formChange!.missing || formChange!.errors ? t('explorer.formIssues', { missing: formChange!.missing, errors: formChange!.errors }) : t('explorer.formComplete') }}</p>
-                <app-openehr-linked-json [json]="formChange!.composition" [label]="t('explorer.formJson')" fileName="openehr-composition"></app-openehr-linked-json>
+                <app-openehr-linked-json [json]="formChange!.composition" [links]="formChange!.links" [selected]="formFocus" tone="focus" [label]="t('explorer.formJson')" fileName="openehr-composition"></app-openehr-linked-json>
               } @else { <p class="muted">{{ t('explorer.formEmpty') }}</p> }
             </div>
           </div>

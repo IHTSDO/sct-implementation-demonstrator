@@ -5,6 +5,7 @@ import { LinkedJsonComponent } from '../shared/openehr/linked-json/linked-json.c
 import { UiSharedModule } from '../shared/ui-shared.module';
 import { OpenehrInfoButtonComponent } from './info/openehr-info-button.component';
 import { OpenehrInfoDialogComponent } from './info/openehr-info-dialog.component';
+import { OpenehrBindingsComponent } from './openehr-bindings/openehr-bindings.component';
 import { OpenehrExplorerComponent } from './openehr-explorer/openehr-explorer.component';
 import { OpenehrHomeComponent } from './openehr-home/openehr-home.component';
 import { OpenehrRoutingModule } from './openehr-routing.module';
@@ -15,7 +16,7 @@ import { OpenehrScenarioComponent } from './openehr-scenario/openehr-scenario.co
  * github.com/aHoejen/snomed-in-openehr. Reusable openEHR code lives in shared/openehr.
  */
 @NgModule({
-  declarations: [OpenehrHomeComponent, OpenehrScenarioComponent, OpenehrExplorerComponent, OpenehrInfoButtonComponent, OpenehrInfoDialogComponent],
+  declarations: [OpenehrHomeComponent, OpenehrBindingsComponent, OpenehrScenarioComponent, OpenehrExplorerComponent, OpenehrInfoButtonComponent, OpenehrInfoDialogComponent],
   imports: [UiSharedModule, TranslocoModule, OpenehrRoutingModule, LinkedJsonComponent, OpenehrTemplateFormComponent],
   providers: [{ provide: TRANSLOCO_SCOPE, useValue: 'openehr' }],
 })

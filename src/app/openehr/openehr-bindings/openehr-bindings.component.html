@@ -1,0 +1,103 @@
+<div class="openehr-page" *transloco="let t; prefix: 'openehr'">
+  <a mat-button color="accent" routerLink="/openehr"><mat-icon>arrow_back</mat-icon>{{ t('home.bind.back') }}</a>
+  <header class="page-head">
+    <p class="eyebrow">{{ t('home.bind.eyebrow') }}</p>
+    <h1>{{ t('home.bind.title') }}</h1>
+  </header>
+
+  <section aria-labelledby="two-title">
+    <h2 id="two-title" class="section-title">{{ t('home.bind.twoTitle') }}</h2>
+    <p class="section-lead">{{ t('home.bind.lead') }}</p>
+
+    <div class="bind-pair">
+      <div class="bind-card">
+        <span class="bind-icon"><mat-icon>label</mat-icon></span>
+        <h3>{{ t('home.bind.term.title') }}</h3>
+        <p class="bind-metaphor">{{ t('home.bind.term.metaphor') }}</p>
+        <div class="bind-example">
+          <span class="el">Systolic <span class="at">at0004</span></span>
+          <mat-icon>arrow_forward</mat-icon>
+          <span class="sct">SCT: 271649006 |Systolic blood pressure|</span>
+        </div>
+        <p class="bind-stored"><mat-icon>inventory_2</mat-icon>{{ t('home.bind.term.stored') }}</p>
+      </div>
+      <div class="bind-card">
+        <span class="bind-icon"><mat-icon>list</mat-icon></span>
+        <h3>{{ t('home.bind.value.title') }}</h3>
+        <p class="bind-metaphor">{{ t('home.bind.value.metaphor') }}</p>
+        <div class="bind-example">
+          <span class="el">Location of measurement</span>
+          <mat-icon>arrow_forward</mat-icon>
+          <span class="sct">&lt;&lt; 442083009 |Anatomical or acquired body structure|</span>
+        </div>
+        <p class="bind-stored"><mat-icon>save</mat-icon>{{ t('home.bind.value.stored') }}</p>
+      </div>
+    </div>
+
+  </section>
+
+  <section aria-labelledby="ways-title">
+    <h2 id="ways-title" class="section-title">{{ t('home.bind.waysTitle') }}</h2>
+    <p class="section-lead">{{ t('home.bind.waysLead') }}</p>
+    <ol class="ways">
+      @for (w of ways; track w.key) {
+        <li class="way">
+          <strong>{{ t('home.bind.ways.' + w.key + '.title') }}</strong>
+          <span>{{ t('home.bind.ways.' + w.key + '.text') }}</span>
+          <code>{{ w.stored }}</code>
+        </li>
+      }
+    </ol>
+    <div class="scale" aria-hidden="true"><span>{{ t('home.bind.scaleLow') }}</span><span>{{ t('home.bind.scaleHigh') }}</span></div>
+    <p class="muted ways-note">{{ t('home.bind.suggestedNote') }}</p>
+
+  </section>
+
+  <section aria-labelledby="files-title">
+    <h2 id="files-title" class="section-title">{{ t('home.bind.peek') }}</h2>
+    <div class="peek">
+      <div class="peek-body">
+        <div>
+          <p class="muted">{{ t('home.bind.peekArchetype') }}</p>
+          <pre>term_bindings = &lt;
+  ["SNOMED-CT"] = &lt;
+    items = &lt;
+      ["at0004"] = &lt;[SNOMED-CT::271649006]&gt;
+    &gt;
+  &gt;
+&gt;</pre>
+        </div>
+        <div>
+          <p class="muted">{{ t('home.bind.peekData') }}</p>
+          <pre>"value": &#123;
+  "_type": "DV_CODED_TEXT",
+  "value": "Left upper arm structure",
+  "defining_code": &#123;
+    "terminology_id": &#123; "value": "SNOMED-CT" &#125;,
+    "code_string": "368208006"
+  &#125;
+&#125;</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="bind-actions">
+      <a mat-stroked-button color="accent" [routerLink]="['/openehr/explorer', scenarios[0].templateId]" [queryParams]="{ tab: 'valuesets' }"><mat-icon>checklist</mat-icon>{{ t('home.bind.seeValueSets') }}</a>
+      <a mat-stroked-button color="accent" [routerLink]="['/openehr/explorer', scenarios[0].templateId]" [queryParams]="{ tab: 'bindings' }"><mat-icon>link</mat-icon>{{ t('home.bind.seeBindings') }}</a>
+    </div>
+  </section>
+
+
+  <section class="guide" aria-labelledby="guide-title">
+    <mat-icon class="guide-icon">menu_book</mat-icon>
+    <div>
+      <p class="eyebrow">{{ t('home.guideEyebrow') }}</p>
+      <h2 id="guide-title">{{ t('home.bind.guideTitle') }}</h2>
+      <p>{{ t('home.bind.guideText') }}</p>
+      <ul>
+        <li><a [href]="guide.openehr" target="_blank" rel="noopener noreferrer">{{ t('home.guideLinks.openehr') }}</a></li>
+        <li><a [href]="guide.practice" target="_blank" rel="noopener noreferrer">{{ t('home.guideLinks.practice') }}</a></li>
+      </ul>
+    </div>
+  </section>
+</div>

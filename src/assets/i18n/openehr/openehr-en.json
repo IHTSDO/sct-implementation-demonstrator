@@ -7,21 +7,108 @@
   },
   "home": {
     "title": "SNOMED CT in openEHR",
-    "intro": "See how openEHR (the EHR), FHIR (the message) and SNOMED CT (the meaning) work together.",
-    "intro2": "For each scenario, first look at the template, which defines what can be recorded. Then follow what a clinician actually recorded, all the way into a FHIR message.",
+    "intro": "Follow real clinical data from the clinician's screen, through the openEHR model behind it, to the FHIR message that sends it on, and see what happens to its SNOMED CT meaning at every step.",
     "openExplorer": "Open the template explorer",
-    "scenarios": "Clinical scenarios",
-    "definition": "The definition",
-    "recordedData": "Recorded data",
-    "templateWith": "Template “{{name}}” · {{count}} archetypes inside",
-    "exploreTemplate": "Explore the template",
-    "recordedBy": "Recorded by: {{who}}. Then sent as: {{fhir}}",
-    "follow": "Follow the recorded data",
+    "scenarios": "Pick a clinical scenario",
     "teachingTitle": "For teaching.",
     "teaching": "The patients are fictional. The openEHR to FHIR mappings are written by hand as examples: openEHR has no single standard mapping to FHIR. The suggested SNOMED CT bindings are proposals of this demonstrator and are not part of the published archetypes.",
-    "credit": "Concept, scenarios and original demonstrator by Anne Højen:",
     "licence": "Archetypes come from the openEHR Clinical Knowledge Manager (CC BY-SA). Using SNOMED CT needs an Affiliate or national licence.",
-    "sourcesLink": "Sources and licences of the templates"
+    "sourcesLink": "Sources and licences of the templates",
+    "open": "Open the scenario",
+    "eyebrow": "openEHR · SNOMED CT · FHIR",
+    "guideShort": "Read the practical guide: SNOMED CT and Information Models",
+    "videoTitle": "Introduction to the demonstrator",
+    "videoSoon": "Introduction video coming soon",
+    "scenariosLead": "Each scenario is a real openEHR template from the CKM, filled in for one fictional patient.",
+    "viewsTitle": "Three views of the same data",
+    "viewsLead": "Every scenario opens in three views. Switch between them to see the same items from three sides.",
+    "views": {
+      "try": "Try it",
+      "screen": {
+        "kind": "Recorded data",
+        "sub": "What the clinician sees and enters, as a mock-up of the form.",
+        "title": "Clinician's screen",
+        "p1": "A form generated from the template, filled in with the scenario's data. This is the moment of recording: real values for one patient, at one time, by one person.",
+        "p2": "Each recorded item keeps its archetype path, and coded answers keep their codes. That is what lets the meaning travel on."
+      },
+      "model": {
+        "kind": "Definition",
+        "sub": "The template: its tree, bindings, value sets, and a form you can try.",
+        "title": "Archetype/template and bindings",
+        "p1": "Archetypes are reusable models of one clinical concept each, published in the openEHR CKM. A template combines them for one use and can only narrow them.",
+        "p2": "Here you see which items are bound to SNOMED CT, which answers each item allows, and the openEHR data that a form produces as you type."
+      },
+      "flow": {
+        "kind": "Exchange",
+        "sub": "The same data as a FHIR message, item by item: what is kept, translated or lost.",
+        "title": "Exchange (FHIR)",
+        "p1": "To share data with another system, it is turned into FHIR resources such as Observation, Condition and AllergyIntolerance.",
+        "p2": "Each item is marked with what happens to its meaning on the way: kept, translated, needs binding, or lost or weakened."
+      }
+    },
+    "bind": {
+      "title": "How SNOMED CT is bound in openEHR",
+      "lead": "An archetype links its items to SNOMED CT in two ways. Mixing them up is a common source of confusion.",
+      "term": {
+        "title": "Term binding: what the item means",
+        "metaphor": "Like a label on the box. It says what the item itself is.",
+        "stored": "Not stored in the patient data. It lives in the archetype, once, for every record."
+      },
+      "value": {
+        "title": "Value set binding: which answers are allowed",
+        "metaphor": "Like a menu for the box. It says which codes a user may pick.",
+        "stored": "The code the user picks is stored in the patient data, as a DV_CODED_TEXT."
+      },
+      "waysTitle": "Four ways an item gets its answers",
+      "ways": {
+        "text": {
+          "title": "Free text",
+          "text": "Words only. A person can read it; a system cannot reliably."
+        },
+        "local": {
+          "title": "Local codes",
+          "text": "A list of at-codes that mean something only inside one archetype."
+        },
+        "bound": {
+          "title": "Local codes with bindings",
+          "text": "The at-code is stored; its SNOMED CT meaning is found through the archetype."
+        },
+        "external": {
+          "title": "SNOMED CT value set",
+          "text": "The SNOMED CT code itself is stored, picked from ECL or a reference set."
+        }
+      },
+      "scaleLow": "Less shared meaning",
+      "scaleHigh": "More shared meaning",
+      "suggestedNote": "Where an archetype allows only free text but a search would be natural, such as the interpretation of a blood pressure, this demonstrator suggests a SNOMED CT value set and offers it in the form, marked as suggested.",
+      "peek": "What does it look like in the files?",
+      "peekArchetype": "In the archetype (ADL 1.4): a term binding",
+      "peekData": "In the patient data (canonical JSON): a picked code",
+      "seeValueSets": "See all value sets of a template",
+      "seeBindings": "See all bindings of a template",
+      "back": "openEHR home",
+      "eyebrow": "Explainer · 3 minutes",
+      "twoTitle": "Two kinds of binding",
+      "teaser": "Two kinds of binding, four ways an item gets its answers, and what it looks like in the files.",
+      "chipTerm": "Term binding",
+      "chipValue": "Value set binding",
+      "waysLead": "From least to most shared meaning. The Value sets tab of the template explorer sorts every item of a template this way.",
+      "guideTitle": "Read more in the practical guide",
+      "guideText": "The openEHR chapters of SNOMED CT and Information Models go further: comparing meanings, not labels; context in the model; choosing the SNOMED CT hierarchy; and querying with AQL."
+    },
+    "guideEyebrow": "Learn more",
+    "guideTitle": "SNOMED CT and Information Models",
+    "guideText": "The practical guide from SNOMED International explains the roles of terminology and information models, with chapters on openEHR and FHIR. This demonstrator shows its ideas on real models.",
+    "guideLinks": {
+      "home": "The guide",
+      "openehr": "openEHR: the essentials",
+      "practice": "openEHR in practice",
+      "together": "openEHR and FHIR together"
+    },
+    "definition": "The definition",
+    "recordedData": "Recorded data",
+    "learnTitle": "Learn the ideas behind it",
+    "guideFrom": "Practical guide · SNOMED International"
   },
   "flow": {
     "title": "From definition to message",
@@ -76,8 +163,24 @@
   "outcomes": {
     "automatic": "Meaning kept automatically",
     "rule": "Translated by a simple rule",
-    "decision": "Needs a mapping decision",
+    "decision": "Needs binding",
     "lost": "Meaning lost or weakened"
+  },
+  "outcomeHints": {
+    "automatic": "The SNOMED CT code comes from the archetype binding or from the recorded data, and goes into FHIR unchanged. Nobody has to decide anything.",
+    "rule": "FHIR requires its own fixed list of codes here. A small lookup table translates the openEHR value.",
+    "decision": "The archetype has no SNOMED CT binding for this item, only a local code or none. The code in the message was chosen during mapping (marked Suggested). A binding in the archetype would make this automatic.",
+    "lost": "The meaning does not reach the receiver as a code. Either the value is not sent at all, because FHIR has no place for it, or it is sent only as free text."
+  },
+  "howLabels": {
+    "bound": "Archetype binding",
+    "coded": "Recorded code",
+    "direct": "Copied value",
+    "context": "From the context",
+    "fhir-code": "FHIR code list",
+    "mapped": "No binding",
+    "text": "Weakened",
+    "none": "Lost"
   },
   "how": {
     "bound": "The archetype itself says what this item means, so the code goes into the message as it is.",
@@ -85,9 +188,9 @@
     "direct": "The same kind of value exists on both sides, so it is copied across.",
     "context": "Not typed in by anyone. It follows from the template or from whose record this is.",
     "fhir-code": "FHIR insists on its own fixed list of codes here. A small lookup table translates the openEHR choice.",
-    "mapped": "openEHR only has a local code here, or no code. Someone had to choose the SNOMED CT concept for the message. Another system might choose differently.",
-    "text": "The template only allows free text, so the message can carry the words but not a reliable code.",
-    "none": "FHIR has no standard place for this, so it stays in the openEHR record and is not sent."
+    "mapped": "The archetype has only a local code here, or no code, and no SNOMED CT binding. The SNOMED CT concept in the message is a suggestion chosen during mapping; another system might choose differently.",
+    "text": "The template only allows free text. The message carries the words, but no reliable code.",
+    "none": "FHIR has no standard place for this. The value stays in the openEHR record and is not sent."
   },
   "why": {
     "archetype": "the {{name}} archetype ({{id}})",
@@ -125,7 +228,9 @@
     "codedLong": "stored with its SNOMED CT code. The choice is limited to a value set by {{tpl}}.",
     "textLong": "stored as free text: {{tpl}} offers no code list for this item.",
     "contextPatientLong": "not stored as an item: it is the patient whose EHR holds this record.",
-    "contextLong": "not stored as an item: it follows from {{tpl}}."
+    "contextLong": "not stored as an item: it follows from {{tpl}}.",
+    "localCodeShort": "local code",
+    "localCodeHint": "Local code of the archetype (at-code): it means something only inside this archetype"
   },
   "noSnomed": {
     "notNeeded": "not needed",
@@ -158,6 +263,14 @@
       "label": "No binding",
       "text": ""
     }
+  },
+  "termOrigin": {
+    "archetype": "Archetype binding",
+    "archetypeHint": "Bound in the published archetype by its authors. The meaning comes from the model.",
+    "recorded": "Recorded",
+    "recordedHint": "The clinician recorded this SNOMED CT code; the template allows coded values here.",
+    "mapping": "Suggested",
+    "mappingHint": "Not in the archetype, which has no binding here. SNOMED International suggests this concept for this demonstrator; another system could choose a different one."
   },
   "termSource": {
     "archetype": "from the archetype",
@@ -223,7 +336,24 @@
     "active": "active",
     "inactive": "inactive",
     "statusHint": "Checked on the terminology server and edition selected for this site",
-    "serverUnavailable": "The terminology server did not answer, so the status of the SNOMED CT concepts is not shown."
+    "serverUnavailable": "The terminology server did not answer, so the status of the SNOMED CT concepts is not shown.",
+    "legendIntro": "Each item is sorted by how its meaning gets from the openEHR record into the FHIR message. Hover over a label for a short explanation, or click it to show only those items."
+  },
+  "screen": {
+    "title": "Clinician's screen",
+    "mock": "Mock-up",
+    "caption": "What the clinician sees and fills in. The form is built from the template, with the values of this scenario. SCT tags show the SNOMED CT meaning of each question: from the archetype, or suggested.",
+    "loading": "Loading the template…",
+    "openTemplateHint": "Open this template in the template explorer"
+  },
+  "switcher": {
+    "label": "Choose what to show",
+    "screen": "Clinician's screen",
+    "screenSub": "What is seen and entered",
+    "flow": "Exchange (FHIR)",
+    "flowSub": "openEHR → SNOMED CT → FHIR",
+    "model": "Archetype/template and bindings",
+    "modelSub": "What can be recorded and what it means"
   },
   "info": {
     "recorded": "Recorded:",
@@ -367,7 +497,8 @@
       "tree": "Tree",
       "bindings": "Bindings",
       "suggested": "Suggested bindings",
-      "form": "Try the form"
+      "form": "Try the form",
+      "valuesets": "Value sets"
     },
     "filterTree": "Filter by name or code",
     "more": "More view options",
@@ -447,7 +578,8 @@
     "anyCodeFrom": "Any code from",
     "localCodes": "Local codes ({{count}}), {{bound}} bound",
     "codesFrom": "Codes from {{name}} ({{count}})",
-    "ordinal": "Ordinal"
+    "ordinal": "Ordinal",
+    "openFull": "Open the full template explorer"
   },
   "form": {
     "add": "Add another: {{name}}",
@@ -464,7 +596,8 @@
       "datetime": "Date and time",
       "date": "Date",
       "time": "Time",
-      "duration": "Duration"
+      "duration": "Duration",
+      "suggestedSearch": "SNOMED CT search (suggested)"
     },
     "noAnswer": "No answer",
     "unit": "Unit",
@@ -481,7 +614,25 @@
       "range": "Outside the allowed range: {{range}}",
       "integer": "Enter a whole number",
       "duration": "Not a valid duration"
-    }
+    },
+    "localCode": "Local code of the archetype (at-code): it means something only inside this archetype",
+    "suggested": "Suggested",
+    "suggestedEclHint": "The archetype only asks for text here. This SNOMED CT value set is suggested by this demonstrator, so the answer can be a code. A DV_CODED_TEXT is a valid DV_TEXT.",
+    "info": {
+      "label": "Terminology bindings of {{name}}",
+      "question": "Question terminology binding (archetype)",
+      "questionSuggested": "Question terminology binding (suggested)",
+      "answers": {
+        "ecl": "Answer terminology binding (ECL, from the template)",
+        "suggestedEcl": "Answer terminology binding (ECL, suggested)",
+        "local": "Answer options (local at-codes, fixed list)"
+      },
+      "suggestedNote": "Not in the archetype or template: the archetype only asks for free text.",
+      "copyHint": "Click an item to copy it.",
+      "openehr": "openEHR: archetype, node and path",
+      "recorded": "Recorded answer"
+    },
+    "suggestedSearch": "SNOMED CT search suggested by this demonstrator"
   },
   "catalog": {
     "notes": {
@@ -767,5 +918,60 @@
         }
       }
     }
+  },
+  "valueSets": {
+    "intro": "Which answers each item accepts, and how the template says so. openEHR has several ways to design a value set. Each gives the receiver a different amount of meaning.",
+    "patternsLabel": "Kinds of value set",
+    "patterns": {
+      "local": {
+        "title": "Local codes",
+        "text": "A list of at-codes defined in the archetype. They mean something only inside it, unless each code is bound to SNOMED CT."
+      },
+      "list": {
+        "title": "External code list",
+        "text": "Specific codes from a terminology, written into the archetype or template."
+      },
+      "reference": {
+        "title": "External value set",
+        "text": "A reference to a value set kept elsewhere (URI or ac-code), often defined by ECL."
+      },
+      "any": {
+        "title": "Any code from a terminology",
+        "text": "Only the terminology is fixed: any of its codes is allowed."
+      },
+      "suggested": {
+        "title": "Free text, search suggested",
+        "text": "The archetype asks for text, but a SNOMED CT value set would make a natural search."
+      }
+    },
+    "merged": "An operational template merges the archetype and template constraints, so this view shows the result. A template can narrow an archetype, for example by replacing free text with a value set.",
+    "showing": "Showing: {{what}}.",
+    "alsoText": "or free text",
+    "alsoTextHint": "The item also accepts plain text when no code fits.",
+    "what": {
+      "local": "{{count}} local codes, {{bound}} bound to a terminology in the archetype.",
+      "list": "{{count}} codes from {{name}}.",
+      "any": "Any code from {{name}}.",
+      "reference": "The template points to a value set kept outside it. The terminology server expands it.",
+      "suggested": "The archetype allows only text here. This SNOMED CT value set is suggested by this demonstrator, so the form offers a search."
+    },
+    "noBinding": "no binding",
+    "reference": "Reference",
+    "members": "{{total}} concepts, for example:",
+    "expand": "Show members",
+    "expandFailed": "The terminology server did not answer.",
+    "noEcl": "No ECL is known for this reference, so it cannot be expanded here.",
+    "storedAs": "Stored in the openEHR data as",
+    "inFhir": "In FHIR",
+    "fhir": {
+      "local": "Local codes cannot be sent as they are: each needs a mapping to a code system such as SNOMED CT, or a CodeSystem and ConceptMap of its own.",
+      "list": "A ValueSet that lists the codes (compose.include.concept), bound to the element.",
+      "reference": "A ValueSet, often with the ECL as a SNOMED CT implicit value set, bound with a binding strength (required, extensible…).",
+      "any": "A binding to the whole code system, for example all of SNOMED CT.",
+      "suggested": "Could be bound as a SNOMED CT implicit value set (ECL). Today the message can only carry text."
+    },
+    "none": "This template has no coded items.",
+    "plain": "Free text with no value set ({{count}})",
+    "plainText": "Comments, descriptions and similar items: words only, nothing to search."
   }
 }

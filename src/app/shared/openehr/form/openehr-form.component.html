@@ -4,22 +4,24 @@
   <ng-template #children let-parent let-level="level">
     @for (def of parent.def.children; track def.id) {
       @for (item of instances(parent, def); track item; let index = $index; let count = $count) {
-        @if (def.kind === 'group') {
+        @if (!visible(item)) {
+        } @else if (def.kind === 'group') {
           <fieldset class="group" [class.nested]="level > 0">
             <legend>
               <span>{{ def.name }}</span>
-              @if (meaning(item); as m) {
-                <span class="meaning" [class.suggested]="m.suggested" [matTooltip]="t(m.suggested ? 'suggestedMeaning' : 'archetypeMeaning')">SCT {{ m.code }}</span>
-              }
-              @if (count > 1) {
+              <ng-container *ngTemplateOutlet="info; context: { $implicit: item }"></ng-container>
+              @if (count > 1 && !filledOnly) {
                 <button mat-icon-button type="button" (click)="remove(parent, def, index)" [attr.aria-label]="t('remove', { name: def.name })"><mat-icon>delete_outline</mat-icon></button>
               }
             </legend>
             <ng-container *ngTemplateOutlet="children; context: { $implicit: item, level: level + 1 }"></ng-container>
           </fieldset>
         } @else {
-          <div class="field" [class.wide]="option(item)?.type === 'coded-search' || option(item)?.type === 'text'">
-            <ng-container *ngTemplateOutlet="field; context: { $implicit: item }"></ng-container>
+          <div class="field" [class.wide]="option(item)?.type === 'coded-search' || option(item)?.type === 'text'" (focusin)="focus(item)">
+            <div class="control-row">
+              <div class="control"><ng-container *ngTemplateOutlet="field; context: { $implicit: item }"></ng-container></div>
+              <ng-container *ngTemplateOutlet="info; context: { $implicit: item }"></ng-container>
+            </div>
             <div class="field-foot">
               @if (def.options.length > 1) {
                 <mat-button-toggle-group class="answer-as" hideSingleSelectionIndicator [value]="item.option" (change)="setOption(item, $event.value)" [attr.aria-label]="t('answerAs')">
@@ -28,10 +30,7 @@
                   }
                 </mat-button-toggle-group>
               }
-              @if (meaning(item); as m) {
-                <span class="meaning" [class.suggested]="m.suggested" [matTooltip]="t(m.suggested ? 'suggestedMeaning' : 'archetypeMeaning')">SCT {{ m.code }}</span>
-              }
-              @if (count > 1) {
+              @if (count > 1 && !filledOnly) {
                 <button mat-icon-button type="button" (click)="remove(parent, def, index)" [attr.aria-label]="t('remove', { name: def.name })"><mat-icon>delete_outline</mat-icon></button>
               }
             </div>
@@ -44,13 +43,44 @@
     }
   </ng-template>
 
+  <ng-template #info let-item>
+    @let b = bindingInfo(item);
+    <button mat-icon-button type="button" color="primary" class="info" [matMenuTriggerFor]="infoMenu" [attr.aria-label]="t('info.label', { name: item.def.name })"><mat-icon>info</mat-icon></button>
+    <mat-menu #infoMenu="matMenu" xPosition="before" class="binding-info-menu">
+      <span mat-menu-item [disableRipple]="true" (click)="$event.stopPropagation(); copy(b.openehr)">
+        <h4>{{ t('info.openehr') }}</h4>
+        <pre>{{ b.openehr }}</pre>
+      </span>
+      @if (b.question; as q) {
+        <span mat-menu-item [disableRipple]="true" (click)="$event.stopPropagation(); copy(q.label)">
+          <h4>{{ t(q.suggested ? 'info.questionSuggested' : 'info.question') }}</h4>
+          <pre>{{ q.label }}</pre>
+        </span>
+      }
+      @for (a of b.answers; track $index) {
+        <span mat-menu-item [disableRipple]="true" (click)="$event.stopPropagation(); copy(a.text)">
+          <h4>{{ t('info.answers.' + a.kind) }}</h4>
+          <pre>{{ a.text }}</pre>
+          @if (a.kind === 'suggestedEcl') { <p class="info-note">{{ t('info.suggestedNote') }}</p> }
+        </span>
+      }
+      @if (b.recorded) {
+        <span mat-menu-item [disableRipple]="true" (click)="$event.stopPropagation(); copy(b.recorded)">
+          <h4>{{ t('info.recorded') }}</h4>
+          <pre>{{ b.recorded }}</pre>
+        </span>
+      }
+      <p class="info-copy">{{ t('info.copyHint') }}</p>
+    </mat-menu>
+  </ng-template>
+
   <ng-template #field let-item>
     @let o = option(item);
     @let name = item.def.name + (item.def.required ? ' *' : '');
     @switch (o?.type) {
       @case ('coded-search') {
         <app-autocomplete-binding class="full" appearance="outline" [binding]="search(item).binding" [term]="search(item).term" (selectionChange)="setConcept(item, $event)"></app-autocomplete-binding>
-        <p class="ecl" [matTooltip]="t('eclHint')">ECL <code>{{ o!.ecl }}</code></p>
+        @if (o!.suggested) { <p class="ecl" [matTooltip]="t('suggestedEclHint')"><span class="sugg">{{ t('suggested') }}</span>{{ t('suggestedSearch') }}</p> }
       }
       @case ('coded-list') {
         <mat-form-field appearance="outline">
@@ -61,9 +91,6 @@
               <mat-option [value]="code.code">{{ code.text ?? code.code }}</mat-option>
             }
           </mat-select>
-          @if (answerHint(item); as hint) {
-            <mat-hint>{{ hint }}</mat-hint>
-          }
         </mat-form-field>
       }
       @case ('ordinal') {

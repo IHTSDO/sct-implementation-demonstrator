@@ -1,10 +1,17 @@
 import { Component } from '@angular/core';
-import { OPENEHR_TEMPLATES } from '../openehr-templates.config';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { GUIDE_LINKS } from '../guide-links';
 import { SCENARIOS } from '../scenarios';
 
-type FlowStep = 'archetypes' | 'template' | 'instance' | 'fhir' | 'snomed';
+/**
+ * Introduction video at the top of the page: a file in assets (played with <video>) or an embed URL
+ * such as 'https://www.youtube-nocookie.com/embed/VIDEO_ID' (shown in an iframe).
+ * Leave it empty to show a placeholder that keeps the space.
+ */
+export const OPENEHR_INTRO_VIDEO = 'assets/openehr/video/openehr-demonstrator-intro.mp4';
+export const OPENEHR_INTRO_POSTER = 'assets/openehr/video/openehr-demonstrator-intro.jpg';
 
-/** Landing page of the openEHR demo: how the pieces fit together, then the clinical scenarios. */
+/** Landing page of the openEHR demo: the scenarios, the three views, and where to learn more. */
 @Component({
   selector: 'app-openehr-home',
   templateUrl: './openehr-home.component.html',
@@ -13,20 +20,21 @@ type FlowStep = 'archetypes' | 'template' | 'instance' | 'fhir' | 'snomed';
 })
 export class OpenehrHomeComponent {
   readonly scenarios = SCENARIOS;
-  readonly steps: { key: Exclude<FlowStep, 'snomed'>; icon: string; tone: string }[] = [
-    { key: 'archetypes', icon: 'extension', tone: 'def' },
-    { key: 'template', icon: 'view_quilt', tone: 'def' },
-    { key: 'instance', icon: 'edit_note', tone: 'inst' },
-    { key: 'fhir', icon: 'send', tone: 'msg' },
-  ];
-  /** Definition steps lead to the explorer, the others to the scenarios. */
-  readonly definitionSteps: FlowStep[] = ['archetypes', 'template'];
-  readonly external: Record<string, string> = {
-    archetypes: 'https://ckm.openehr.org/ckm/',
-    snomed: 'https://browser.ihtsdotools.org/',
-  };
+  readonly videoFile = /\.(mp4|webm)$/i.test(OPENEHR_INTRO_VIDEO) ? OPENEHR_INTRO_VIDEO : null;
+  readonly poster = OPENEHR_INTRO_POSTER;
+  readonly videoUrl: SafeResourceUrl | null;
 
-  templateLabel(id: string): string {
-    return OPENEHR_TEMPLATES.find((t) => t.id === id)?.label ?? id;
+  /** The three views of every scenario; keys match the scenario page's panels. */
+  readonly views = [
+    { key: 'screen', icon: 'desktop_windows', tone: 'inst' },
+    { key: 'model', icon: 'view_quilt', tone: 'def' },
+    { key: 'flow', icon: 'send', tone: 'msg' },
+  ];
+
+  readonly guide = GUIDE_LINKS;
+
+  constructor(sanitizer: DomSanitizer) {
+    // Only a constant from this file is trusted, never user input.
+    this.videoUrl = OPENEHR_INTRO_VIDEO && !this.videoFile ? sanitizer.bypassSecurityTrustResourceUrl(OPENEHR_INTRO_VIDEO) : null;
   }
 }

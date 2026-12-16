@@ -18,6 +18,8 @@ export class LinkedJsonComponent implements OnChanges {
   /** JSON pointer -> ids of the items found there (see `invertPointers`). */
   @Input() links: Map<string, string[]> = new Map();
   @Input() selected: string | null = null;
+  /** `focus`: mark the selected part in yellow, as the place being written. */
+  @Input() tone: 'select' | 'focus' = 'select';
   @Input() label = 'JSON';
   /** When set, a download button saves the JSON under this name (without extension). */
   @Input() fileName = '';
@@ -34,7 +36,8 @@ export class LinkedJsonComponent implements OnChanges {
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['json'] || changes['links']) this.lines = this.json == null ? [] : jsonLines(this.json, this.links);
-    if (changes['selected'] && this.selected) setTimeout(() => this.scrollToSelected());
+    // Also when the JSON changes: a field being filled in only now gets its lines.
+    if ((changes['selected'] || changes['json']) && this.selected) setTimeout(() => this.scrollToSelected());
   }
 
   isSelected(line: JsonLine): boolean {

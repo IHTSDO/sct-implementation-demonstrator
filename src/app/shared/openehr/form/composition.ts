@@ -11,6 +11,8 @@ export interface CompositionOptions {
   /** Also record the suggested SNOMED CT concepts (term-binding-catalog.ts) as TERM_MAPPINGs. */
   suggestedMappings?: boolean;
   composerName?: string;
+  /** Told about every ELEMENT written and the form field it came from. */
+  track?: (element: JsonObject, field: FormInstance) => void;
 }
 
 const ENTRY = /^(OBSERVATION|EVALUATION|INSTRUCTION|ACTION|ADMIN_ENTRY)$/;
@@ -69,6 +71,7 @@ export function buildComposition(root: FormInstance, o: CompositionOptions): Jso
     if (node.kind === 'element') {
       if (!hasValue(instance)) return null;
       out['value'] = dataValue(instance, o);
+      o.track?.(out, instance);
       return out;
     }
     if (node.kind === 'archetype_root') {

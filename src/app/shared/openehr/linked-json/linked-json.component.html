@@ -9,4 +9,4 @@
   }
 </ng-container>
 <!-- eslint-disable-next-line -->
-<div class="json-box" tabindex="0" role="region" [attr.aria-label]="label">@for (line of lines; track $index) {<div class="line" [class.linked]="line.links.length" [class.selected]="isSelected(line)" (click)="pick(line)">{{ line.indent }}@if (line.key !== null) {<span class="key">"{{ line.key }}"</span>: }<span [class]="line.kind">{{ line.text }}</span>{{ line.tail }}</div>}</div>
+<div class="json-box" [class.focus]="tone === 'focus'" tabindex="0" role="region" [attr.aria-label]="label">@for (line of lines; track $index) {<div class="line" [class.linked]="line.links.length" [class.selected]="isSelected(line)" (click)="pick(line)">{{ line.indent }}@if (line.key !== null) {<span class="key">"{{ line.key }}"</span>: }<span [class]="line.kind">{{ line.text }}</span>{{ line.tail }}</div>}</div>

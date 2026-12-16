@@ -83,7 +83,27 @@ mat-form-field,
   color: #0277bd;
   font-size: 11px;
   font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.local {
+  padding: 1px 8px;
+  border: 1px solid #00897b;
+  border-radius: 10px;
+  color: #00796b;
+  font-family: monospace;
+  font-size: 11px;
   white-space: nowrap;
+}
+
+.answer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin: -14px 0 8px;
+  color: rgba(0, 0, 0, 0.5);
+  font-size: 11px;
 }
 
 .meaning.suggested {
@@ -121,4 +141,56 @@ mat-form-field,
   margin: 4px 0 12px;
   color: rgba(0, 0, 0, 0.6);
   font-size: 0.85rem;
+}
+
+.control-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.control-row > .control {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Straight after the control, as in the other demonstrators. */
+.control-row > .info {
+  flex: none;
+  margin-top: 12px;
+}
+
+.field-foot .info, .control-row > .info, legend .info {
+  --mat-icon-button-state-layer-size: 28px;
+  width: 28px;
+  height: 28px;
+  padding: 2px;
+}
+
+.field-foot .info mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.ecl .sugg {
+  margin-right: 6px;
+  padding: 0 6px;
+  border: 1px dashed #e0a800;
+  border-radius: 8px;
+  background: #fff8e1;
+  color: #8d5a00;
+}
+
+.info-note {
+  margin: 4px 0 0;
+  color: #8d5a00;
+  font-size: 12px;
+}
+
+.info-copy {
+  margin: 0;
+  padding: 4px 16px 8px;
+  color: rgba(0, 0, 0, 0.5);
+  font-size: 11px;
 }

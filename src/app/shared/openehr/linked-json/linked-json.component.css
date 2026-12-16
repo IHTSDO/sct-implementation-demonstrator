@@ -42,6 +42,11 @@
   background: #e1f5fe;
 }
 
+.focus .line.selected {
+  border-left-color: #f9a825;
+  background: #fff59d;
+}
+
 .key {
   color: #0277bd;
 }

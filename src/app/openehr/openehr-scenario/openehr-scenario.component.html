@@ -9,6 +9,11 @@
   <h1>
     <span class="material-symbols-outlined title-icon" aria-hidden="true">{{ scenario.icon }}</span>
     <span><small>{{ t('scenario.numberOf', { number: scenario.number, total }) }}</small>{{ t(sk + '.title') }}</span>
+    <app-openehr-info class="shows" icon="lightbulb" [text]="t('scenario.takeaways')" [title]="t('scenario.takeaways') + ': ' + t(sk + '.title')"><ng-template>
+      <ol class="points">
+        @for (n of pointNumbers; track n) { <li>{{ t(sk + '.points.p' + n) }}</li> }
+      </ol>
+    </ng-template></app-openehr-info>
   </h1>
 
   <div class="banner">
@@ -17,116 +22,155 @@
     <app-openehr-info [title]="t('scenario.aboutRecord')"><ng-template><ng-container *ngTemplateOutlet="recordInfo"></ng-container></ng-template></app-openehr-info>
   </div>
 
-  <div class="tools">
-    <strong>{{ t('scenario.items', { count: scenario.items.length }) }}</strong>
-    @for (o of outcomes; track o.key) {
-      @if (counts[o.key]) {
-        <button type="button" class="chip" [class]="'o-' + o.key" [attr.aria-pressed]="outcome === o.key" (click)="setOutcome(o.key)"><mat-icon>{{ o.icon }}</mat-icon><strong>{{ counts[o.key] }}</strong> {{ t('outcomes.' + o.key) }}</button>
-      }
+  <div class="switcher" role="group" [attr.aria-label]="t('switcher.label')">
+    @for (p of panels; track p; let n = $index; let last = $last) {
+      <button type="button" class="switch-card" [class.active]="panel === p" [attr.aria-pressed]="panel === p" (click)="setPanel(p)">
+        <span class="step">{{ n + 1 }}</span>
+        <mat-icon>{{ panelIcons[p] }}</mat-icon>
+        <span class="switch-text"><strong>{{ t('switcher.' + p) }}</strong><small>{{ t('switcher.' + p + 'Sub') }}</small></span>
+      </button>
+      @if (!last) { <mat-icon class="switch-arrow" aria-hidden="true">arrow_forward</mat-icon> }
     }
-    @if (outcome) {
-      <button mat-button type="button" (click)="setOutcome(null)">{{ t('scenario.showAll') }}</button>
-    }
-    <app-openehr-info [title]="t('scenario.legend')"><ng-template>
-      <ul class="legend">
-        @for (o of outcomes; track o.key) {
-          <li><mat-icon [class]="'o-' + o.key">{{ o.icon }}</mat-icon><div><strong>{{ t('outcomes.' + o.key) }}</strong><ul>@for (how of o.hows; track how) {<li>{{ t('how.' + how) }}</li>}</ul></div></li>
-        }
-      </ul>
-    </ng-template></app-openehr-info>
-    <mat-slide-toggle class="json-toggle" color="accent" [checked]="showJson" (change)="setJson($event.checked)">{{ t('scenario.showJson') }}</mat-slide-toggle>
   </div>
-  @if (serverUnavailable) {
-    <p class="muted">{{ t('scenario.serverUnavailable') }}</p>
-  }
 
-  <div class="sxs">
-    <div class="grid head">
-      <div class="col-head openehr"><div><strong>{{ t('columns.openehr.title') }}</strong><span>{{ t('columns.openehr.sub') }}</span></div>
-        <app-openehr-info [title]="t('columns.openehr.title')"><ng-template><p>{{ t('columns.openehr.p1') }}</p><p>{{ t('columns.openehr.p2') }}</p><p class="muted">{{ t('columns.openehr.p3', { title: t(sk + '.openehrTitle') }) }}</p></ng-template></app-openehr-info>
+  @if (panel === 'screen') {
+  <div class="panel">
+    <div class="screen">
+      <div class="screen-bar">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <strong>{{ t('screen.title') }}</strong>
+        <span class="screen-meta"><a class="screen-template" [routerLink]="['/openehr/explorer', scenario.templateId]" [matTooltip]="t('screen.openTemplateHint')">{{ templateLabel }}</a>@if (recordTime) { · {{ recordTime | date: 'd MMM y, HH:mm' }}}</span>
+        <span class="mock">{{ t('screen.mock') }}</span>
       </div>
-      <div class="col-head sct"><div><strong>{{ t('columns.sct.title') }}</strong><span>{{ t('columns.sct.sub') }}</span></div>
-        <app-openehr-info [title]="t('columns.sct.title')"><ng-template><p>{{ t('columns.sct.p1') }}</p><p>{{ t('columns.sct.p2') }}</p></ng-template></app-openehr-info>
-      </div>
-      <div class="col-head fhir"><div><strong>{{ t('columns.fhir.title') }}</strong><span>{{ t('columns.fhir.sub') }}</span></div>
-        <app-openehr-info [title]="t('columns.fhir.title')"><ng-template><p>{{ t('columns.fhir.p1', { title: t(sk + '.fhirTitle') }) }}</p><p class="muted">{{ t('columns.fhir.p2') }}</p></ng-template></app-openehr-info>
-      </div>
-    </div>
-
-    @if (!showJson) {
-      @for (g of groups; track g.key) {
-        <div class="group" [class.nested]="g.inside" [title]="g.archetypeId">
-          <span class="rm">{{ g.rmType }}</span> <strong>{{ g.name }}</strong>
-          @if (g.isRoot) { <span class="muted">{{ t('scenario.templateRoot') }}</span> }
-          @if (g.inside) { <span class="muted">{{ t('scenario.inside', { name: g.inside }) }}</span> }
-        </div>
-        @for (i of g.items; track i.id) {
-          @let o = outcomeOf(i.how);
-          <div class="grid row" [class.selected]="selected === i.id" (click)="select(i.id)">
-            <div class="cell" [attr.data-col]="t('columns.openehr.title')">
-              <div class="cell-head">
-                <mat-icon [class]="'o-' + o" [matTooltip]="t('outcomes.' + o)" [attr.aria-label]="t('outcomes.' + o)" aria-hidden="false">{{ outcomeIcon(o) }}</mat-icon>
-                <span class="label">{{ label(i) }}</span>
-                <app-openehr-info [title]="label(i) + ': ' + t('outcomes.' + o)" [label]="t('scenario.explain', { item: label(i) })"><ng-template><ng-container *ngTemplateOutlet="itemInfo; context: { $implicit: i }"></ng-container></ng-template></app-openehr-info>
-              </div>
-              <div class="value">{{ i.value }}</div>
-              @if (storedKey(i); as key) { <div class="note">{{ t('stored.' + key, { code: i.openehr.localCode }) }}</div> }
-            </div>
-            <div class="cell" [attr.data-col]="t('columns.sct.title')">
-              @for (term of snomedTerms(i); track term.code) {
-                <ng-container *ngTemplateOutlet="concept; context: { $implicit: term }"></ng-container>
-              } @empty {
-                <span class="none" [class.bad]="i.how === 'text'">{{ t('noSnomed.' + noSnomedKey(i)) }}</span>
-              }
-              @if (possibleTerms(i).length) {
-                <div class="could"><span>{{ t('scenario.couldHave') }}</span>
-                  @for (term of possibleTerms(i); track term.code) { <ng-container *ngTemplateOutlet="concept; context: { $implicit: term }"></ng-container> }
-                </div>
-              }
-            </div>
-            <div class="cell" [attr.data-col]="t('columns.fhir.title')">
-              @if (i.fhir) {
-                <div class="value">{{ sent(i) }}</div>
-                <code class="element">{{ i.fhir }}</code>
-                @for (term of fhirTerms(i); track term.system + term.code) { <ng-container *ngTemplateOutlet="concept; context: { $implicit: term }"></ng-container> }
-                @if (i.how === 'text') { <div class="note bad">{{ t(textOnly(i) ? 'scenario.textOnly' : 'scenario.guessed') }}</div> }
-              } @else {
-                <div class="value bad">{{ t('scenario.notSent') }}</div>
-              }
-            </div>
-          </div>
-        }
-      } @empty {
-        <p class="muted">{{ t('scenario.noItems') }}</p>
+      <p class="screen-caption">{{ t('screen.caption') }}</p>
+      @if (template) {
+        <app-openehr-template-form class="screen-form" [template]="template" [composition]="data.openehrJson" [time]="recordTime" [filledOnly]="true"></app-openehr-template-form>
+      } @else {
+        <p class="muted">{{ t('screen.loading') }}</p>
       }
-    } @else {
-      <div class="json-selected">
-        @if (selectedItem; as i) {
-          @let o = outcomeOf(i.how);
-          <mat-icon [class]="'o-' + o">{{ outcomeIcon(o) }}</mat-icon><strong>{{ label(i) }}</strong><span class="muted">{{ t('outcomes.' + o) }}</span>
-          <app-openehr-info [title]="label(i) + ': ' + t('outcomes.' + o)"><ng-template><ng-container *ngTemplateOutlet="itemInfo; context: { $implicit: i }"></ng-container></ng-template></app-openehr-info>
+    </div>
+  </div>
+  } @else if (panel === 'model') {
+  <div class="panel">
+    <app-openehr-explorer [embedded]="true" [templateId]="scenario.templateId"></app-openehr-explorer>
+  </div>
+  } @else {
+  <div class="panel">
+    <div class="tools">
+      <strong>{{ t('scenario.items', { count: scenario.items.length }) }}</strong>
+      @for (o of outcomes; track o.key) {
+        @if (counts[o.key]) {
+          <button type="button" class="chip" [class]="'o-' + o.key" [attr.aria-pressed]="outcome === o.key" [matTooltip]="t('outcomeHints.' + o.key)" (click)="setOutcome(o.key)"><mat-icon>{{ o.icon }}</mat-icon><strong>{{ counts[o.key] }}</strong> {{ t('outcomes.' + o.key) }}</button>
         }
-        <span class="muted">{{ t('scenario.jsonHint') }}</span>
+      }
+      @if (outcome) {
+        <button mat-button type="button" (click)="setOutcome(null)">{{ t('scenario.showAll') }}</button>
+      }
+      <app-openehr-info [title]="t('scenario.legend')"><ng-template>
+        <p>{{ t('scenario.legendIntro') }}</p>
+        <ul class="legend">
+          @for (o of outcomes; track o.key) {
+            <li><mat-icon [class]="'o-' + o.key">{{ o.icon }}</mat-icon><div><strong>{{ t('outcomes.' + o.key) }}</strong><p class="hint">{{ t('outcomeHints.' + o.key) }}</p>@if (o.hows.length > 1) {<ul>@for (how of o.hows; track how) {<li><em>{{ t('howLabels.' + how) }}:</em> {{ t('how.' + how) }}</li>}</ul>}</div></li>
+          }
+        </ul>
+      </ng-template></app-openehr-info>
+      <mat-slide-toggle class="json-toggle" color="accent" [checked]="showJson" (change)="setJson($event.checked)">{{ t('scenario.showJson') }}</mat-slide-toggle>
+    </div>
+    @if (serverUnavailable) {
+      <p class="muted">{{ t('scenario.serverUnavailable') }}</p>
+    }
+
+    <div class="sxs">
+      <div class="grid head">
+        <div class="col-head openehr"><div><strong>{{ t('columns.openehr.title') }}</strong><span>{{ t('columns.openehr.sub') }}</span></div>
+          <app-openehr-info [title]="t('columns.openehr.title')"><ng-template><p>{{ t('columns.openehr.p1') }}</p><p>{{ t('columns.openehr.p2') }}</p><p class="muted">{{ t('columns.openehr.p3', { title: t(sk + '.openehrTitle') }) }}</p></ng-template></app-openehr-info>
+        </div>
+        <div class="col-head sct"><div><strong>{{ t('columns.sct.title') }}</strong><span>{{ t('columns.sct.sub') }}</span></div>
+          <app-openehr-info [title]="t('columns.sct.title')"><ng-template><p>{{ t('columns.sct.p1') }}</p><p>{{ t('columns.sct.p2') }}</p></ng-template></app-openehr-info>
+        </div>
+        <div class="col-head fhir"><div><strong>{{ t('columns.fhir.title') }}</strong><span>{{ t('columns.fhir.sub') }}</span></div>
+          <app-openehr-info [title]="t('columns.fhir.title')"><ng-template><p>{{ t('columns.fhir.p1', { title: t(sk + '.fhirTitle') }) }}</p><p class="muted">{{ t('columns.fhir.p2') }}</p></ng-template></app-openehr-info>
+        </div>
       </div>
-      <div class="grid json">
-        <app-openehr-linked-json label="openEHR JSON" [json]="data.openehrJson" [links]="openehrLinks" [selected]="selected" [fileName]="scenario.id + '-openehr'" (picked)="select($event)"></app-openehr-linked-json>
-        <div class="concepts">
-          @for (c of concepts; track c.system + c.code) {
-            <div class="concept" [class.selected]="isConceptSelected(c)" (click)="select(c.items[0].id)">
-              <ng-container *ngTemplateOutlet="concept; context: { $implicit: c }"></ng-container>
-              <p class="muted">{{ t(c.source === 'possible' ? 'scenario.notUsed' : 'scenario.usedFor', { items: labels(c.items) }) }}</p>
+
+      @if (!showJson) {
+        @for (g of groups; track g.key) {
+          <div class="group" [class.nested]="g.inside" [title]="g.archetypeId">
+            <span class="rm">{{ g.rmType }}</span> <strong>{{ g.name }}</strong>
+            @if (g.isRoot) { <span class="muted">{{ t('scenario.templateRoot') }}</span> }
+            @if (g.inside) { <span class="muted">{{ t('scenario.inside', { name: g.inside }) }}</span> }
+          </div>
+          @for (i of g.items; track i.id) {
+            @let o = outcomeOf(i.how);
+            <div class="grid row" [class.selected]="selected === i.id" (click)="select(i.id)">
+              <div class="cell" [attr.data-col]="t('columns.openehr.title')">
+                <div class="cell-head">
+                  <mat-icon [class]="'o-' + o" [matTooltip]="t('outcomes.' + o) + ': ' + t('outcomeHints.' + o)" [attr.aria-label]="t('outcomes.' + o)" aria-hidden="false">{{ outcomeIcon(o) }}</mat-icon>
+                  <span class="label">{{ label(i) }}</span>
+                  <app-openehr-info [title]="label(i) + ': ' + t('outcomes.' + o)" [label]="t('scenario.explain', { item: label(i) })"><ng-template><ng-container *ngTemplateOutlet="itemInfo; context: { $implicit: i }"></ng-container></ng-template></app-openehr-info>
+                </div>
+                <div class="value">{{ i.value }}</div>
+                @if (storedKey(i); as key) {
+                  @if (key === 'localCode') {
+                    <div class="note">{{ t('stored.localCodeShort') }} <span class="local" [matTooltip]="t('stored.localCodeHint')">{{ i.openehr.localCode }}</span></div>
+                  } @else {
+                    <div class="note">{{ t('stored.' + key) }}</div>
+                  }
+                }
+              </div>
+              <div class="cell" [attr.data-col]="t('columns.sct.title')">
+                @for (term of snomedTerms(i); track term.code) {
+                  <ng-container *ngTemplateOutlet="concept; context: { $implicit: term, origin: true }"></ng-container>
+                } @empty {
+                  <span class="none" [class.bad]="i.how === 'text'">{{ t('noSnomed.' + noSnomedKey(i)) }}</span>
+                }
+                @if (possibleTerms(i).length) {
+                  <div class="could"><span>{{ t('scenario.couldHave') }}</span>
+                    @for (term of possibleTerms(i); track term.code) { <ng-container *ngTemplateOutlet="concept; context: { $implicit: term }"></ng-container> }
+                  </div>
+                }
+              </div>
+              <div class="cell" [attr.data-col]="t('columns.fhir.title')">
+                @if (i.fhir) {
+                  <div class="value">{{ sent(i) }}</div>
+                  <code class="element">{{ i.fhir }}</code>
+                  @for (term of fhirTerms(i); track term.system + term.code) { <ng-container *ngTemplateOutlet="concept; context: { $implicit: term }"></ng-container> }
+                  @if (i.how === 'text') { <div class="note bad">{{ t(textOnly(i) ? 'scenario.textOnly' : 'scenario.guessed') }}</div> }
+                } @else {
+                  <div class="value bad">{{ t('scenario.notSent') }}</div>
+                }
+              </div>
             </div>
           }
+        } @empty {
+          <p class="muted">{{ t('scenario.noItems') }}</p>
+        }
+      } @else {
+        <div class="json-selected">
+          @if (selectedItem; as i) {
+            @let o = outcomeOf(i.how);
+            <mat-icon [class]="'o-' + o">{{ outcomeIcon(o) }}</mat-icon><strong>{{ label(i) }}</strong><span class="muted">{{ t('outcomes.' + o) }}</span>
+            <app-openehr-info [title]="label(i) + ': ' + t('outcomes.' + o)"><ng-template><ng-container *ngTemplateOutlet="itemInfo; context: { $implicit: i }"></ng-container></ng-template></app-openehr-info>
+          }
+          <span class="muted">{{ t('scenario.jsonHint') }}</span>
         </div>
-        <app-openehr-linked-json label="FHIR JSON" [json]="data.fhirJson" [links]="fhirLinks" [selected]="selected" [fileName]="scenario.id + '-fhir'" (picked)="select($event)"></app-openehr-linked-json>
-      </div>
-    }
+        <div class="grid json">
+          <app-openehr-linked-json label="openEHR JSON" [json]="data.openehrJson" [links]="openehrLinks" [selected]="selected" [fileName]="scenario.id + '-openehr'" (picked)="select($event)"></app-openehr-linked-json>
+          <div class="concepts">
+            @for (c of concepts; track c.system + c.code) {
+              <div class="concept" [class.selected]="isConceptSelected(c)" (click)="select(c.items[0].id)">
+                <ng-container *ngTemplateOutlet="concept; context: { $implicit: c }"></ng-container>
+                <p class="muted">{{ t(c.source === 'possible' ? 'scenario.notUsed' : 'scenario.usedFor', { items: labels(c.items) }) }}</p>
+              </div>
+            }
+          </div>
+          <app-openehr-linked-json label="FHIR JSON" [json]="data.fhirJson" [links]="fhirLinks" [selected]="selected" [fileName]="scenario.id + '-fhir'" (picked)="select($event)"></app-openehr-linked-json>
+        </div>
+      }
+    </div>
   </div>
+  }
 
-  <h2 class="section-title"><mat-icon>lightbulb</mat-icon>{{ t('scenario.takeaways') }}</h2>
-  <ul class="points">
-    @for (n of pointNumbers; track n) { <li>{{ t(sk + '.points.p' + n) }}</li> }
-  </ul>
 
   <h2 class="section-title"><mat-icon>menu_book</mat-icon>{{ t('scenario.sources') }}</h2>
   <ul class="sources">
@@ -136,14 +180,18 @@
   </ul>
 
   <!-- A code, with its live status for SNOMED CT -->
-  <ng-template #concept let-term>
+  <ng-template #concept let-term let-origin="origin">
     <span class="concept-line">
-      <span class="pill" [class]="familyClass(term.system)">{{ familyShort(term.system) }}
+      @let sct = term.system === 'SNOMED CT';
+      <span class="pill" [class]="familyClass(term.system)" [attr.title]="sct ? 'SNOMED CT' : null">{{ sct ? 'SCT:' : familyShort(term.system) }}
         @if (codeUrl(term.system, term.code); as url) { <a [href]="url" target="_blank" rel="noopener noreferrer" (click)="$event.stopPropagation()">{{ term.code }}</a> } @else { {{ term.code }} }
       </span>
-      {{ term.display }}
+      @if (sct) { |{{ term.display }}| } @else { {{ term.display }} }
       @if (term.system === 'SNOMED CT' && statuses?.get(term.code); as status) {
         <span class="status" [class.inactive]="!status.active" [matTooltip]="t('scenario.statusHint')">{{ t(status.active ? 'scenario.active' : 'scenario.inactive') }}</span>
+      }
+      @if (origin && originKey(term); as key) {
+        <span [class]="'origin ' + key" [matTooltip]="t('termOrigin.' + key + 'Hint')">{{ t('termOrigin.' + key) }}</span>
       }
     </span>
   </ng-template>
