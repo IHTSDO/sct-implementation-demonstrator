@@ -2,33 +2,37 @@
   @if (binding.title) {
     <mat-label>{{ binding.title }}</mat-label>
   }
-  <input #inputElement type="text" placeholder="{{ formControl.value?.display || binding.title || 'Search...' }}" matInput [formControl]="formControl" [matAutocomplete]="auto" [readonly]="readonly" (blur)="onBlur()" (focus)="onFocus()">
+  <input #inputElement type="text" placeholder="{{ formControl.value?.display || binding.title || 'Search...' }}" matInput [formControl]="formControl" [matAutocomplete]="auto" [readonly]="readonly" [errorStateMatcher]="errorStateMatcher" (input)="onUserInput(inputElement.value)" (blur)="onBlur(auto.isOpen)" (focus)="onFocus()">
   <!-- [value]="(formControl.value?.display) ? formControl.value.display : ''"> -->
   @if (selectedConcept?.code) {
     <mat-hint>SNOMED CT: {{ selectedConcept.code }}</mat-hint>
   }
-  @if (!selectedConcept?.code && !errorState) {
+  @if (!selectedConcept?.code && !showError) {
     <mat-hint><span [innerHTML]="binding.note"></span></mat-hint>
   }
   @if (formControl.value && !readonly) {
-    <button matSuffix mat-icon-button aria-label="Clear" (click)="clearInput()">
+    <button type="button" matSuffix mat-icon-button aria-label="Clear selection" (click)="clearInput()">
       <mat-icon>close</mat-icon>
     </button>
   }
-  @if (errorState) {
+  @if (showError) {
     <mat-error>
-      @if (hasRequiredError()) {
+      @if (invalidText) {
+        Select a concept from the list
+      } @else if (hasRequiredError()) {
         {{ binding.title || 'This field' }} is required
       } @else {
         Please select a valid value
       }
     </mat-error>
   }
-  <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete" (optionSelected)="change($event)">
-    @if (loading) {
-    <mat-option disabled class="loading">
-        <mat-spinner [diameter]="compact ? 24 : 35"></mat-spinner>
+  <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete" (optionSelected)="change($event)" (closed)="onPanelClosed()">
+    @if (searchState === 'loading') {
+      <mat-option disabled class="loading">
+        <mat-spinner [diameter]="compact ? 24 : 35" aria-label="Searching"></mat-spinner>
       </mat-option>
+    } @else if (searchState === 'empty' || searchState === 'error') {
+      <mat-option disabled class="search-message">{{ searchStatusMessage }}</mat-option>
     }
     @for (concept of autoFilter | async; track concept.code) {
       <mat-option [value]="concept">
@@ -37,3 +41,4 @@
     }
   </mat-autocomplete>
 </mat-form-field>
+<span class="search-status" role="status">{{ searchStatusMessage }}</span>

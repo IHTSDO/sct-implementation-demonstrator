@@ -303,7 +303,8 @@ export class ClinicalEntryComponent implements AfterViewInit, OnDestroy {
   }
 
   updateConcept(event: any) {
-    this.selectedConcept = event;
+    // A cleared or edited field emits an empty concept, which must not be saved as a selection.
+    this.selectedConcept = event?.code ? event : null;
     if (this.hasBodySite) {
       const source = toLinkedConcept(event);
       if (source?.code !== this.bodySiteSource?.code) {

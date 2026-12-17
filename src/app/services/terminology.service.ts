@@ -531,14 +531,15 @@ export class TerminologyService {
       );
   }
 
-  expandValueSet(ecl: string, terms: string, offset?: number, count?:number): Observable<any> {
+  /** With `silent`, errors propagate to the caller instead of showing the global snackbar. */
+  expandValueSet(ecl: string, terms: string, offset?: number, count?:number, silent = false): Observable<any> {
     let requestUrl = this.getValueSetExpansionUrl(ecl, terms, offset, count);
     const headers = new HttpHeaders({
       'Accept-Language': this.getComputedLanguageContext()
     });
     return this.http.get<any>(requestUrl, { headers })
       .pipe(
-        catchError(this.handleError<any>('expandValueSet', {}))
+        catchError(silent ? (err) => throwError(() => err) : this.handleError<any>('expandValueSet', {}))
       );
   }
 
@@ -913,8 +914,9 @@ export class TerminologyService {
 
   /**
    * Expands a FHIR ValueSet by canonical `url=` (no ECL). Defaults to this app terminology base when omitted.
+   * With `silent`, errors propagate to the caller instead of showing the global snackbar.
    */
-  expandValueSetByUrl(valuesetUrl: string, fhirBase?: string, filter?: string, offset?: number, count?: number): Observable<any> {
+  expandValueSetByUrl(valuesetUrl: string, fhirBase?: string, filter?: string, offset?: number, count?: number, silent = false): Observable<any> {
     if (!offset) offset = 0;
     if (!count) count = 1000;
     if (!fhirBase) fhirBase = this.snowstormFhirBase || 'https://tx.fhir.org/r4';
@@ -933,12 +935,13 @@ export class TerminologyService {
     });
 
     return this.http.get<any>(requestUrl, { headers }).pipe(
-      catchError(this.handleError<any>('expandValueSetByUrl', {}))
+      catchError(silent ? (err) => throwError(() => err) : this.handleError<any>('expandValueSetByUrl', {}))
     );
   }
 
   /**
    * Expands answer options for a sandbox binding (ECL-backed or canonical ValueSet URL).
+   * With `silent`, errors propagate to the caller instead of showing the global snackbar.
    */
   expandBindingAnswerValueSet(
     binding: { ecl?: string; valueSetUrl?: string },
@@ -947,7 +950,8 @@ export class TerminologyService {
     count?: number,
     terminologyServer?: string,
     editionUri?: string,
-    useExpansionCache?: boolean
+    useExpansionCache?: boolean,
+    silent = false
   ): Observable<any> {
     if (!offset) offset = 0;
     if (!count) count = 20;
@@ -957,7 +961,7 @@ export class TerminologyService {
       if (!fhirBase) {
         return of({});
       }
-      return this.expandValueSetByUrl(vsUrl, fhirBase, filter, offset, count);
+      return this.expandValueSetByUrl(vsUrl, fhirBase, filter, offset, count, silent);
     }
     const ecl = binding?.ecl ?? '';
     if (!ecl) {
@@ -965,19 +969,13 @@ export class TerminologyService {
     }
     const terms = typeof filter === 'string' ? filter : '';
     if (terminologyServer || editionUri) {
-      return this.expandValueSetFromServer(
-        terminologyServer || '',
-        editionUri || '',
-        ecl,
-        terms,
-        offset,
-        count
-      );
+      const args = [terminologyServer || '', editionUri || '', ecl, terms, offset, count] as const;
+      return silent ? this.expandValueSetFromServerRaw(...args) : this.expandValueSetFromServer(...args);
     }
     if (useExpansionCache && !terms && offset === 0) {
       return this.expandValueSetUsingCache(ecl, terms, offset, count);
     }
-    return this.expandValueSet(ecl, terms, offset, count);
+    return this.expandValueSet(ecl, terms, offset, count, silent);
   }
 
   /**

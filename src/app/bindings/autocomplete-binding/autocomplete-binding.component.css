@@ -57,3 +57,18 @@ mat-hint {
 .compact-field mat-hint {
     font-size: 11px;
 }
+
+/* Read by screen readers only. */
+:host {
+    position: relative;
+}
+
+.search-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

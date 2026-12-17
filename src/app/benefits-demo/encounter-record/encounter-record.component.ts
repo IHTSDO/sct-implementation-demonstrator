@@ -577,7 +577,7 @@ export class EncounterRecordComponent implements OnInit, OnDestroy, OnChanges {
   }
 
   onReasonForEncounterSelected(concept: any): void {
-    this.currentReasonForEncounter = concept;
+    this.currentReasonForEncounter = concept?.code ? concept : null;
   }
 
   addReasonForEncounter(): void {
@@ -592,7 +592,7 @@ export class EncounterRecordComponent implements OnInit, OnDestroy, OnChanges {
   }
 
   onDiagnosisSelected(concept: any): void {
-    this.currentDiagnosis = concept;
+    this.currentDiagnosis = concept?.code ? concept : null;
   }
 
   addDiagnosis(): void {
@@ -611,7 +611,7 @@ export class EncounterRecordComponent implements OnInit, OnDestroy, OnChanges {
   }
 
   onProcedureSelected(concept: any): void {
-    this.currentProcedure = concept;
+    this.currentProcedure = concept?.code ? concept : null;
     this.checkLateralityEligibility(concept);
   }
 

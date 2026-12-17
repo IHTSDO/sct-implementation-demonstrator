@@ -231,6 +231,12 @@ export class AllergiesAllergyListComponent  implements OnInit {
       this.outputAllergy.code.coding = [substance];
     }
     this.outputAllergy.reaction[0].substance[0].coding = [substance];
+    if (!substance.code) {
+      // The field was cleared or edited: there are no categories to look up.
+      this.selectedIntoleranceCategoriesControl.setValue([]);
+      this.updateAllergyStr();
+      return;
+    }
     const categories = await this.getSubstanceCategories(substance);
     // Note: (255620007 |Food (substance)| OR 115668003 |Biological substance (substance)| OR 410942007 |Drug or medicament (substance)|)
     categories?.expansion?.contains?.forEach( (element: any) => {
@@ -262,6 +268,12 @@ export class AllergiesAllergyListComponent  implements OnInit {
       this.selectedCode = code;
       if (this.recordPropensity) {
         this.outputAllergy.code.coding = [code];
+      }
+      if (!code.code) {
+        // The field was cleared or edited: there is no concept to look up.
+        this.refinedSubstanceBinding.ecl = '<<105590001 | Substance (substance) |';
+        this.updateAllergyStr();
+        return;
       }
       let resType: any = await this.getTypes(code);
       if (resType.expansion?.contains) {

@@ -29,7 +29,7 @@ export class AllergiesProblemListComponent {
   constructor(private terminologyService: TerminologyService) { }
 
   async updateProblem(event: any) {
-    this.selectedProblemSct = event;
+    this.selectedProblemSct = event?.code ? event : null;
   }
 
   async addProblem(problem?: any) {

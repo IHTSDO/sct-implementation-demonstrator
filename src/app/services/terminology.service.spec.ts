@@ -432,3 +432,41 @@ describe('TerminologyService expandValueSetFromServer ECL', () => {
     expect(results[1].get('33586001').active).toBeTrue();
   });
 });
+
+describe('TerminologyService expandBindingAnswerValueSet errors', () => {
+  let service: TerminologyService;
+  let httpMock: HttpTestingController;
+  let snackBar: jasmine.SpyObj<MatSnackBar>;
+
+  beforeEach(() => {
+    snackBar = jasmine.createSpyObj('MatSnackBar', ['open', 'openFromComponent']);
+    TestBed.configureTestingModule({
+      imports: [HttpClientTestingModule],
+      providers: [TerminologyService, { provide: MatSnackBar, useValue: snackBar }],
+    });
+    service = TestBed.inject(TerminologyService);
+    httpMock = TestBed.inject(HttpTestingController);
+    httpMock.expectOne('assets/language/national-language-metadata.json').flush({ editions: [] });
+    service.snowstormFhirBase = 'https://example.org/fhir';
+  });
+
+  const targets: Array<[string, any, string | undefined]> = [
+    ['ECL', { ecl: '<< 404684003' }, undefined],
+    ['ECL on another server', { ecl: '<< 404684003' }, 'https://other.example.org/fhir'],
+    ['ValueSet URL', { valueSetUrl: 'http://example.org/vs' }, undefined],
+  ];
+  targets.forEach(([name, binding, server]) => {
+    [true, false].forEach((silent) => {
+      it(`${silent ? 'propagates' : 'reports and absorbs'} the error (${name}, silent=${silent})`, () => {
+        const next = jasmine.createSpy('next');
+        const error = jasmine.createSpy('error');
+        service.expandBindingAnswerValueSet(binding, 'asth', 0, 20, server, undefined, false, silent).subscribe({ next, error });
+        httpMock.expectOne((req) => req.url.includes('/ValueSet/$expand')).flush('', { status: 503, statusText: 'Unavailable' });
+
+        expect(error).toHaveBeenCalledTimes(silent ? 1 : 0);
+        expect(next).toHaveBeenCalledTimes(silent ? 0 : 1);
+        expect(snackBar.openFromComponent).toHaveBeenCalledTimes(silent ? 0 : 1);
+      });
+    });
+  });
+});

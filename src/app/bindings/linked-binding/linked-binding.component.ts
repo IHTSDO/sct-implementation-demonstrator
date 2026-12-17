@@ -100,7 +100,7 @@ export class LinkedBindingComponent implements OnInit, OnChanges, OnDestroy {
   onSelection(value: any): void {
     // The range autocomplete picks one concept; keep the multiple-select answer shape.
     if (this.state.fromRange && this.binding?.type === 'Select (Multiple)') {
-      this.selectionChange.emit(value ? [value] : []);
+      this.selectionChange.emit(value?.code ? [value] : []);
       return;
     }
     this.selectionChange.emit(value);
