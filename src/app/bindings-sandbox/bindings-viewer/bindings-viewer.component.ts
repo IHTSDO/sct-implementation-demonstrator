@@ -3,6 +3,11 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { SnackAlertComponent } from 'src/app/alerts/snack-alert';
 import { LinkedConcept, isLinkedBinding, toLinkedConcept } from 'src/app/bindings/linked-binding/linked-binding.utils';
 import { CalculatedExpression } from 'src/app/bindings/calculated-binding/calculated-expression';
+import { groupCellKey, rowKey } from 'src/app/bindings/sdc/sdc-keys';
+import { SdcToolkit, loadSdcToolkit } from 'src/app/bindings/sdc/sdc-loader';
+
+/** Demo subject for the generated QuestionnaireResponse and the resources extracted from it. */
+const DEMO_SUBJECT = { reference: 'Patient/123' };
 
 @Component({
     selector: 'app-bindings-viewer',
@@ -18,7 +23,7 @@ export class BindingsViewerComponent implements OnInit, OnChanges {
   @Input() editionUri?: string;
   /** Optional FHIR base URL for all bindings; defaults to the site-wide terminology server. */
   @Input() terminologyServer?: string;
-  /** Emits the FHIR response Bundle each time it is rebuilt. */
+  /** Emits the extracted FHIR transaction Bundle each time it is rebuilt. */
   @Output() responseBundleChange = new EventEmitter<any>();
 
   output: any = {};
@@ -26,6 +31,11 @@ export class BindingsViewerComponent implements OnInit, OnChanges {
 
   response: any = {};
   responseStr: string = '{}';
+  /** SDC Questionnaire for the spec, with the extraction extensions declared in the spec. */
+  questionnaire: any = {};
+  /** QuestionnaireResponse for the values entered so far. */
+  questionnaireResponse: any = {};
+  /** Transaction Bundle extracted (SDC $extract) from the QuestionnaireResponse. */
   responseBundle: any = {};
   responseBundleStr: string = '{}';
 
@@ -35,12 +45,17 @@ export class BindingsViewerComponent implements OnInit, OnChanges {
   /** Parsed SDC calculatedExpression (or parse error) per Calculated binding. */
   private calculations = new Map<any, { expression?: CalculatedExpression; error?: string }>();
 
+  /** SDC export/extraction code, loaded on demand; set once the Questionnaire is built. */
+  private sdc?: SdcToolkit;
+
   constructor(private _snackBar: MatSnackBar) { } 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['spec']) {
       this.sourceValues = {};
       this.spec?.bindings?.forEach((binding: any) => {
-        binding.count = binding.count ?? 1;
+        // A new viewer starts with the spec's own row count, even if the spec object was reused.
+        binding.initialCount ??= binding.count ?? 1;
+        binding.count = binding.initialCount;
         binding.type = this.normalizeBindingType(binding.type);
         // Group children render once per group row; they are not repeatable on their own.
         (binding.bindings ?? []).forEach((child: any) => {
@@ -49,6 +64,20 @@ export class BindingsViewerComponent implements OnInit, OnChanges {
         });
       });
       this.compileCalculations();
+    }
+    // After type normalization, which the Questionnaire builder relies on.
+    if (changes['spec'] || changes['terminologyServer']) {
+      const spec = this.spec;
+      loadSdcToolkit().then(sdc => {
+        if (spec !== this.spec) {
+          return;
+        }
+        this.sdc = sdc;
+        this.questionnaire = spec ? sdc.buildQuestionnaire(spec, { terminologyServer: this.terminologyServer }) : {};
+        if (Object.keys(this.output).length) {
+          this.refreshResponseBundle();
+        }
+      });
     }
   }
 
@@ -108,6 +137,15 @@ export class BindingsViewerComponent implements OnInit, OnChanges {
   }
 
   removeRow(binding: any) {
+    if (!binding.bindings?.length) {
+      // Drop the value captured in the row being removed.
+      const key = this.rowKey(binding, binding.count - 1);
+      if (this.output[key]) {
+        delete this.output[key];
+        this.outputStr = JSON.stringify(this.output, null, 2);
+        this.refreshResponse();
+      }
+    }
     if (binding.bindings?.length) {
       // Drop the values captured in the Group row being removed.
       const prefix = `${binding.title} [${binding.count}] / `;
@@ -131,7 +169,12 @@ export class BindingsViewerComponent implements OnInit, OnChanges {
 
   /** Output key for a child field in a given row of a Group binding. */
   groupKey(group: any, row: number, child: any): string {
-    return `${group.title} [${row + 1}] / ${child.title}`;
+    return groupCellKey(group.title, row, child.title);
+  }
+
+  /** Output key for a row of a repeatable field: the title, then `Title [n]` from the second row. */
+  rowKey(binding: any, row: number): string {
+    return rowKey(binding.title, row);
   }
 
   /** Whether the info menu has anything to show for this binding (or, for a Group, its children). */
@@ -250,84 +293,17 @@ export class BindingsViewerComponent implements OnInit, OnChanges {
     this.refreshResponseBundle();
   }
 
+  /** Rebuild the QuestionnaireResponse and extract the FHIR resources from it (SDC $extract). */
   refreshResponseBundle() {
-    this.responseBundle = {
-      "resourceType": "Bundle",
-      "type": "collection",
-      "entry": []
-    };
-    for (let [key, valuet] of Object.entries(this.response)) {
-      let value = valuet as any;
-      // Using optional chaining to safely access nested properties
-      const code = value.code ? {
-        "coding": [{
-          "system": 'http://snomed.info/sct',
-          "code": value.code.code,
-          "display": value.code.display
-        }]
-      } : undefined;
-      const valueCodeableConcept = value.value?.code ? {
-        "coding": [{
-          "system": 'http://snomed.info/sct',
-          "code": value.value.code,
-          "display": value.value.display
-        }]
-      } : undefined;
-      const unit = value.unit ? {
-        "coding": [{
-          "system": 'http://snomed.info/sct',
-          "code": value.unit.code,
-          "display": value.unit.display
-        }]
-      } : undefined;
-
-      let observation: any = {
-        "resourceType": "Observation",
-        "status": "final",
-        "category": [{
-          "coding": [{
-            "system": "http://terminology.hl7.org/CodeSystem/observation-category",
-            "code": "survey",
-            "display": "Survey"
-          }]
-        }],
-        "subject": {
-          "reference": "Patient/123"
-        },
-      };
-
-      if (code) {
-        observation['code'] = code;
-      } else {
-        observation['code'] = {
-          "coding": [{
-            "system": "http://snomed.info/sct",
-            "code": "363788007",
-            "display": "Clinical history/examination observable (observable entity)"
-          }]
-        };
-      }
-      if (valueCodeableConcept) {
-        observation['valueCodeableConcept'] = valueCodeableConcept;
-      }
-      // if value si string populate valueString
-      if (value.value && typeof value.value === 'string') {
-        observation['valueString'] = value.value;
-      }
-      if (unit) {
-        observation['valueQuantity'] = {
-          "value": value.value,
-          "unit": unit.coding[0].display,
-          "system": unit.coding[0].system,
-          "code": unit.coding[0].code
-        };
-      }
-  
-      // Check if 'code' is not undefined before pushing to the entry array
-      if (observation.valueCodeableConcept || observation.valueString || observation.valueQuantity) {
-        this.responseBundle.entry.push(observation);
-      }
+    const sdc = this.sdc;
+    if (!sdc) {
+      return; // Rebuilt as soon as the toolkit has loaded.
     }
+    this.questionnaireResponse = sdc.buildQuestionnaireResponse(this.spec, this.output, {
+      questionnaireUrl: this.questionnaire?.url,
+      subject: DEMO_SUBJECT
+    });
+    this.responseBundle = sdc.extractBundle(this.questionnaire, this.questionnaireResponse);
     this.responseBundleStr = JSON.stringify(this.responseBundle, null, 2);
     this.responseBundleChange.emit(this.responseBundle);
   }

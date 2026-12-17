@@ -9,6 +9,7 @@ import { saveAs } from 'file-saver';
 import { EclBuilderDialogService } from '../bindings/ecl-builder/ecl-builder-dialog.service';
 import { TerminologyService, ValueSetSummary } from '../services/terminology.service';
 import { BindingsDataDialogComponent } from './bindings-data-dialog/bindings-data-dialog.component';
+import { loadSdcToolkit } from '../bindings/sdc/sdc-loader';
 import {
   LINKED_SOURCE_PLACEHOLDER,
   LINKED_TARGET_TYPES,
@@ -545,9 +546,9 @@ export class BindingsSandboxComponent implements OnInit, OnDestroy {
     }
   }
 
-  openDataDialog(): void {
+  async openDataDialog(): Promise<void> {
     this.refreshResponse();
-    this.refreshFhirQuestionnaire();
+    await this.refreshFhirQuestionnaire();
 
     const isMobile = this.isMobileViewport;
     this.dialog.open(BindingsDataDialogComponent, {
@@ -739,219 +740,11 @@ export class BindingsSandboxComponent implements OnInit, OnDestroy {
     }, 100);
   }
 
-  refreshFhirQuestionnaire() {
-    this.fhirQuestionnaire = {
-      resourceType: 'Questionnaire',
-      title: this.formTitle,
-      status: 'draft',
-      item: []
-    };
-
-    this.bindings.forEach((binding, index) => {
-      const item = this.createItemForBinding(binding, index);
-      if (item) {
-        this.fhirQuestionnaire.item.push(item);
-      }
-    });
-
+  /** SDC Questionnaire built by the shared exporter, the same one the bindings viewer uses. */
+  async refreshFhirQuestionnaire(): Promise<void> {
+    const sdc = await loadSdcToolkit();
+    this.fhirQuestionnaire = sdc.buildQuestionnaire({ title: this.formTitle, bindings: this.bindings });
     this.fhirQuestionnaireStr = JSON.stringify(this.fhirQuestionnaire, null, 2);
-  }
-
-  createItemForBinding(binding: any, index: number, linkIdPrefix = '') {
-    const baseItem: any = this.initializeBaseItem(binding, index, linkIdPrefix);
-    baseItem.extension = [];
-
-    if (binding.type === 'Group') {
-      // Repeating row of fields: SDC grid table (gtable), one group instance per row.
-      baseItem.extension.push(this.getItemControlExtension('gtable', 'Group table'));
-      if (binding.repeatable) {
-        baseItem.repeats = true;
-      }
-      baseItem.item = (binding.bindings ?? [])
-        .map((child: any, childIndex: number) => this.createItemForBinding(child, childIndex, `${baseItem.linkId}.`))
-        .filter((child: any) => !!child);
-      return baseItem;
-    }
-
-    if (['Select (Single)', 'Select (Multiple)', 'Options', 'Autocomplete', 'Multi-prefix search select'].includes(binding.type)) {
-      baseItem.extension = this.getExtensionForSelectableTypes();
-      if (isLinkedBinding(binding)) {
-        this.addLinkedAnswerExpression(baseItem, binding);
-      } else {
-        baseItem.answerValueSet = this.getAnswerValueSet(binding);
-      }
-    }
-
-    if (binding.type === 'Autocomplete') {
-      baseItem.extension.push(this.getAutocompleteExtension());
-    }
-
-    if (binding.type === 'Select (Multiple)' || binding.repeatable) {
-      baseItem.repeats = true;
-    }
-
-    if (binding.type === 'Calculated') {
-      this.addCalculatedExpression(baseItem, binding);
-    }
-
-    if ((binding.type === 'Decimal' || binding.type === 'Calculated') && binding.unit) {
-      baseItem.extension.push({
-        url: 'http://hl7.org/fhir/StructureDefinition/questionnaire-unit',
-        valueCoding: {
-          system: binding.unit.system ?? 'http://snomed.info/sct',
-          code: binding.unit.code,
-          display: binding.unit.display
-        }
-      });
-    }
-
-    return baseItem;
-  }
-
-  initializeBaseItem(binding: any, index: number, linkIdPrefix = '') {
-    const item: any = {
-      linkId: `${linkIdPrefix}${index + 1}`,
-      text: binding.title,
-      type: this.getQuestionnaireItemType(binding.type)
-    };
-
-    if (binding.code) {
-      item.code = [{
-        system: 'http://snomed.info/sct',
-        code: binding.code.code,
-        display: binding.code.display
-      }];
-    }
-
-    return item;
-  }
-
-  getQuestionnaireItemType(type: any) {
-    switch (type) {
-      case 'Section header':
-        return 'display';
-      case 'Select (Single)':
-      case 'Select (Multiple)':
-      case 'Options':
-      case 'Checkbox multiple':
-      case 'Autocomplete':
-      case 'Multi-prefix search select':
-        return 'choice';
-      case 'Text box':
-        return 'text';
-      case 'Integer':
-        return 'integer';
-      case 'Decimal':
-      case 'Calculated':
-        return 'decimal';
-      case 'Group':
-        return 'group';
-      default:
-        console.warn(`Unhandled binding type: ${type}`);
-        return null;
-    }
-  }
-
-  getExtensionForSelectableTypes() {
-    return [{
-      url: 'http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-preferredTerminologyServer',
-      valueUrl: 'https://snomedbrowser.org/fhir'
-    }];
-  }
-
-  getItemControlExtension(code: string, display: string) {
-    return {
-      url: 'http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl',
-      valueCodeableConcept: {
-        coding: [{
-          system: 'http://hl7.org/fhir/questionnaire-item-control',
-          code,
-          display
-        }]
-      }
-    };
-  }
-
-  getAutocompleteExtension() {
-    return {
-      url: 'http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl',
-      valueCodeableConcept: {
-        coding: [{
-          system: 'http://hl7.org/fhir/questionnaire-item-control',
-          code: 'autocomplete',
-          display: 'Auto-complete'
-        }]
-      }
-    };
-  }
-
-  /**
-   * SDC calculated item: one `variable` per referenced field (its answer value, by linkId) and the
-   * spec's FHIRPath `calculatedExpression` unchanged. The item is read-only.
-   */
-  addCalculatedExpression(item: any, binding: any): void {
-    const expression: string = binding.calculatedExpression ?? '';
-    item.readOnly = true;
-    const names = new Set<string>();
-    for (const match of expression.matchAll(/%([A-Za-z_][A-Za-z0-9_]*)/g)) {
-      names.add(match[1]);
-    }
-    names.forEach((name) => {
-      const sourceIndex = this.bindings.findIndex((b) => b.id === name);
-      if (sourceIndex < 0) {
-        return;
-      }
-      item.extension.push({
-        url: 'http://hl7.org/fhir/StructureDefinition/variable',
-        valueExpression: {
-          name,
-          language: 'text/fhirpath',
-          expression: `%resource.repeat(item).where(linkId='${sourceIndex + 1}').answer.value`
-        }
-      });
-    });
-    item.extension.push({
-      url: 'http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-calculatedExpression',
-      valueExpression: {
-        description: binding.title,
-        language: 'text/fhirpath',
-        expression
-      }
-    });
-  }
-
-  /**
-   * SDC answerExpression (x-fhir-query) that expands the linked ECL with the source
-   * item's answer embedded, plus enableWhen so the item opens once the source is answered.
-   */
-  addLinkedAnswerExpression(item: any, binding: any): void {
-    const sourceIndex = this.bindings.findIndex((b) => b.id === binding.linkedFrom);
-    if (sourceIndex < 0) {
-      return;
-    }
-    const sourceLinkId = (sourceIndex + 1).toString();
-    const sourceCode = `{{%resource.repeat(item).where(linkId='${sourceLinkId}').answer.value.code}}`;
-    const ecl = this.terminologyService
-      .stripEclTermAnnotations(binding.eclTemplate)
-      .split(LINKED_SOURCE_PLACEHOLDER)
-      .map((part: string) => encodeURIComponent(part))
-      .join(sourceCode);
-    item.extension.push({
-      url: 'http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-answerExpression',
-      valueExpression: {
-        language: 'application/x-fhir-query',
-        expression: `ValueSet/$expand?url=http://snomed.info/sct/900000000000207008?fhir_vs=ecl%2F${ecl}`,
-      },
-    });
-    item.enableWhen = [{ question: sourceLinkId, operator: 'exists', answerBoolean: true }];
-  }
-
-  getAnswerValueSet(binding: any) {
-    const vs = binding?.valueSetUrl?.trim();
-    if (vs) {
-      return vs;
-    }
-    return `http://snomed.info/sct/900000000000207008?fhir_vs=ecl%2F${encodeURIComponent(binding.ecl)}`;
   }
 
   async getAnswerExpansionPreview(

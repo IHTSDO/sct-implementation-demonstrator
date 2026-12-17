@@ -1,5 +1,8 @@
 {
   "title": "Nutrition Assessment",
+  "extract": {
+    "observation": true
+  },
   "bindings": [
     {
       "title": "Food/Nutrition-Related History",
@@ -110,7 +113,8 @@
           "type": "Select (Single)",
           "ecl": "<< 248365001 |Circumference measure (observable entity)| OR << 363810004 |Body composition measure (observable entity)| OR << 248367009 |Waist/hip ratio (observable entity)| OR << 1251557006 |Waist to height ratio (observable entity)| OR << 60621009 |Body mass index (observable entity)| OR << 446974000 |BMI (body mass index) centile (observable entity)| OR < 363804004 |Body weight characteristic (observable entity)| OR < 271603002 |Height / growth measure (observable entity)|",
           "value": null,
-          "note": null
+          "note": null,
+          "definition": "Observation.code"
         },
         {
           "title": "Value",
@@ -118,7 +122,8 @@
           "type": "Decimal",
           "ecl": null,
           "value": null,
-          "note": null
+          "note": null,
+          "definition": "Observation.valueQuantity.value"
         },
         {
           "title": "Unit",
@@ -127,9 +132,27 @@
           "ecl": "258672001 |centimeter| OR 258673006 |millimeter| OR 258683005 |kilogram| OR 118582008 |percent|",
           "value": null,
           "note": null,
-          "flex": "0 0 160px"
+          "flex": "0 0 160px",
+          "definition": "Observation.valueQuantity"
         }
-      ]
+      ],
+      "extract": {
+        "resource": "Observation",
+        "fixedValues": [
+          {
+            "path": "Observation.status",
+            "valueCode": "final"
+          },
+          {
+            "path": "Observation.subject",
+            "expression": "%resource.subject"
+          },
+          {
+            "path": "Observation.effectiveDateTime",
+            "expression": "%resource.authored"
+          }
+        ]
+      }
     },
     {
       "title": "Lab results interpretation",

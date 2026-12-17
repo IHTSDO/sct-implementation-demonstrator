@@ -1,21 +1,41 @@
 <div class="fhir-dialog">
   <h2 mat-dialog-title class="dialog-title">
-    FHIR Bundle
-    <span class="entry-count">{{ data.entryCount }} Observation{{ data.entryCount === 1 ? '' : 's' }}</span>
+    FHIR data
+    <span class="entry-count">{{ data.summary }}</span>
   </h2>
 
   <mat-dialog-content class="dialog-content">
-    <div class="output-wrapper">
-      <div class="json-actions">
-        <button mat-icon-button (click)="download()" matTooltip="Download">
-          <mat-icon fontIcon="cloud_download"></mat-icon>
-        </button>
-        <button mat-icon-button (click)="copy()" matTooltip="Copy">
-          <mat-icon fontIcon="content_copy"></mat-icon>
-        </button>
-      </div>
-      <pre highlight-js [options]="{}" [lang]="'json'" class="fhir-output" [textContent]="data.jsonString"></pre>
-    </div>
+    <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start" class="fhir-tabs" animationDuration="0ms">
+      @for (tab of data.tabs; track tab.label; let t = $index) {
+        <mat-tab [label]="tab.label">
+          <div class="tab-body">
+            <div class="tab-header">
+              <span class="tab-description">{{ tab.description }}</span>
+              @if (tab.documents.length > 1) {
+                <mat-button-toggle-group [value]="selected[t]" (change)="selected[t] = $event.value" aria-label="Form">
+                  @for (document of tab.documents; track document.fileName; let d = $index) {
+                    <mat-button-toggle [value]="d">{{ document.label }}</mat-button-toggle>
+                  }
+                </mat-button-toggle-group>
+              }
+            </div>
+            <div class="output-wrapper">
+              <div class="json-actions">
+                <button mat-icon-button (click)="download(t)" [matTooltip]="'Download ' + current(t).fileName">
+                  <mat-icon fontIcon="cloud_download"></mat-icon>
+                </button>
+                <button mat-icon-button (click)="copy(t)" matTooltip="Copy">
+                  <mat-icon fontIcon="content_copy"></mat-icon>
+                </button>
+              </div>
+              @for (json of [current(t).jsonString]; track json) {
+                <pre highlight-js [options]="{}" [lang]="'json'" class="fhir-output" [textContent]="json"></pre>
+              }
+            </div>
+          </div>
+        </mat-tab>
+      }
+    </mat-tab-group>
   </mat-dialog-content>
 
   <mat-dialog-actions align="end" class="dialog-actions">

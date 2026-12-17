@@ -23,7 +23,7 @@
             }
           </div>
         } @else {
-          <ng-container *ngTemplateOutlet="control; context: { $implicit: binding, key: binding.title }"></ng-container>
+          <ng-container *ngTemplateOutlet="control; context: { $implicit: binding, key: rowKey(binding, i) }"></ng-container>
         }
         <div class="actions">
           @if (getBindingType(binding) != 'Section header') {

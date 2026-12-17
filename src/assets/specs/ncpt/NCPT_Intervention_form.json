@@ -2,36 +2,81 @@
   "title": "Nutrition Intervention",
   "bindings": [
     {
-      "title": "Intervention type",
-      "code": {
-        "code": "386373004",
-        "display": "Nutrition therapy"
-      },
-      "type": "Autocomplete",
-      "ecl": "^  1303957004 |Nutrition Care Process Terminology reference set| AND (< 71388002 |Procedure (procedure)| )",
-      "value": null,
-      "note": "Members of the NCPT reference set. Use + to add more interventions.",
-      "count": 1,
-      "repeatable": true
-    },
-    {
-      "title": "Comments",
-      "code": {
-        "code": "386373004",
-        "display": "Nutrition therapy"
-      },
-      "type": "Text box",
-      "ecl": null,
-      "value": null,
-      "note": "Provide any details and instructions related to the selected interventions"
-    },
-    {
-      "title": "Frequency",
+      "title": "Nutrition intervention",
+      "type": "Group",
       "code": null,
-      "type": "Select (Single)",
-      "ecl": "< 307438009 |Frequency per day (qualifier value)| OR < 307444008 |Frequency per week (qualifier value)|",
-      "value": null,
-      "note": "How often the intervention is administered, e.g. Twice a day"
+      "note": "One row per intervention: type, frequency and any details or instructions. Use + to add another intervention.",
+      "extract": {
+        "resource": "ServiceRequest",
+        "fixedValues": [
+          {
+            "path": "ServiceRequest.status",
+            "valueCode": "active"
+          },
+          {
+            "path": "ServiceRequest.intent",
+            "valueCode": "plan"
+          },
+          {
+            "path": "ServiceRequest.category",
+            "valueCodeableConcept": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "386373004",
+                  "display": "Nutrition therapy"
+                }
+              ]
+            }
+          },
+          {
+            "path": "ServiceRequest.subject",
+            "expression": "%resource.subject"
+          },
+          {
+            "path": "ServiceRequest.authoredOn",
+            "expression": "%resource.authored"
+          }
+        ]
+      },
+      "count": 1,
+      "repeatable": true,
+      "bindings": [
+        {
+          "title": "Intervention type",
+          "code": {
+            "code": "386373004",
+            "display": "Nutrition therapy"
+          },
+          "type": "Autocomplete",
+          "ecl": "^  1303957004 |Nutrition Care Process Terminology reference set| AND (< 71388002 |Procedure (procedure)| )",
+          "value": null,
+          "note": "Members of the NCPT reference set.",
+          "definition": "ServiceRequest.code"
+        },
+        {
+          "title": "Frequency",
+          "code": null,
+          "type": "Select (Single)",
+          "ecl": "< 307438009 |Frequency per day (qualifier value)| OR < 307444008 |Frequency per week (qualifier value)|",
+          "value": null,
+          "note": "How often the intervention is administered, e.g. Twice a day",
+          "definition": "ServiceRequest.occurrenceTiming.code",
+          "flex": "0 0 220px"
+        },
+        {
+          "title": "Comments",
+          "code": {
+            "code": "386373004",
+            "display": "Nutrition therapy"
+          },
+          "type": "Text box",
+          "ecl": null,
+          "value": null,
+          "note": "Provide any details and instructions related to the selected interventions",
+          "definition": "ServiceRequest.note.text"
+        }
+      ]
     }
   ]
 }

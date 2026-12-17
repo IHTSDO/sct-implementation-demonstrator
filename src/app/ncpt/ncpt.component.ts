@@ -6,7 +6,8 @@ import { Subject, lastValueFrom, takeUntil } from 'rxjs';
 import { TerminologyService } from '../services/terminology.service';
 import { RefsetViewerComponent } from '../util/refset-viewer/refset-viewer.component';
 import { BindingsViewerComponent } from '../bindings-sandbox/bindings-viewer/bindings-viewer.component';
-import { NcptBundleDialogComponent, NcptBundleDialogData } from './ncpt-bundle-dialog/ncpt-bundle-dialog.component';
+import { NcptBundleDialogComponent, NcptBundleDialogData, NcptFhirDocument } from './ncpt-bundle-dialog/ncpt-bundle-dialog.component';
+import { slugify } from '../bindings/sdc/sdc-keys';
 
 const BUNDLE_FILE_NAME = 'ncpt-demo-bundle.json';
 
@@ -162,12 +163,12 @@ export class NcptComponent implements OnInit, OnDestroy {
     this.snackBar.open('The forms have been cleared.', 'OK', { duration: 3000 });
   }
 
-  /** Observations captured so far across all forms. */
+  /** Transaction entries extracted (SDC $extract) from every form's QuestionnaireResponse. */
   get capturedEntries(): any[] {
     return (this.formViewers?.toArray() ?? []).flatMap(viewer => viewer.responseBundle?.entry ?? []);
   }
 
-  /** One FHIR collection Bundle with the Observations from all forms, or null when nothing was captured. */
+  /** One FHIR transaction Bundle with the resources extracted from all forms, or null when empty. */
   private buildBundle(): any | null {
     const entries = this.capturedEntries;
     if (!entries.length) {
@@ -175,12 +176,9 @@ export class NcptComponent implements OnInit, OnDestroy {
     }
     return {
       resourceType: 'Bundle',
-      type: 'collection',
+      type: 'transaction',
       timestamp: new Date().toISOString(),
-      entry: entries.map(resource => ({
-        fullUrl: `urn:uuid:${crypto.randomUUID()}`,
-        resource
-      }))
+      entry: entries
     };
   }
 
@@ -188,22 +186,55 @@ export class NcptComponent implements OnInit, OnDestroy {
     this.snackBar.open('Nothing captured yet: fill in at least one field.', 'OK', { duration: 5000 });
   }
 
-  /** Show the combined FHIR Bundle in a JSON viewer dialog. */
+  /** Per-form SDC artefacts: the Questionnaire and the QuestionnaireResponse for the current answers. */
+  private formDocuments(kind: 'questionnaire' | 'questionnaireResponse'): NcptFhirDocument[] {
+    return (this.formViewers?.toArray() ?? []).map(viewer => {
+      const title = viewer.spec?.title ?? 'Form';
+      const suffix = kind === 'questionnaire' ? 'questionnaire' : 'questionnaire-response';
+      return {
+        label: title,
+        jsonString: JSON.stringify(viewer[kind], null, 2),
+        fileName: `${slugify(title)}-${suffix}.json`
+      };
+    });
+  }
+
+  /** Show the extracted Bundle, plus the SDC Questionnaires and QuestionnaireResponses behind it. */
   viewBundle() {
     const bundle = this.buildBundle();
     if (!bundle) {
       this.notifyEmptyBundle();
       return;
     }
+    const counts = new Map<string, number>();
+    bundle.entry.forEach((entry: any) => {
+      const type = entry.resource.resourceType;
+      counts.set(type, (counts.get(type) ?? 0) + 1);
+    });
     const data: NcptBundleDialogData = {
-      jsonString: JSON.stringify(bundle, null, 2),
-      fileName: BUNDLE_FILE_NAME,
-      entryCount: bundle.entry.length
+      summary: [...counts].map(([type, count]) => `${count} ${type}`).join(' · '),
+      tabs: [
+        {
+          label: 'Extracted resources',
+          description: 'Transaction Bundle produced by SDC extraction ($extract) from the QuestionnaireResponses.',
+          documents: [{ label: 'Bundle', jsonString: JSON.stringify(bundle, null, 2), fileName: BUNDLE_FILE_NAME }]
+        },
+        {
+          label: 'QuestionnaireResponses',
+          description: 'The answers captured in each form.',
+          documents: this.formDocuments('questionnaireResponse')
+        },
+        {
+          label: 'Questionnaires (SDC)',
+          description: 'SDC Questionnaires with the extraction rules (definitionExtract, item.definition, observationExtract).',
+          documents: this.formDocuments('questionnaire')
+        }
+      ]
     };
-    this.dialog.open(NcptBundleDialogComponent, { data, width: '900px', maxWidth: '95vw', maxHeight: '90vh' });
+    this.dialog.open(NcptBundleDialogComponent, { data, width: '960px', maxWidth: '95vw', maxHeight: '90vh' });
   }
 
-  /** Download the combined FHIR Bundle. */
+  /** Download the combined FHIR transaction Bundle. */
   downloadBundle() {
     const bundle = this.buildBundle();
     if (!bundle) {

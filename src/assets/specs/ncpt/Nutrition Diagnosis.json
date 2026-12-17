@@ -1,5 +1,54 @@
 {
   "title": "Nutrition Diagnosis",
+  "extract": {
+    "resource": "Condition",
+    "fixedValues": [
+      {
+        "path": "Condition.clinicalStatus",
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        }
+      },
+      {
+        "path": "Condition.verificationStatus",
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        }
+      },
+      {
+        "path": "Condition.category",
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+              "code": "problem-list-item",
+              "display": "Problem List Item"
+            }
+          ]
+        }
+      },
+      {
+        "path": "Condition.subject",
+        "expression": "%resource.subject"
+      },
+      {
+        "path": "Condition.recordedDate",
+        "expression": "%resource.authored"
+      }
+    ]
+  },
   "bindings": [
     {
       "title": "Problem",
@@ -10,7 +59,8 @@
       "type": "Autocomplete",
       "ecl": "^ 1303957004 |Nutrition Care Process Terminology reference set|   AND (<  404684003 |Clinical finding|  OR <  413350009 |Finding with explicit context (situation)| )",
       "value": null,
-      "note": "Nutrition diagnosis (members of the NCPT reference set)"
+      "note": "Nutrition diagnosis (members of the NCPT reference set)",
+      "definition": "Condition.code"
     },
     {
       "title": "Etiology category",
@@ -57,16 +107,31 @@
     },
     {
       "title": "Etiology (nutrition problem)",
-      "code": {
-        "code": "405534009",
-        "display": "Adverse incident contributing factor"
-      },
-      "type": "Autocomplete",
-      "ecl": "^ 1303957004 |Nutrition Care Process Terminology reference set|   AND (<  404684003 |Clinical finding|  OR <  413350009 |Finding with explicit context (situation)| )",
-      "value": null,
+      "type": "Group",
+      "code": null,
       "note": "Use when the etiology is another nutrition problem (members of the NCPT nutrition diagnosis value set). Use + to add more",
+      "definition": "Condition.extension",
+      "fixedValues": [
+        {
+          "path": "Condition.extension.url",
+          "valueUri": "http://hl7.org/fhir/StructureDefinition/condition-dueTo"
+        }
+      ],
       "count": 1,
-      "repeatable": true
+      "repeatable": true,
+      "bindings": [
+        {
+          "title": "Nutrition problem",
+          "code": {
+            "code": "405534009",
+            "display": "Adverse incident contributing factor"
+          },
+          "type": "Autocomplete",
+          "ecl": "^ 1303957004 |Nutrition Care Process Terminology reference set|   AND (<  404684003 |Clinical finding|  OR <  413350009 |Finding with explicit context (situation)| )",
+          "value": null,
+          "definition": "Condition.extension.valueCodeableConcept"
+        }
+      ]
     },
     {
       "title": "Etiology note",
@@ -77,7 +142,8 @@
       "type": "Text box",
       "ecl": null,
       "value": null,
-      "note": "Free-text description of the root cause, e.g. food- and nutrition-related knowledge deficit concerning appropriate amount of carbohydrate intake"
+      "note": "Free-text description of the root cause, e.g. food- and nutrition-related knowledge deficit concerning appropriate amount of carbohydrate intake",
+      "definition": "Condition.note.text"
     },
     {
       "title": "Signs & Symptoms",
@@ -90,7 +156,8 @@
       "value": null,
       "note": "Use + to add more signs and symptoms",
       "count": 1,
-      "repeatable": true
+      "repeatable": true,
+      "definition": "Condition.evidence.code"
     }
   ]
 }
