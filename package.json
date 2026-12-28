@@ -57,7 +57,7 @@
     "ngx-highlight-js": "^15.0.0",
     "ngx-mat-select-search": "^8.0.1",
     "pako": "^2.1.0",
-    "papaparse": "^5.5.3",
+    "papaparse": "^5.7.1",
     "phaser": "^3.87.0",
     "plotly.js-dist": "^3.0.3",
     "qrcode": "^1.5.4",
@@ -79,19 +79,19 @@
     "fast-uri": "^3.1.6",
     "fflate": "^0.8.3",
     "tailwindcss": {
-      "postcss-selector-parser": "^7.1.6"
+      "postcss-selector-parser": "^7.1.8"
     },
     "postcss-nested": {
-      "postcss-selector-parser": "^7.1.6"
+      "postcss-selector-parser": "^7.1.8"
     },
     "postcss-modules-local-by-default": {
-      "postcss-selector-parser": "^7.1.6"
+      "postcss-selector-parser": "^7.1.8"
     },
     "postcss-modules-scope": {
-      "postcss-selector-parser": "^7.1.6"
+      "postcss-selector-parser": "^7.1.8"
     },
     "js-yaml": "^4.3.2",
-    "hono": "^4.13.5",
+    "hono": "^4.13.26",
     "body-parser@2.2.2": "^2.3.0",
     "ip-address": "^10.5.1",
     "glob@^13": "^14.0.6",
@@ -104,7 +104,11 @@
     "css-what@^6": "^8.1.0",
     "css-what@^7": "^8.1.0",
     "semver@^6": "^6.3.2",
-    "semver@^7": "^7.8.6"
+    "semver@^7": "^7.8.6",
+    "probe-image-size@^7": "^7.5.0",
+    "parse5@^7": "^8.1.1",
+    "parse5@^8": "^8.1.1",
+    "beasties@^0.4": "^0.5.7"
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "21.2.34",
